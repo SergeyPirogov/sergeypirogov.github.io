@@ -1,0 +1,7 @@
+title=Podcast: Майже без багів
+type=podcast
+status=published
+summary=Conversations about test automation, QA and software engineering, in Ukrainian
+~~~~~~
+
+A podcast about test automation, engineering culture and careers in QA. Episodes are in Ukrainian. Watch them below or on YouTube.

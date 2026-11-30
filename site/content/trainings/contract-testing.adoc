@@ -1,0 +1,53 @@
+title=Contract Testing Automation
+payment_title=Тренінг з автоматизації контрактного тестування
+type=trainingPage
+status=published
+summary=Technologies: Spring boot, Spring cloud contracts, Swagger, Docker, Jenkins CI
+price=30$
+state=active
+~~~~~~
+
+== Contract Testing - Guaranteeing Service Compatibility
+
+A comprehensive training on contract testing with Java and Spring Cloud Contracts.
+You will learn to organize a contract testing approach from both the technical and the process side.
+
+=== Who is this training for?
+
+* Developers working with a microservice architecture
+* QA engineers who want to learn contract testing
+* Testers who want to make service interactions safer
+* Teams that want to introduce contract tests on their project
+
+=== What will you get?
+
+* **Understanding of contract testing** - when and why to use it
+* **Spring Cloud Contracts** - writing contracts for microservices
+* **Swagger/OpenAPI** - API specification and contract generation
+* **Producer and Consumer testing** - both sides of the contract
+* **Docker integration** - running services for testing
+* **CI/CD integration** - Jenkins and other pipeline systems
+
+=== Which technologies do we use?
+
+* *Java 8* - programming language
+* *Spring Boot* - framework for building services
+* *Spring Cloud Contracts* - contract testing framework
+* *Swagger/OpenAPI* - API specification
+* *Docker* - containerization
+* *Jenkins* - CI/CD server
+
+=== Training format
+
+Interactive online lectures with hands-on assignments.
+You will create real contracts and write tests together with a mentor during each lecture.
+
+⏱️ *Duration: 3 hours of practice + access to materials*
+
+=== What is included?
+
+* Recordings of all lectures
+* Ready-made code examples (GitHub repository)
+* Homework assignments and solutions
+* Lifetime access to materials
+* A consultation after the training

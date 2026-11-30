@@ -1,9 +1,5 @@
-# Created by .ignore support plugin (hsz.mobi)
-### Java template
-*.class
+node_modules/
+site/dist/
+site/.astro/
+.DS_Store
 .idea
-build/
-.gradle
-
-*.log
-*.dylib

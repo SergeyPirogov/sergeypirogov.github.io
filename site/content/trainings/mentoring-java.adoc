@@ -1,0 +1,42 @@
+title=1:1 Consulting
+payment_title=Індивідуальна консультація
+type=trainingPage
+status=published
+summary=Help with solving your specific problem
+price=30$/h
+state=active
+~~~~~~
+
+== Personal Mentoring - One-on-One Guidance
+
+A format in which I help you solve your specific problem: answering questions, code review, building a testing strategy and optimizing your projects.
+
+=== Who is this mentoring for?
+
+* QA engineers who need expert guidance
+* Developers moving into test automation
+* Teams that want to improve the quality of their testing
+* Specialists with specific problems to solve
+
+=== What will you get?
+
+* **A personalized approach** - solutions tailored to your situation
+* **Code review** - analysis and improvement of your test code
+* **Architecture consulting** - designing a testing strategy
+* **Best practices** - learning the best practices in automation
+* **Process setup** - help with CI/CD and test integration
+* **Direct access to an expert** - answers to your questions
+
+=== Mentoring format
+
+Flexible 1:1 sessions that fit your schedule.
+Sessions can take place over a video call, as joint work on code, or as an architecture discussion.
+
+⏱️ *Duration: 1 hour per session (you can book several sessions)*
+
+=== How to get started?
+
+* Describe your problem or the area where you need help
+* We will discuss your needs and put together a plan
+* We will schedule a session at a time that suits you
+* We will work out a solution together

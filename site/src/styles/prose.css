@@ -1,0 +1,59 @@
+/* Article and training bodies rendered by Asciidoctor. */
+.page-head{padding-block:72px 40px}
+.page-head h1{font-size:clamp(36px,5.2vw,64px);line-height:1.02;font-weight:800;letter-spacing:-.035em;max-width:20ch}
+.page-head .meta{margin-top:20px;display:flex;flex-wrap:wrap;gap:8px 20px;font:400 13px/1.5 var(--mono);color:var(--dim)}
+.page-head .meta a{color:var(--muted)}
+.crumb{display:inline-flex;gap:8px;margin-bottom:24px;font:500 12px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--dim);text-decoration:none}
+.crumb:hover{color:var(--fg)}
+
+.prose{max-width:720px;font-size:18px;line-height:1.75;color:#DCD8D1;padding-bottom:96px}
+.prose > * + *{margin-top:1.1em}
+.prose h2,.prose h3,.prose h4{font-family:var(--display);color:var(--fg);letter-spacing:-.02em;line-height:1.2;margin-top:2em}
+.prose h2{font-size:32px}.prose h3{font-size:24px}.prose h4{font-size:19px}
+.prose a{color:var(--accent);text-underline-offset:3px}
+.prose strong{color:var(--fg)}
+.prose img{height:auto;border-radius:6px;margin-inline:auto}
+.prose ul,.prose ol{padding-left:1.3em}
+.prose li + li{margin-top:.4em}
+.prose li p{margin:0}
+.prose blockquote,.prose .quoteblock{margin:0;padding:4px 0 4px 20px;border-left:2px solid var(--line);color:var(--muted)}
+.prose code{font:400 .86em/1.5 var(--mono);background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:.1em .35em}
+.prose pre{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px 20px;font-size:14px;line-height:1.6}
+.prose pre code{background:none;border:0;padding:0;font-size:inherit}
+.prose table{width:100%;border-collapse:collapse;font-size:15px;display:block;overflow-x:auto}
+.prose th,.prose td{border-bottom:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}
+.prose .admonitionblock{border:1px solid var(--line);border-radius:10px;padding:14px 18px;background:var(--surface)}
+.prose .admonitionblock td.icon{display:none}
+.prose .admonitionblock table{display:table}
+.prose .admonitionblock td{border:0;padding:0}
+.prose .title{font:500 13px/1.4 var(--mono);color:var(--dim);margin-bottom:8px}
+.prose iframe,.prose video{max-width:100%;border:0;border-radius:10px}
+.prose .videoblock iframe,.prose .ratio iframe{width:100%;aspect-ratio:16/9;height:auto}
+.prose hr{border:0;border-top:1px solid var(--line)}
+.prose .imageblock .title{text-align:center;margin-top:8px}
+
+.post-foot{max-width:720px;padding-block:32px 96px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:24px}
+
+/* lists */
+.year-group{display:grid;grid-template-columns:120px minmax(0,1fr);gap:8px 32px;padding-block:28px;border-top:1px solid var(--line)}
+.year-group h2{font:500 22px/1.3 var(--mono);letter-spacing:0;color:var(--dim)}
+.year-group .list a{padding:12px 0}
+@media (max-width:640px){.year-group{grid-template-columns:1fr}}
+
+/* training page */
+.pay{max-width:720px;margin:0 0 40px;padding:28px;border-radius:14px;background:var(--surface);border:1px solid var(--line)}
+.pay form{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
+.pay input{flex:1 1 240px;min-height:52px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--fg);font:400 16px var(--body)}
+.pay input:focus{outline:2px solid var(--accent);outline-offset:1px}
+.pay input.is-invalid{border-color:#E5604D}
+.pay .btn{min-height:52px;border:0;cursor:pointer}
+.pay .btn[disabled]{opacity:.6;cursor:wait}
+.pay .err{margin:12px 0 0;color:#F08A7A;font-size:15px}
+.price-big{font:500 40px/1 var(--mono);letter-spacing:-.03em;color:var(--fg)}
+.lang-note{font-size:14px;color:var(--dim);margin-top:8px}
+
+/* Old Bootstrap embed wrappers used in ~70 posts, plus bare YouTube/SoundCloud iframes */
+.prose .embed-responsive,.prose .ratio{position:relative;width:100%;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:var(--surface)}
+.prose .embed-responsive iframe,.prose .embed-responsive-item,.prose .ratio iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.prose iframe[src*="youtube.com"]{width:100%;height:auto;aspect-ratio:16/9}
+.prose iframe[src*="soundcloud.com"]{width:100%}

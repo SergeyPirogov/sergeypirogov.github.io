@@ -1,0 +1,26 @@
+---
+// Old URLs: /tags/<Tag>.html
+import Base from '../../layouts/Base.astro';
+import BlogList from '../../components/BlogList.astro';
+import { allTags, posts } from '../../lib/content';
+
+export async function getStaticPaths() {
+  const slugs = [...(await allTags()).keys()].map((tag) => ({ params: { tag }, props: { slug: tag } }));
+  // The old site also published tags with spaces as-is (/tags/Getting started.html); keep those URLs.
+  const raw = new Set((await posts()).flatMap((p) => p.tags).filter((t) => t.includes(' ')));
+  const aliases = [...raw].map((t) => ({ params: { tag: t }, props: { slug: t.replace(/ /g, '-') } }));
+  return [...slugs, ...aliases];
+}
+const { slug } = Astro.props as { slug: string };
+const tag = slug;
+const label = tag!.replace(/"/g, '');
+---
+<Base title={`#${label} · Blog · Serhii Pirohov`}>
+  <main class="wrap" style="padding-bottom:96px">
+    <header class="page-head">
+      <a class="crumb" href="/blog/">← Blog</a>
+      <h1>#{label}</h1>
+    </header>
+    <BlogList only={tag} />
+  </main>
+</Base>

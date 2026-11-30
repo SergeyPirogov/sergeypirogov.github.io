@@ -1,0 +1,52 @@
+title=UI Test Automation with Playwright (Java)
+payment_title=Тренінг з автоматизації тестування UI за допомогою Playwright Java
+type=trainingPage
+status=published
+summary=Technologies: Java 11, Playwright Java, Gradle, Github
+price=30$
+state=active
+~~~~~~
+
+== Playwright Java UI Automation - From Selenium to a Modern Framework
+
+A comprehensive training on UI test automation with Playwright Java.
+You will learn to build scalable UI test projects from scratch all the way to deployment in a CI/CD pipeline.
+
+=== Who is this training for?
+
+* Testers who have worked with Selenium/Selenide
+* QA engineers who want to try Playwright
+* Java developers involved in UI testing
+* Test writers looking for a modern tool
+
+=== What will you get?
+
+* **Advantages of Playwright** - comparison with Selenium, architecture, capabilities
+* **Writing stable tests** - best practices, element location strategies
+* **Playwright Java fundamentals** - installation, configuration, first tests
+* **Page Object Model** - structuring test code
+* **GitHub/GitHub Actions CI/CD** - running tests in a pipeline
+* **Debugging and optimization** - troubleshooting, speeding up tests
+
+=== Which technologies do we use?
+
+* *Java 17* - programming language
+* *Playwright Java* - browser automation framework
+* *Gradle / Maven* - build systems
+* *GitHub / GitHub Actions* - version control and CI/CD
+* *JUnit* - testing framework
+
+=== Training format
+
+Interactive online lectures with hands-on assignments.
+You will write real UI tests together with a mentor during each lecture.
+
+⏱️ *Duration: 4 hours of practice + access to materials*
+
+=== What is included?
+
+* Recordings of all lectures
+* Ready-made code examples (GitHub repository)
+* Homework assignments and solutions
+* Lifetime access to materials
+* Consultation after the training

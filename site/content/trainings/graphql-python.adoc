@@ -1,0 +1,53 @@
+title=GraphQL API Test Automation with Python
+payment_title=GraphQL API Test Automation with Python
+type=trainingPage
+status=published
+summary=Technologies: GraphQL, Python 3, Jenkins CI, GitHub Actions
+price=15$
+state=active
+~~~~~~
+
+== GraphQL API Test Automation with Python - From the Basics to CI/CD
+
+A training course on automating GraphQL API testing with Python.
+You will learn to build scalable test projects for GraphQL services, from scratch all the way to running them in CI/CD.
+
+=== Who is this training for?
+
+* Beginners in GraphQL API testing
+* QA engineers who want to learn GraphQL
+* Python developers who work with GraphQL
+* Testers looking for an alternative to REST APIs
+
+=== What will you get?
+
+* **Understanding GraphQL** - differences from REST, query structure, mutations
+* **Writing GraphQL queries** - syntax, variables, fragments
+* **Sending requests** - the requests library and GraphQL clients
+* **Project structure** - a basic architecture that scales
+* **Logging and reporting** - organizing test results
+* **Measuring test coverage** - for GraphQL APIs
+
+=== Which technologies do we use?
+
+* *Python 3* - programming language
+* *GraphQL* - query language for APIs
+* *requests* - library for HTTP requests
+* *pytest* - testing framework
+* *Jenkins* - CI/CD server
+* *GitHub Actions* - automation on the GitHub platform
+
+=== Training format
+
+Interactive online lectures with hands-on assignments.
+You will write real GraphQL tests together with a mentor during each lecture.
+
+⏱️ *Duration: 3 hours of practice + access to materials*
+
+=== What is included?
+
+* Recordings of all lectures
+* Ready-made code examples (GitHub repository)
+* Homework assignments and solutions
+* Lifetime access to materials
+* Consultation after the training

@@ -1,34 +1,50 @@
 name: Site CI
 
-# uses https://github.com/marketplace/actions/deploy-to-github-pages
+# Builds the Astro site in site/ and publishes site/dist to the gh-pages branch (custom domain via public/CNAME).
+# The daily run refreshes the GitHub and PyPI numbers on the homepage.
 
 on:
   push:
     branches:
       - master
+  schedule:
+    - cron: "17 5 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: site
+  cancel-in-progress: true
 
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v2
-        with:
-          persist-credentials: false
-          ref: master
+        uses: actions/checkout@v4
 
-      - uses: actions/setup-java@v1
+      - uses: actions/setup-node@v4
         with:
-          java-version: "11.0.10"
-          java-package: jdk
-          architecture: x64
-          
-      - name: Build the site
-        run: ./gradlew clean bake
+          node-version: 24
+          cache: npm
+          cache-dependency-path: site/package-lock.json
+
+      - name: Install
+        working-directory: site
+        run: npm ci
+
+      - name: Build
+        working-directory: site
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # Analytics: GoatCounter site https://serhii.goatcounter.com (the code is public, it ends up in the page anyway).
+          PUBLIC_GOATCOUNTER_CODE: serhii
+        run: npm run build
 
       - name: Deploy
-        uses: JamesIves/github-pages-deploy-action@3.7.1
+        uses: JamesIves/github-pages-deploy-action@v4
         with:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          BRANCH: gh-pages # The branch the action should deploy to.
-          FOLDER: build/jbake # The folder the action should deploy.
+          branch: gh-pages
+          folder: site/dist

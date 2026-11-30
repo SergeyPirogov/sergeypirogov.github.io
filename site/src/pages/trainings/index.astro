@@ -1,0 +1,77 @@
+---
+import Base from '../../layouts/Base.astro';
+import { trainings } from '../../lib/content';
+
+// Grouping and English names for the course list; each links to its page with the full program.
+const groups: { id: string; name: string; note: string; slugs: string[] }[] = [
+  { id: 'ui', name: 'UI automation', note: 'Browser tests that stay stable in CI.', slugs: ['playwright-js', 'playwright-java', 'ui-java', 'ui-python'] },
+  { id: 'api', name: 'API & backend', note: 'REST, GraphQL, Kafka and contracts between services.', slugs: ['api-java', 'api-python', 'backend-java', 'contract-testing', 'graphql-java', 'graphql-python'] },
+  { id: 'ci', name: 'CI & data', note: 'Pipelines, reports and databases for testers.', slugs: ['jenkins', 'gitlab', 'python-sql', 'java-sql', 'test-cases-as-code'] },
+];
+const names: Record<string, string> = {
+  'playwright-js': 'Playwright with JS/TS', 'playwright-java': 'Playwright with Java', 'ui-java': 'UI automation with Java (Selenide)', 'ui-python': 'UI automation with Python',
+  'api-java': 'REST API testing with Java', 'api-python': 'REST API testing with Python', 'backend-java': 'Backend testing with Java', 'contract-testing': 'Contract testing',
+  'graphql-java': 'GraphQL API testing with Java', 'graphql-python': 'GraphQL API testing with Python',
+  'jenkins': 'Jenkins CI for testers', 'gitlab': 'GitLab CI vs Travis CI vs GitHub Actions', 'python-sql': 'Databases: Python + SQL', 'java-sql': 'Databases: Java + SQL', 'test-cases-as-code': 'Test cases as code',
+};
+const all = await trainings();
+const bySlug = new Map(all.map((t) => [t.slug.replace('trainings/', ''), t]));
+const consult = bySlug.get('mentoring-java');
+const stack = (s?: string) => (s ?? '').replace(/^(Технології|Technolog(y|ies)):\s*/i, '').split(' - ')[0];
+const activeCount = all.filter((t) => t.state === 'active').length;
+---
+<Base title="Trainings · Serhii Pirohov" description="Hands-on test automation trainings: Playwright, Selenide, Rest Assured, pytest, contract testing, Jenkins and GitHub Actions.">
+  <main>
+    <div class="wrap">
+      <header class="page-head" style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:24px 48px">
+        <div>
+          <h1>Trainings</h1>
+          <p class="lead" style="margin:20px 0 0">Hands-on courses from the first test to a pipeline in CI. {activeCount} programs open for sign-up. Prices in USD, paid in UAH at the current rate.</p>
+        </div>
+        <nav class="tags" aria-label="Tracks">
+          {groups.map((g) => <a class="tag" href={`#${g.id}`} style="text-decoration:none">{g.name}</a>)}
+        </nav>
+      </header>
+    </div>
+
+    {groups.map((g) => (
+      <section id={g.id} style="padding-block:56px;border-top:1px solid var(--line)">
+        <div class="wrap" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:24px 64px">
+          <div>
+            <h2 style="font-size:clamp(30px,3.6vw,44px)">{g.name}</h2>
+            <p style="color:var(--muted);margin:12px 0 0">{g.note}</p>
+          </div>
+          <div class="list" style="grid-column:span 2">
+            {g.slugs.map((s) => bySlug.get(s)).filter(Boolean).map((t) => (
+              <a href={`/${t!.slug}/`} style={t!.state === 'active' ? '' : 'opacity:.55'}>
+                <span style="display:flex;flex-direction:column;gap:4px">
+                  <span class="t" style="font-size:19px">{names[t!.slug.replace('trainings/', '')] ?? t!.title}</span>
+                  <span style="font-size:14px;color:var(--dim)">{stack(t!.summary)}</span>
+                </span>
+                <span class="m" style="font-size:14px;color:var(--fg)">{t!.state === 'active' ? '$' + t!.price!.replace('$', '').replace('/h', '/hour') : 'paused'}</span>
+              </a>
+            ))}
+          </div>
+        </div>
+      </section>
+    ))}
+
+    {consult && (
+      <section style="padding-block:24px 112px">
+        <div class="wrap">
+          <article class="track feature" style="max-width:none;flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px">
+            <div style="flex:1 1 420px">
+              <p class="label" style="color:var(--accent-ink);opacity:.75;margin:0 0 8px">1:1</p>
+              <h2 style="font-size:40px">Consulting</h2>
+              <p style="margin-top:12px">Bring your project: framework review, flaky tests, CI setup or a learning plan.</p>
+            </div>
+            <div style="display:flex;align-items:center;gap:24px;flex-wrap:wrap">
+              <span class="price">$30<span style="font-size:16px">/hour</span></span>
+              <a class="btn" href={`/${consult.slug}/`}>Book a session</a>
+            </div>
+          </article>
+        </div>
+      </section>
+    )}
+  </main>
+</Base>
