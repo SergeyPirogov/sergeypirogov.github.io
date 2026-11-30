@@ -1,0 +1,52 @@
+title=UI Test Automation with Java
+payment_title=Тренінг з автоматизації тестування UI за допомогою Java
+type=trainingPage
+status=published
+summary=Technologies: Java 8, Selenide, Gradle, Allure, Jenkins CI
+price=30$
+state=active
+~~~~~~
+
+== UI Test Automation with Java - From the Basics to CI/CD
+
+A comprehensive training on UI test automation with Java and Selenide.
+You will learn to build scalable UI test projects from scratch all the way to deployment in a CI/CD pipeline.
+
+=== Who is this training for?
+
+* Beginners in UI test automation
+* QA engineers who want to learn Java and Selenide
+* Java developers moving into testing
+* Testers with no Java programming experience
+
+=== What will you get?
+
+* **Java fundamentals** - syntax, data structures, OOP
+* **Selenide framework** - simplified work with Selenium
+* **Locating elements** - locators, strategies, best practices
+* **Page Object Model** - structuring test code
+* **Allure reporting** - better-looking test result reports
+* **Jenkins CI/CD** - running tests in a pipeline and automation
+
+=== Which technologies do we use?
+
+* *Java 8* - programming language
+* *Selenide* - UI testing framework
+* *Gradle* - build system
+* *Allure* - reporting framework
+* *Jenkins* - server management and CI/CD
+
+=== Training format
+
+Interactive online lectures with hands-on assignments.
+You will write real UI tests together with a mentor during each lecture.
+
+⏱️ *Duration: 3 hours of practice + access to materials*
+
+=== What is included?
+
+* Recordings of all lectures
+* Ready-made code examples (GitHub repository)
+* Homework assignments and solutions
+* Lifetime access to materials
+* Consultation after the training

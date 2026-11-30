@@ -1,0 +1,52 @@
+title=Test Cases as Code Automation
+payment_title=Тренінг з автоматизації з підходом Test Cases as Code
+type=trainingPage
+status=published
+summary=Technologies: Java 8, Gradle, TestRail, IntelliJ IDEA
+price=30$
+state=inactive
+~~~~~~
+
+== Test Cases as Code - Managing Tests as Code
+
+A training on managing tests as code with Java and TestRail.
+You will learn how to build projects where tests and their documentation live in one place.
+
+=== Who is this training for?
+
+* QA engineers who want to adopt the Test Cases as Code approach
+* Testers who work with TestRail
+* Java developers involved in testing
+* Teams that want to automate test management
+
+=== What will you get?
+
+* **Understanding Test Cases as Code** - principles and benefits of the approach
+* **Project structure** - how to organize code and documentation
+* **TestRail sync** - automatic updates of test cases
+* **Test metadata** - tags, priorities, categories
+* **Report generation** - automatic coverage reports
+* **Scaling** - managing a large number of tests
+
+=== Which technologies do we use?
+
+* *Java 8* - programming language
+* *Gradle* - build system
+* *TestRail* - test management system
+* *IntelliJ IDEA* - development IDE
+* *Maven / Gradle plugins* - for TestRail integration
+
+=== Training format
+
+Interactive online lectures with hands-on assignments.
+You will build a project using the Test Cases as Code approach together with a mentor.
+
+⏱️ *Duration: 3 hours of practice + access to materials*
+
+=== What is included?
+
+* Recordings of all lectures
+* Ready-made code examples (GitHub repository)
+* Homework assignments and solutions
+* Lifetime access to materials
+* A consultation after the training

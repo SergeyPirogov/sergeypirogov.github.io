@@ -1,0 +1,52 @@
+title=Working with Databases Using Python and SQL
+payment_title=Тренінг по роботі з базами данних Python + SQL
+type=trainingPage
+status=published
+summary=Technologies: Python, sqlalchemy, python3
+price=15$
+state=active
+~~~~~~
+
+== Python + SQL for Testing - Working with Databases
+
+A training course on working with databases using Python.
+You will learn to write SQL queries and integrate them into automated tests.
+
+=== Who is this training for?
+
+* QA engineers who want to work with databases
+* Testers who want to validate data in the database
+* Python developers moving into testing
+* Test authors who need direct database access
+
+=== What will you get?
+
+* **SQL basics** - SELECT, INSERT, UPDATE, DELETE queries
+* **SQLAlchemy ORM** - object-relational mapping
+* **Database connections** - PostgreSQL and other systems
+* **Project structure** - a basic architecture that scales
+* **Data integrity** - verifying data in the database after tests
+* **Data cleanup** - preparing the test environment
+
+=== Which technologies do we use?
+
+* *Python 3* - programming language
+* *SQLAlchemy* - ORM framework
+* *pytest* - testing framework
+* *PostgreSQL* - database
+* *pyodbc / psycopg2* - database drivers
+
+=== Training format
+
+Interactive online lectures with hands-on assignments.
+You will write SQL queries and integrate them into tests together with a mentor.
+
+⏱️ *Duration: 2 hours of practice + access to materials*
+
+=== What is included?
+
+* Recordings of all lectures
+* Ready-made code examples (GitHub repository)
+* Homework assignments and solutions
+* Lifetime access to materials
+* Consultation after the training

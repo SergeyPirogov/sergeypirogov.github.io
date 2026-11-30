@@ -1,0 +1,9 @@
+title=Payment received
+type=payment
+status=published
+~~~~~~
+
+Thank you, you have successfully registered. I will reply soon to the email address you provided during payment.
+
+
+If you have any questions, message me on Telegram *@spirogov*.
