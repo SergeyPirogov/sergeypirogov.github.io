@@ -1,0 +1,53 @@
+title=GitLab CI vs Travis CI vs GitHub Actions
+payment_title=Тренінг з Gitlab CI vs Travis CI vs Github actions
+type=trainingPage
+status=published
+summary=Technologies: Java 8, Gradle, Allure, Gitlab CI, Travis CI, Github actions
+price=15$
+state=active
+~~~~~~
+
+== CI/CD Pipeline - GitLab, Travis and GitHub Actions
+
+A training on setting up and using different platforms for Continuous Integration and Continuous Deployment.
+You will learn how to run automated tests in cloud CI/CD systems.
+
+=== Who is this training for?
+
+* Developers who want to automate testing
+* QA engineers who want to set up a CI/CD pipeline
+* DevOps engineers who manage how tests are run
+* Teams looking for the best fit for their needs
+
+=== What will you get?
+
+* **GitLab CI** - setting up a pipeline on the GitLab platform
+* **Travis CI** - setting up tests on Travis CI
+* **GitHub Actions** - automation on the GitHub platform
+* **Platform comparison** - pros and cons of each system
+* **Artifact management** - storing and publishing results
+* **Allure integration** - good-looking reports in CI/CD
+
+=== Which technologies do we use?
+
+* *Java 8* - programming language
+* *Rest Assured* - testing framework
+* *Gradle* - build system
+* *GitLab CI* - CI/CD platform
+* *Travis CI* - CI service
+* *GitHub Actions* - built-in automation on GitHub
+
+=== Training format
+
+Interactive online lectures with hands-on assignments.
+You will set up real pipelines on each platform together with a mentor.
+
+⏱️ *Duration: 2.5 hours of practice + access to materials*
+
+=== What is included?
+
+* Recordings of all lectures
+* Ready-made configuration examples
+* Homework assignments and solutions
+* Lifetime access to materials
+* A consultation after the training

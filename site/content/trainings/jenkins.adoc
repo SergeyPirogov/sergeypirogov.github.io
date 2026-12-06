@@ -1,0 +1,53 @@
+title=Jenkins CI for Testers
+payment_title=Тренінг з налаштування Jenkins CI для тестувальника
+type=trainingPage
+status=published
+summary=A training that shows you how Jenkins CI is set up
+price=15$
+state=active
+~~~~~~
+
+== Jenkins CI for Testers - Setup and Automation
+
+A training on setting up and using Jenkins CI to run automated tests.
+You will learn how to install, configure and manage a Jenkins server.
+
+=== Who is this training for?
+
+* QA engineers who want to set up CI/CD
+* Testers who need to run tests in Jenkins
+* DevOps engineers who manage test infrastructure
+* Developers who want to automate the process
+
+=== What will you get?
+
+* **Installing Jenkins** - on a local machine and on a server
+* **Configuring Jenkins** - basic configuration and settings
+* **Creating Jobs** - setting up simple and complex jobs
+* **Jenkins Pipeline** - declarative and scripted pipelines
+* **Connecting Slave nodes** - distributed testing
+* **Slack integration** - notifications about test results
+
+=== Which technologies do we use?
+
+* *Jenkins* - CI/CD server
+* *Java* - the language of Jenkins plugins
+* *Gradle* - build system
+* *Git* - version control
+* *Slack* - messenger for notifications
+* *Useful plugins* - that make your work easier
+
+=== Training format
+
+Interactive online lectures with hands-on assignments.
+You will set up a Jenkins server and build real pipelines together with a mentor.
+
+⏱️ *Duration: 3.5 hours of practice + access to materials*
+
+=== What is included?
+
+* Recordings of all lectures
+* Ready-made configuration examples
+* Homework assignments and solutions
+* Lifetime access to materials
+* A consultation after the training

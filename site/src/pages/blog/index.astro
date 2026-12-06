@@ -1,0 +1,15 @@
+---
+import Base from '../../layouts/Base.astro';
+import BlogList from '../../components/BlogList.astro';
+import { posts } from '../../lib/content';
+const n = (await posts()).length;
+---
+<Base title="Blog · Serhii Pirohov" description="Posts on test automation since 2014: Selenium, Java, Python, CI, QA careers.">
+  <main class="wrap" style="padding-bottom:96px">
+    <header class="page-head">
+      <h1>Blog</h1>
+      <p class="lead" style="margin:20px 0 0">{n} posts on test automation since 2014, written in Ukrainian and Russian. Selenium, Java, Python, CI and QA careers.</p>
+    </header>
+    <BlogList />
+  </main>
+</Base>

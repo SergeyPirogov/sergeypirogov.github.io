@@ -1,0 +1,52 @@
+title=REST API Test Automation with Java
+payment_title=Тренінг з автоматизації тестування API за допомогою Java
+type=trainingPage
+status=published
+summary=Technologies: Java 8, Rest Assured, Gradle, Allure, Jenkins CI
+price=30$
+state=active
+~~~~~~
+
+== REST API Test Automation with Java - From Basics to CI/CD
+
+A comprehensive training on REST API test automation with Java.
+You will learn to build scalable REST API test projects from scratch through to deployment in a CI/CD pipeline.
+
+=== Who is this training for?
+
+* Beginners in API test automation
+* QA engineers who want to learn REST API testing
+* Java developers moving into test automation
+* Testers with no Java programming experience
+
+=== What will you get?
+
+* **Understanding of REST APIs** - architecture, HTTP methods, status codes
+* **Rest Assured Framework** - writing scalable API tests
+* **Java fundamentals** - syntax, data structures, OOP
+* **Gradle integration** - dependency management and project structure
+* **Allure reporting** - better-looking test result reports
+* **Jenkins CI/CD** - running tests in a pipeline and automation
+
+=== Which technologies do we use?
+
+* *Java 8* - programming language
+* *Rest Assured* - API testing framework
+* *Gradle* - build system
+* *Allure* - reporting framework
+* *Jenkins* - CI/CD server
+
+=== Training format
+
+Interactive online lectures with hands-on assignments.
+You will write real API tests together with a mentor during each lecture.
+
+⏱️ *Duration: 3 hours of practice + access to materials*
+
+=== What is included?
+
+* Recordings of all lectures
+* Ready-made code examples (GitHub repository)
+* Homework assignments and solutions
+* Lifetime access to materials
+* A consultation after the training

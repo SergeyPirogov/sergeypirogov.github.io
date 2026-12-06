@@ -1,0 +1,96 @@
+---
+// Every old content page at its old URL: /<path>/index.html.
+import Base from '../../layouts/Base.astro';
+import TrainingPage from '../../components/TrainingPage.astro';
+import { LEGACY_TRAINING, allEntries, posts, episodes, tagSlug, fmtDate, type Entry } from '../../lib/content';
+
+export async function getStaticPaths() {
+  const entries = (await allEntries())
+    .filter((e) => e.type !== 'trainings')
+    // The old 2016 English résumé at /author/ is superseded by the homepage.
+    // Old training sign-up pages with dead Bootstrap forms are superseded by /trainings/.
+    .map((e) => ({ params: { slug: e.slug }, props: e.type === 'about' ? { entry: null, redirect: '/' }
+      : LEGACY_TRAINING.has(e.slug) ? { entry: null, redirect: '/trainings/' } : { entry: e, redirect: null } }));
+  // The old paginated homepage lived at /2/ ... /22/; send it to the blog.
+  const pages = Math.ceil((await posts()).length / 12);
+  const redirects = Array.from({ length: pages - 1 }, (_, i) => ({
+    params: { slug: String(i + 2) }, props: { entry: null, redirect: '/blog/' },
+  }));
+  return [...entries, ...redirects];
+}
+
+const { entry, redirect } = Astro.props as { entry: Entry | null; redirect: string | null };
+const e = entry as Entry;
+const isPost = e?.type === 'post';
+const isTraining = e?.type === 'trainingPage';
+const isPodcast = e?.type === 'podcast';
+const isEpisode = e?.type === 'podcastEpisode';
+const hasCode = !!e && /<pre/.test(e.html);
+const priceUsd = e?.price?.replace('$', '').replace('/h', '').trim();
+const perHour = e?.price?.includes('/h');
+const active = isTraining && e.state === 'active' && !!priceUsd;
+const billSlug = e?.slug.replace('trainings/', '').replace(/\//g, '-');
+const eps = isPodcast ? await episodes() : [];
+const plain = (h: string) => h.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 160);
+const section = isPost ? { href: '/blog/', label: 'Blog' } : isTraining ? { href: '/trainings/', label: 'Trainings' } : isEpisode ? { href: '/podcast/', label: 'Podcast' } : null;
+---
+{redirect ? (
+  <html lang="en"><head><meta charset="utf-8"><meta http-equiv="refresh" content={`0; url=${redirect}`}><link rel="canonical" href={redirect}><title>Moved</title></head><body><a href={redirect}>Moved here</a></body></html>
+) : (
+<Base title={`${e.title} · Serhii Pirohov`} description={e.summary || plain(e.html)} lang={e.lang} code={hasCode} ogType={isPost ? 'article' : 'website'}>
+  {isTraining ? <TrainingPage e={e} /> : (
+  <main>
+    <div class="wrap">
+      <header class="page-head">
+        {section && <a class="crumb" href={section.href}>← {section.label}</a>}
+        <h1 lang={e.lang}>{e.title}</h1>
+        {(isPost || isEpisode) && (
+          <div class="meta">
+            {e.date && <time datetime={e.date.toISOString()}>{fmtDate(e.date)}</time>}
+            {e.tags.map((t) => <a href={`/tags/${tagSlug(t)}.html`}>#{t}</a>)}
+          </div>
+        )}
+        {isTraining && e.summary && <p class="lead" style="margin:20px 0 0" lang={e.lang}>{e.summary}</p>}
+      </header>
+
+      {isTraining && active && (
+        <section class="pay" aria-label="Sign up">
+          <div style="display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:12px">
+            <span class="price-big">${priceUsd}{perHour && <span style="font-size:16px">/hour</span>}</span>
+            <span class="label">Paid in UAH via Portmone</span>
+          </div>
+          <form class="pay-form" novalidate>
+            <label class="label" for="pay-email" style="flex-basis:100%">Your email for the receipt and course access</label>
+            <input id="pay-email" class="payment-email-input" type="email" placeholder="you@example.com" required autocomplete="email">
+            <button class="btn btn-primary" type="submit" data-price-usd={priceUsd} data-bill-number={billSlug} data-description={e.origTitle}>
+              Pay <span class="pay-amount">…</span>
+            </button>
+          </form>
+          <p class="err" hidden></p>
+        </section>
+      )}
+      {isTraining && !active && (
+        <p class="pay" style="color:var(--muted)">This training is not open for sign-up right now. <a href="https://t.me/spirogov" style="color:var(--accent)">Ask on Telegram</a> when the next group starts.</p>
+      )}
+
+      <article class="prose" lang={e.lang} set:html={e.html} />
+
+      {isPodcast && (
+        <div class="list" style="max-width:720px;margin-top:-48px;padding-bottom:96px">
+          {eps.map((p) => <a href={`/${p.slug}/`}><span class="t">{p.title}</span><span class="m">{fmtDate(p.date)}</span></a>)}
+        </div>
+      )}
+
+      {(isPost || isTraining) && (
+        <div class="post-foot">
+          <p style="margin:0;color:var(--muted)">Questions? Write to me on <a href="https://t.me/spirogov" style="color:var(--fg)">Telegram @spirogov</a>.</p>
+          {isPost && <p style="margin:0;color:var(--muted)">More in the <a href="/blog/" style="color:var(--fg)">blog</a> and the <a href="https://t.me/automation_remarks" style="color:var(--fg)">Telegram channel</a>.</p>}
+          {isTraining && <a class="btn btn-ghost" href="/trainings/" style="align-self:flex-start">← All trainings</a>}
+        </div>
+      )}
+    </div>
+  </main>
+  )}
+  {active && <script is:inline src="/js/payment-v2.js"></script>}
+</Base>
+)}

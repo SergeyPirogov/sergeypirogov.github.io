@@ -1,0 +1,31 @@
+---
+import { posts, allTags } from '../lib/content';
+interface Props { only?: string }
+const { only } = Astro.props;
+const tagMap = await allTags();
+const list = only ? (tagMap.get(only) ?? []) : await posts();
+const byYear = new Map<number, typeof list>();
+for (const p of list) {
+  const y = p.date?.getUTCFullYear() ?? 0;
+  byYear.set(y, [...(byYear.get(y) ?? []), p]);
+}
+const years = [...byYear.keys()].sort((a, b) => b - a);
+const tags = [...tagMap.entries()].sort((a, b) => b[1].length - a[1].length).slice(0, 24);
+---
+<div class="tags" style="margin-bottom:48px">
+  {only && <a class="tag" href="/blog/" style="text-decoration:none;color:var(--fg)">All posts</a>}
+  {tags.map(([t, ps]) => <a class="tag" href={`/tags/${t}.html`} style={`text-decoration:none;${t === only ? 'border-color:var(--accent);color:var(--accent)' : ''}`}>{t.replace(/"/g, '')} · {ps.length}</a>)}
+</div>
+{years.map((y) => (
+  <section class="year-group" style="padding-inline:0">
+    <h2>{y || '—'}<span style="display:block;font-size:13px;margin-top:4px">{byYear.get(y)!.length} {byYear.get(y)!.length === 1 ? 'post' : 'posts'}</span></h2>
+    <div class="list">
+      {byYear.get(y)!.map((p) => (
+        <a href={`/${p.slug}/`} lang={p.lang}>
+          <span class="t">{p.title}</span>
+          <span class="m">{p.date?.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', timeZone: 'UTC' })}</span>
+        </a>
+      ))}
+    </div>
+  </section>
+))}

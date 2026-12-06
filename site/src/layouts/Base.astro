@@ -1,0 +1,86 @@
+---
+import '../styles/global.css';
+import '../styles/prose.css';
+
+interface Props {
+  title: string;
+  description?: string;
+  lang?: string;
+  code?: boolean;
+  canonical?: string;
+  ogType?: string;
+}
+const { title, description = 'Serhii Pirohov, QA Lead and test automation engineer. Trainings in UI, API and CI test automation.', lang = 'en', code = false, canonical, ogType = 'website' } = Astro.props;
+// Analytics, all optional and set at build time; with none set, no tracking script is added.
+//   PUBLIC_CF_BEACON_TOKEN  Cloudflare Web Analytics (recommended: free, no cookies)
+//   PUBLIC_GOATCOUNTER_CODE GoatCounter site code, e.g. "serhii" for serhii.goatcounter.com
+//   PUBLIC_GA_ID            Google Analytics 4, e.g. G-XXXXXXX
+const CF_TOKEN = import.meta.env.PUBLIC_CF_BEACON_TOKEN;
+const GOAT = import.meta.env.PUBLIC_GOATCOUNTER_CODE;
+const GA_ID = import.meta.env.PUBLIC_GA_ID;
+const canon = canonical ?? new URL(Astro.url.pathname, Astro.site).href;
+const path = Astro.url.pathname;
+const nav = [
+  { href: '/#experience', label: 'Experience', on: false },
+  { href: '/trainings/', label: 'Trainings', on: path.startsWith('/trainings') },
+  { href: '/blog/', label: 'Blog', on: path.startsWith('/blog') || path.startsWith('/20') || path.startsWith('/tags') || path === '/archive.html' },
+  { href: '/podcast/', label: 'Podcast', on: path.startsWith('/podcast') },
+];
+---
+<!doctype html>
+<html lang={lang}>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>{title}</title>
+  <meta name="description" content={description}>
+  <link rel="canonical" href={canon}>
+  <meta property="og:title" content={title}>
+  <meta property="og:description" content={description}>
+  <meta property="og:image" content={new URL('/img/me.jpg', Astro.site).href}>
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="alternate" type="application/rss+xml" title="Automation Remarks" href="/rss/index.rss">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  {code && <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css">}
+  <meta name="theme-color" content="#0E0F11">
+  <meta property="og:type" content={ogType}>
+  <meta property="og:url" content={canon}>
+  <meta property="og:site_name" content="Serhii Pirohov">
+  <slot name="head" />
+  {CF_TOKEN && <script is:inline defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon={JSON.stringify({ token: CF_TOKEN })}></script>}
+  {GOAT && <script is:inline async src="https://gc.zgo.at/count.js" data-goatcounter={`https://${GOAT}.goatcounter.com/count`}></script>}
+  {GA_ID && <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`}></script>}
+  {GA_ID && <script is:inline define:vars={{ GA_ID }}>window.dataLayer = window.dataLayer || []; function gtag(){ dataLayer.push(arguments); } gtag('js', new Date()); gtag('config', GA_ID);</script>}
+</head>
+<body>
+  <header class="nav">
+    <div class="wrap">
+      <a class="brand" href="/">Serhii Pirohov</a>
+      <nav class="nav-links" aria-label="Main">
+        {nav.map((n) => <a href={n.href} aria-current={n.on ? 'page' : undefined}>{n.label}</a>)}
+        <a class="btn btn-primary" href="/#contact">Get in touch</a>
+        <details class="nav-menu">
+          <summary aria-label="Menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></summary>
+          <div class="nav-menu-panel">
+            {nav.map((n) => <a href={n.href} aria-current={n.on ? 'page' : undefined}>{n.label}</a>)}
+          </div>
+        </details>
+      </nav>
+    </div>
+  </header>
+  <slot />
+  <footer class="wrap">
+    <div class="foot" style="margin-top:0;margin-bottom:40px">
+      <span>© 2014–2026 Serhii Pirohov · automation-remarks.com</span>
+      <span><a href="/rss/index.rss">RSS</a> · <a href="https://t.me/spirogov">Telegram</a> · <a href="https://www.linkedin.com/in/spirogov/">LinkedIn</a> · <a href="https://github.com/SergeyPirogov">GitHub</a></span>
+    </div>
+  </footer>
+  {code && <script is:inline src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>}
+  {code && <script is:inline>document.querySelectorAll('pre code').forEach(function (el) { window.hljs && hljs.highlightElement(el); });</script>}
+</body>
+</html>
