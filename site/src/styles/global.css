@@ -113,7 +113,9 @@ section{padding-block:112px}
 .track{display:flex;flex-direction:column;gap:18px;padding:28px;border:1px solid var(--line);border-radius:14px;background:var(--bg)}
 .track h3{font-size:26px;font-weight:700;letter-spacing:-.02em}
 .track ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;flex-grow:1}
-.track li{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid var(--line);font-size:15px;color:#D6D2CB}
+.track li{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:11px 0;border-bottom:1px solid var(--line);font-size:15px;color:#D6D2CB}
+.track li a{color:inherit;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:4px}
+.track li a:hover{color:var(--accent);text-decoration-color:currentColor}
 .track li span.p{font:400 13px/1.6 var(--mono);color:var(--muted);white-space:nowrap}
 .track .btn{align-self:flex-start}
 .track.feature{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
