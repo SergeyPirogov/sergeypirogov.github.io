@@ -56,8 +56,10 @@ section{padding-block:112px}
 .hero-ctas{display:flex;flex-wrap:wrap;gap:12px}
 .portrait{position:relative}
 .portrait{max-width:440px;justify-self:end;width:100%}
-.portrait img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 25%;border-radius:6px;filter:grayscale(1) contrast(1.08) brightness(.95)}
-.counter{position:absolute;left:-56px;bottom:-40px;width:min(330px,90%);background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px 20px;box-shadow:0 24px 60px rgba(0,0,0,.45)}
+.portrait img{position:relative;z-index:1;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:50% 25%;border-radius:14px}
+/* Amber block offset behind the photo ties it to the accent colour. */
+.portrait::before{content:"";position:absolute;inset:20px -20px -20px 20px;background:var(--accent);border-radius:14px}
+.counter{position:absolute;z-index:2;left:-56px;bottom:-40px;width:min(330px,90%);background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px 20px;box-shadow:0 24px 60px rgba(0,0,0,.45)}
 .counter .cmd{font:400 13px/1.4 var(--mono);color:var(--muted);margin:0 0 12px}
 .counter .cmd b{color:var(--accent);font-weight:400}
 .counter .big{font:500 34px/1 var(--mono);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
