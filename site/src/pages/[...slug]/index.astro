@@ -1,13 +1,16 @@
 ---
 // Every old content page at its old URL: /<path>/index.html.
 import Base from '../../layouts/Base.astro';
-import { allEntries, posts, episodes, tagSlug, fmtDate, type Entry } from '../../lib/content';
+import TrainingPage from '../../components/TrainingPage.astro';
+import { LEGACY_TRAINING, allEntries, posts, episodes, tagSlug, fmtDate, type Entry } from '../../lib/content';
 
 export async function getStaticPaths() {
   const entries = (await allEntries())
     .filter((e) => e.type !== 'trainings')
     // The old 2016 English résumé at /author/ is superseded by the homepage.
-    .map((e) => ({ params: { slug: e.slug }, props: e.type === 'about' ? { entry: null, redirect: '/' } : { entry: e, redirect: null } }));
+    // Old training sign-up pages with dead Bootstrap forms are superseded by /trainings/.
+    .map((e) => ({ params: { slug: e.slug }, props: e.type === 'about' ? { entry: null, redirect: '/' }
+      : LEGACY_TRAINING.has(e.slug) ? { entry: null, redirect: '/trainings/' } : { entry: e, redirect: null } }));
   // The old paginated homepage lived at /2/ ... /22/; send it to the blog.
   const pages = Math.ceil((await posts()).length / 12);
   const redirects = Array.from({ length: pages - 1 }, (_, i) => ({
@@ -35,6 +38,7 @@ const section = isPost ? { href: '/blog/', label: 'Blog' } : isTraining ? { href
   <html lang="en"><head><meta charset="utf-8"><meta http-equiv="refresh" content={`0; url=${redirect}`}><link rel="canonical" href={redirect}><title>Moved</title></head><body><a href={redirect}>Moved here</a></body></html>
 ) : (
 <Base title={`${e.title} · Serhii Pirohov`} description={e.summary || plain(e.html)} lang={e.lang} code={hasCode} ogType={isPost ? 'article' : 'website'}>
+  {isTraining ? <TrainingPage e={e} /> : (
   <main>
     <div class="wrap">
       <header class="page-head">
@@ -86,6 +90,7 @@ const section = isPost ? { href: '/blog/', label: 'Blog' } : isTraining ? { href
       )}
     </div>
   </main>
+  )}
   {active && <script is:inline src="/js/payment-v2.js"></script>}
 </Base>
 )}

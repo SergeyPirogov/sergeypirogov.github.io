@@ -1,0 +1,193 @@
+---
+// Training page layout. The .adoc bodies share one shape (intro, then "Who is this for?", "What will you get?",
+// "Which technologies…", "…format", "What is included?"), so the rendered HTML is split into those parts and laid out
+// as a page: header and key facts, a sticky sign-up card, then the program. Unknown sections fall back to prose.
+import type { Entry } from '../lib/content';
+interface Props { e: Entry }
+const { e } = Astro.props;
+
+const priceUsd = e.price?.replace('$', '').replace('/h', '').trim();
+const perHour = !!e.price?.includes('/h');
+const active = e.state === 'active' && !!priceUsd;
+const billSlug = e.slug.replace('trainings/', '').replace(/\//g, '-');
+
+const strip = (h: string) => h.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
+const items = (h: string) => [...h.matchAll(/<li>([\s\S]*?)<\/li>/g)].map((m) => m[1].replace(/<\/?p>/g, '').trim());
+// "<strong>Name</strong> - description" → { name, text }
+const split = (li: string) => {
+  const m = li.match(/^<strong>([\s\S]*?)<\/strong>\s*[-–—]\s*([\s\S]*)$/);
+  return m ? { name: m[1], text: m[2] } : { name: '', text: li };
+};
+
+const [head, ...rest] = e.html.split('<div class="sect2">');
+const intro = [...head.matchAll(/<div class="paragraph">\s*<p>([\s\S]*?)<\/p>/g)].map((m) => m[1]);
+type Sec = { title: string; body: string; kind: 'who' | 'learn' | 'stack' | 'format' | 'included' | 'other' };
+const secs: Sec[] = rest.map((s) => {
+  const title = strip((s.match(/<h3[^>]*>([\s\S]*?)<\/h3>/) ?? [])[1] ?? '');
+  const body = s.replace(/<h3[^>]*>[\s\S]*?<\/h3>/, '').replace(/(<\/div>\s*){2,}$/, '</div>');
+  const t = title.toLowerCase();
+  const kind = t.startsWith('who') ? 'who' : t.startsWith('what will you get') ? 'learn' : t.includes('technolog') ? 'stack'
+    : t.includes('format') ? 'format' : t.includes('included') ? 'included' : 'other';
+  return { title, body, kind };
+});
+const sec = (k: Sec['kind']) => secs.find((s) => s.kind === k);
+const structured = secs.length > 0;
+
+const duration = (e.html.match(/Duration:\s*([^<]+)/) ?? [])[1]?.replace(/\s*\+\s*access to materials/i, '').trim();
+const formatText = sec('format') ? [...sec('format')!.body.matchAll(/<p>([\s\S]*?)<\/p>/g)].map((m) => m[1]).filter((p) => !/Duration:/.test(p)) : [];
+const stack = sec('stack') ? items(sec('stack')!.body).map(split) : [];
+const included = sec('included') ? items(sec('included')!.body).map(strip) : [];
+const learn = sec('learn') ? items(sec('learn')!.body).map(split) : [];
+const who = sec('who') ? items(sec('who')!.body).map(strip) : [];
+const others = secs.filter((s) => s.kind === 'other');
+const facts = [
+  duration && { k: 'Duration', v: duration },
+  { k: 'Format', v: perHour ? '1:1, video call' : 'Live online, with practice' },
+].filter((f): f is { k: string; v: string } => !!f && !!f.v);
+---
+<main class="tp">
+  <div class="wrap tp-grid">
+    <header class="tp-head">
+      <a class="crumb" href="/trainings/">← Trainings</a>
+      <h1 lang={e.lang}>{e.title}</h1>
+      {intro.length > 0 ? <p class="lead tp-lead" set:html={intro.join(' ')} /> : e.summary && <p class="lead tp-lead">{e.summary}</p>}
+      {structured && (
+        <dl class="tp-facts">
+          {facts.map((f) => <div><dt class="label">{f.k}</dt><dd>{f.v}</dd></div>)}
+        </dl>
+      )}
+      {stack.length > 0 && <div class="tags tp-stack">{stack.map((s) => <span class="tag" set:html={s.name || s.text} />)}</div>}
+    </header>
+
+    <aside class="tp-aside" id="signup" aria-label="Sign up">
+      <div class="tp-card">
+        <p class="label" style="margin:0">{active ? 'Sign up' : 'Not open right now'}</p>
+        {priceUsd && <div class="price-big">${priceUsd}{perHour && <span class="per">/hour</span>}</div>}
+        {included.length > 0 && (
+          <ul class="tp-check">{included.map((i) => <li>{i}</li>)}</ul>
+        )}
+        {active ? (
+          <div>
+            <form class="pay-form" novalidate>
+              <label class="label" for="pay-email">{perHour ? "Email for the receipt and booking" : "Email for the receipt and course access"}</label>
+              <input id="pay-email" class="payment-email-input" type="email" placeholder="you@example.com" required autocomplete="email">
+              <button class="btn btn-primary" type="submit" data-price-usd={priceUsd} data-bill-number={billSlug} data-description={e.origTitle}>
+                Pay <span class="pay-amount">${priceUsd}</span>
+              </button>
+            </form>
+            <p class="err" hidden></p>
+          </div>
+        ) : (
+          <a class="btn btn-primary" href="https://t.me/spirogov">Ask on Telegram</a>
+        )}
+        <p class="tp-note">{active ? <>Paid in UAH at today’s rate via Portmone. Questions first? <a href="https://t.me/spirogov">Telegram @spirogov</a></> : 'Write to me and I’ll let you know when the next group starts.'}</p>
+      </div>
+    </aside>
+
+    <div class="tp-body" lang={e.lang}>
+      {!structured && <article class="prose" set:html={e.html} />}
+
+      {who.length > 0 && (
+        <section class="tp-sec">
+          <h2>{sec('who')!.title.replace(/\?$/, '')}</h2>
+          <ul class="tp-who">{who.map((w) => <li>{w}</li>)}</ul>
+        </section>
+      )}
+
+      {learn.length > 0 && (
+        <section class="tp-sec">
+          <h2>{perHour ? 'What you get' : 'What you’ll learn'}</h2>
+          <ol class="tp-learn">
+            {learn.map((l, i) => (
+              <li><span class="n">{String(i + 1).padStart(2, '0')}</span><div>{l.name && <h3 set:html={l.name} />}<p set:html={l.text} /></div></li>
+            ))}
+          </ol>
+        </section>
+      )}
+
+      {formatText.length > 0 && (
+        <section class="tp-sec">
+          <h2>How it works</h2>
+          <div class="prose" style="padding:0">{formatText.map((p) => <p set:html={p} />)}</div>
+        </section>
+      )}
+
+      {others.map((s) => (
+        <section class="tp-sec">
+          <h2>{s.title.replace(/\?$/, '')}</h2>
+          <div class="prose" style="padding:0" set:html={s.body} />
+        </section>
+      ))}
+
+      <section class="tp-sec tp-author">
+        <img src="/img/me.jpg" alt="Serhii Pirohov" width="96" height="96" loading="lazy">
+        <div>
+          <p class="label" style="margin:0 0 6px">Your trainer</p>
+          <h2 style="font-size:24px;letter-spacing:-.02em">Serhii Pirohov</h2>
+          <p>QA Lead at mono, 13 years in test automation at BlaBlaCar, EPAM and Ciklum. Author of webdriver-manager. Best Quality Assurance Specialist 2018, Ukrainian IT Awards.</p>
+        </div>
+      </section>
+
+      <div class="tp-end">
+        {active ? <a class="btn btn-primary" href="#signup">Sign up · ${priceUsd}{perHour && '/hour'}</a> : <a class="btn btn-primary" href="https://t.me/spirogov">Ask on Telegram</a>}
+        <a class="btn btn-ghost" href="/trainings/">All trainings</a>
+      </div>
+    </div>
+  </div>
+</main>
+
+<style is:global>
+.tp-grid{display:grid;grid-template-columns:minmax(0,1fr) 380px;grid-template-areas:"head aside" "body aside";gap:0 72px;padding-bottom:96px}
+.tp-head{grid-area:head;padding-block:72px 8px}
+.tp-head h1{font-size:clamp(36px,5.2vw,64px);line-height:1.02;font-weight:800;letter-spacing:-.035em;max-width:18ch}
+.tp-lead{margin:24px 0 0;font-size:19px;line-height:1.6;max-width:34em}
+.tp-facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));margin:40px 0 0;border-block:1px solid var(--line)}
+.tp-facts > div{padding:18px 20px 18px 0}
+.tp-facts > div + div{padding-left:20px;border-left:1px solid var(--line)}
+.tp-facts dd{margin:6px 0 0;font-weight:500}
+.tp-stack{margin-top:24px}
+.tp-aside{grid-area:aside;padding-top:72px}
+.tp-card{position:sticky;top:96px;display:flex;flex-direction:column;gap:20px;padding:28px;border-radius:16px;background:var(--surface);border:1px solid var(--line)}
+.tp-card .price-big{font-size:48px}
+.tp-card .per{font-size:16px;color:var(--muted)}
+.tp-check{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px;font-size:15px;color:#D6D2CB}
+.tp-check li{display:flex;gap:10px}
+.tp-check li::before{content:"✓";color:var(--accent);font-weight:600}
+.tp-card form{display:flex;flex-direction:column;gap:10px;padding-top:20px;border-top:1px solid var(--line)}
+.tp-card input{min-height:52px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--fg);font:400 16px var(--body)}
+.tp-card input:focus{outline:2px solid var(--accent);outline-offset:1px}
+.tp-card input.is-invalid{border-color:#E5604D}
+.tp-card .btn{justify-content:center;min-height:52px;border:0;cursor:pointer}
+.tp-card .btn[disabled]{opacity:.6;cursor:wait}
+.tp-card .err{margin:0;color:#F08A7A;font-size:15px}
+.tp-note{margin:0;font-size:14px;line-height:1.5;color:var(--dim)}
+.tp-note a{color:var(--muted)}
+.tp-body{grid-area:body;min-width:0}
+.tp-sec{padding:64px 0 0}
+.tp-sec > h2{font-size:clamp(28px,3vw,36px);margin-bottom:28px}
+.tp-who{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.tp-who li{padding:20px;border:1px solid var(--line);border-radius:12px;line-height:1.45}
+.tp-learn{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.tp-learn li{display:grid;grid-template-columns:56px 1fr;gap:8px;padding:22px 0;border-bottom:1px solid var(--line)}
+.tp-learn .n{font:500 14px/1.9 var(--mono);color:var(--accent)}
+.tp-learn h3{font-size:20px;letter-spacing:-.01em}
+.tp-learn p{margin:6px 0 0;color:var(--muted)}
+.tp-tools > div{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
+.tp-author{display:flex;gap:24px;align-items:flex-start;margin-top:64px;padding:28px;border:1px solid var(--line);border-radius:16px}
+.tp-author img{width:96px;height:96px;border-radius:50%;object-fit:cover;flex:none}
+.tp-author p:last-child{margin:10px 0 0;color:var(--muted)}
+.tp-end{display:flex;flex-wrap:wrap;gap:12px;margin-top:48px}
+@media (max-width:960px){
+  .tp-grid{grid-template-columns:minmax(0,1fr);grid-template-areas:"head" "aside" "body"}
+  .tp-aside{padding-top:32px}
+  .tp-card{position:static}
+}
+@media (max-width:560px){
+  .tp-who{grid-template-columns:1fr}
+  .tp-facts{grid-template-columns:1fr 1fr}
+  .tp-facts > div:nth-child(odd){padding-left:0;border-left:0}
+  .tp-facts > div:nth-child(n+3){border-top:1px solid var(--line)}
+  .tp-author{flex-direction:column}
+  .tp-tools > div{flex-direction:column;gap:2px}
+}
+</style>

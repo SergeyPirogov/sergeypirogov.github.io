@@ -15,7 +15,7 @@ const { slug } = Astro.props as { slug: string };
 const tag = slug;
 const label = tag!.replace(/"/g, '');
 ---
-<Base title={`#${label} · Blog · Serhii Pirohov`}>
+<Base title={`#${label} · Blog · Serhii Pirohov`} canonical={new URL(`/tags/${tag}.html`, Astro.site).href}>
   <main class="wrap" style="padding-bottom:96px">
     <header class="page-head">
       <a class="crumb" href="/blog/">← Blog</a>

@@ -103,6 +103,9 @@ async function load(file: string): Promise<Entry | null> {
   };
 }
 
+// Old sign-up pages (dead Bootstrap forms posting to formspree); they redirect to /trainings/.
+export const LEGACY_TRAINING = new Set(['training', 'course', 'workshop', 'workshop-online', 'consult']);
+
 let cache: Promise<Entry[]> | null = null;
 export function allEntries(): Promise<Entry[]> {
   cache ??= Promise.all(walk(CONTENT_DIR).map(load)).then((l) => l.filter((e): e is Entry => e !== null));
