@@ -83,6 +83,12 @@
   "active": true,
   "title": "Тренінг зі скріншот-тестування з Playwright і pixeltwin"
  },
+ "software-factory": {
+  "usd": 30,
+  "perHour": false,
+  "active": true,
+  "title": "Тренінг Software Factory для QA: тестування в розробці з AI-агентами"
+ },
  "test-cases-as-code": {
   "usd": 30,
   "perHour": false,
