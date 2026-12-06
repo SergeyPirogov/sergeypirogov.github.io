@@ -1,40 +1,20 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<rss xmlns:dc="http://purl.org/dc/elements/1.1/"
-     xmlns:content="http://purl.org/rss/1.0/modules/content/"
-     xmlns:atom="http://www.w3.org/2005/Atom" version="2.0"
-     xmlns:media="http://search.yahoo.com/mrss/">
-  <channel>
-    <title>
-        <![CDATA[Заметки Автоматизатора]]>
-    </title>
-    <description>
-        <![CDATA[Автоматизация рутины приоритетнее давления массой]]>
-    </description>
-    <link>http://automation-remarks.com</link>
-    <atom:link href="http://automation-remarks.com/rss/index.rss" rel="self" type="application/rss+xml" />
-    <ttl>60</ttl>
-    <language>en-gb</language>
-    <pubDate>Mon, 23 Nov 2026 13:39:14 +0000</pubDate>
-    <lastBuildDate>Mon, 23 Nov 2026 13:39:14 +0000</lastBuildDate>
-
-        <item>
-          <title>
-              Вечір бруду 2023
-          </title>
-          <link>http://automation-remarks.com/2023/dirty-night-2023-1/index.html</link>
-          <pubDate>Thu, 26 Jan 2023 00:00:00 +0000</pubDate>
-          <guid isPermaLink="false">2023/dirty-night-2023-1/index.html</guid>
-          <description>
-                        Вечір бруду
-          </description>
-          <content:encoded>
-                        &lt;div class=&quot;paragraph&quot;&gt;
-&lt;p&gt;Черговий випуск &quot;вечора бруду&quot;.&lt;/p&gt;
+<rss version="2.0"><channel>
+  <title>Automation Remarks</title>
+  <link>https://automation-remarks.com/</link>
+  <description>Serhii Pirohov on test automation</description>
+    <item>
+      <title>Вечір бруду 2023</title>
+      <link>https://automation-remarks.com/2023/dirty-night-2023-1/</link>
+      <guid>https://automation-remarks.com/2023/dirty-night-2023-1/</guid>
+      <pubDate>Thu, 26 Jan 2023 00:00:00 GMT</pubDate>
+      <description>&lt;div class="paragraph"&gt;
+&lt;p&gt;Черговий випуск "вечора бруду".&lt;/p&gt;
 &lt;/div&gt;
-&lt;div class=&quot;paragraph&quot;&gt;
+&lt;div class="paragraph"&gt;
 &lt;p&gt;Теми:&lt;/p&gt;
 &lt;/div&gt;
-&lt;div class=&quot;ulist&quot;&gt;
+&lt;div class="ulist"&gt;
 &lt;ul&gt;
 &lt;li&gt;
 &lt;p&gt;Україномовне комюніті&lt;/p&gt;
@@ -53,462 +33,343 @@
 &lt;/li&gt;
 &lt;/ul&gt;
 &lt;/div&gt;
-&lt;div class=&quot;paragraph&quot;&gt;
+&lt;div class="paragraph"&gt;
 &lt;p&gt;Збір на балістичні шоломи&lt;/p&gt;
 &lt;/div&gt;
-&lt;div class=&quot;paragraph&quot;&gt;
+&lt;div class="paragraph"&gt;
 &lt;p&gt;🔗Посилання на банку&lt;/p&gt;
 &lt;/div&gt;
-&lt;div class=&quot;paragraph&quot;&gt;
-&lt;p&gt;&lt;a href=&quot;https://send.monobank.ua/jar/6KFEdwf2d8&quot; class=&quot;bare&quot;&gt;https://send.monobank.ua/jar/6KFEdwf2d8&lt;/a&gt;&lt;/p&gt;
+&lt;div class="paragraph"&gt;
+&lt;p&gt;&lt;a href="https://send.monobank.ua/jar/6KFEdwf2d8" class="bare"&gt;https://send.monobank.ua/jar/6KFEdwf2d8&lt;/a&gt;&lt;/p&gt;
 &lt;/div&gt;
-&lt;div class=&quot;embed-responsive embed-responsive-16by9&quot;&gt;
-  &lt;iframe class=&quot;embed-responsive-item&quot; src=&quot;https://www.youtube.com/embed/r4lAFFxECxw&quot; allowfullscreen&gt;&lt;/iframe&gt;
-&lt;/div&gt;
-          </content:encoded>
-        </item>
-        <item>
-          <title>
-              Не баг, а фіча #5
-          </title>
-          <link>http://automation-remarks.com/2023/not-a-bug-5/index.html</link>
-          <pubDate>Tue, 27 Dec 2022 00:00:00 +0000</pubDate>
-          <guid isPermaLink="false">2023/not-a-bug-5/index.html</guid>
-          <description>
-                        Випуск подкасту Не баг, а фіча
-          </description>
-          <content:encoded>
-                        &lt;div class=&quot;paragraph&quot;&gt;
+&lt;div class="embed-responsive embed-responsive-16by9"&gt;
+  &lt;iframe class="embed-responsive-item" src="https://www.youtube.com/embed/r4lAFFxECxw" allowfullscreen&gt;&lt;/iframe&gt;
+&lt;/div&gt;</description>
+    </item>
+    <item>
+      <title>Не баг, а фіча #5</title>
+      <link>https://automation-remarks.com/2023/not-a-bug-5/</link>
+      <guid>https://automation-remarks.com/2023/not-a-bug-5/</guid>
+      <pubDate>Tue, 27 Dec 2022 00:00:00 GMT</pubDate>
+      <description>&lt;div class="paragraph"&gt;
 &lt;p&gt;Новий україномовний подкаст - It&amp;#8217;s not a bug, it&amp;#8217;s a feature&lt;/p&gt;
 &lt;/div&gt;
-&lt;div class=&quot;embed-responsive embed-responsive-16by9&quot;&gt;
-  &lt;iframe class=&quot;embed-responsive-item&quot; src=&quot;https://www.youtube.com/embed/bGhIJqmzN4M&quot; allowfullscreen&gt;&lt;/iframe&gt;
-&lt;/div&gt;
-          </content:encoded>
-        </item>
-        <item>
-          <title>
-              Не баг, а фіча #4
-          </title>
-          <link>http://automation-remarks.com/2023/not-a-bug-4/index.html</link>
-          <pubDate>Sun, 27 Nov 2022 00:00:00 +0000</pubDate>
-          <guid isPermaLink="false">2023/not-a-bug-4/index.html</guid>
-          <description>
-                        Випуск подкасту Не баг, а фіча
-          </description>
-          <content:encoded>
-                        &lt;div class=&quot;paragraph&quot;&gt;
+&lt;div class="embed-responsive embed-responsive-16by9"&gt;
+  &lt;iframe class="embed-responsive-item" src="https://www.youtube.com/embed/bGhIJqmzN4M" allowfullscreen&gt;&lt;/iframe&gt;
+&lt;/div&gt;</description>
+    </item>
+    <item>
+      <title>Не баг, а фіча #4</title>
+      <link>https://automation-remarks.com/2023/not-a-bug-4/</link>
+      <guid>https://automation-remarks.com/2023/not-a-bug-4/</guid>
+      <pubDate>Sun, 27 Nov 2022 00:00:00 GMT</pubDate>
+      <description>&lt;div class="paragraph"&gt;
 &lt;p&gt;Новий україномовний подкаст - It&amp;#8217;s not a bug, it&amp;#8217;s a feature&lt;/p&gt;
 &lt;/div&gt;
-&lt;div class=&quot;embed-responsive embed-responsive-16by9&quot;&gt;
-  &lt;iframe class=&quot;embed-responsive-item&quot; src=&quot;https://www.youtube.com/embed/xAG7rvMcbAQ&quot; allowfullscreen&gt;&lt;/iframe&gt;
-&lt;/div&gt;
-          </content:encoded>
-        </item>
-        <item>
-          <title>
-              Зустрічайте новий подкаст - Не баг, а фіча!
-          </title>
-          <link>http://automation-remarks.com/2022/qaguild-live68/index.html</link>
-          <pubDate>Wed, 31 Aug 2022 00:00:00 +0000</pubDate>
-          <guid isPermaLink="false">2022/qaguild-live68/index.html</guid>
-          <description>
-                        Анонс подкасту
-          </description>
-          <content:encoded>
-                        &lt;div class=&quot;paragraph&quot;&gt;
+&lt;div class="embed-responsive embed-responsive-16by9"&gt;
+  &lt;iframe class="embed-responsive-item" src="https://www.youtube.com/embed/xAG7rvMcbAQ" allowfullscreen&gt;&lt;/iframe&gt;
+&lt;/div&gt;</description>
+    </item>
+    <item>
+      <title>Зустрічайте новий подкаст - Не баг, а фіча!</title>
+      <link>https://automation-remarks.com/2022/qaguild-live68/</link>
+      <guid>https://automation-remarks.com/2022/qaguild-live68/</guid>
+      <pubDate>Wed, 31 Aug 2022 00:00:00 GMT</pubDate>
+      <description>&lt;div class="paragraph"&gt;
 &lt;p&gt;Новий україномовний подкаст - It&amp;#8217;s not a bug, it&amp;#8217;s a feature&lt;/p&gt;
 &lt;/div&gt;
-&lt;div class=&quot;embed-responsive embed-responsive-16by9&quot;&gt;
-  &lt;iframe class=&quot;embed-responsive-item&quot; src=&quot;https://www.youtube.com/embed/tl0wpM0fyrQ&quot; allowfullscreen&gt;&lt;/iframe&gt;
-&lt;/div&gt;
-          </content:encoded>
-        </item>
-        <item>
-          <title>
-              Вечір бруду - новини світу тестування за липень 2022
-          </title>
-          <link>http://automation-remarks.com/2022/qaguild-live67/index.html</link>
-          <pubDate>Tue, 16 Aug 2022 00:00:00 +0000</pubDate>
-          <guid isPermaLink="false">2022/qaguild-live67/index.html</guid>
-          <description>
-                        Незважаючи на війну та умови, ми продовжуємо робити огляд новин зі світу тестування
-          </description>
-          <content:encoded>
-                        &lt;div class=&quot;paragraph&quot;&gt;
+&lt;div class="embed-responsive embed-responsive-16by9"&gt;
+  &lt;iframe class="embed-responsive-item" src="https://www.youtube.com/embed/tl0wpM0fyrQ" allowfullscreen&gt;&lt;/iframe&gt;
+&lt;/div&gt;</description>
+    </item>
+    <item>
+      <title>Вечір бруду - новини світу тестування за липень 2022</title>
+      <link>https://automation-remarks.com/2022/qaguild-live67/</link>
+      <guid>https://automation-remarks.com/2022/qaguild-live67/</guid>
+      <pubDate>Tue, 16 Aug 2022 00:00:00 GMT</pubDate>
+      <description>&lt;div class="paragraph"&gt;
 &lt;p&gt;Незважаючи на війну та умови, ми продовжуємо робити огляд новин зі світу тестування&lt;/p&gt;
 &lt;/div&gt;
-&lt;div class=&quot;embed-responsive embed-responsive-16by9&quot;&gt;
-  &lt;iframe class=&quot;embed-responsive-item&quot; src=&quot;https://www.youtube.com/embed/-SGhZRo7IZk&quot; allowfullscreen&gt;&lt;/iframe&gt;
-&lt;/div&gt;
-          </content:encoded>
-        </item>
-        <item>
-          <title>
-              Вечір бруду - Як айтішніки з дронами допомогають аеророзвідці
-          </title>
-          <link>http://automation-remarks.com/2022/qaguild-live66/index.html</link>
-          <pubDate>Sat, 16 Jul 2022 00:00:00 +0000</pubDate>
-          <guid isPermaLink="false">2022/qaguild-live66/index.html</guid>
-          <description>
-                        Вечір бруду - Як айтішніки з дронами допомогають аеророзвідці
-          </description>
-          <content:encoded>
-                        &lt;div class=&quot;paragraph&quot;&gt;
+&lt;div class="embed-responsive embed-responsive-16by9"&gt;
+  &lt;iframe class="embed-responsive-item" src="https://www.youtube.com/embed/-SGhZRo7IZk" allowfullscreen&gt;&lt;/iframe&gt;
+&lt;/div&gt;</description>
+    </item>
+    <item>
+      <title>Вечір бруду - Як айтішніки з дронами допомогають аеророзвідці</title>
+      <link>https://automation-remarks.com/2022/qaguild-live66/</link>
+      <guid>https://automation-remarks.com/2022/qaguild-live66/</guid>
+      <pubDate>Sat, 16 Jul 2022 00:00:00 GMT</pubDate>
+      <description>&lt;div class="paragraph"&gt;
 &lt;p&gt;Вечір бруду - Як айтішніки з дронами допомогають аеророзвідці&lt;/p&gt;
 &lt;/div&gt;
-&lt;div class=&quot;embed-responsive embed-responsive-16by9&quot;&gt;
-  &lt;iframe class=&quot;embed-responsive-item&quot; src=&quot;https://www.youtube.com/embed/NAqoV1EM98M&quot; allowfullscreen&gt;&lt;/iframe&gt;
-&lt;/div&gt;
-          </content:encoded>
-        </item>
-        <item>
-          <title>
-              Вечір Бруду - про війну, допомогу від компаній, волонтерство і роботу у воєнні часи
-          </title>
-          <link>http://automation-remarks.com/2022/qaguild-live65/index.html</link>
-          <pubDate>Sun, 3 Jul 2022 00:00:00 +0000</pubDate>
-          <guid isPermaLink="false">2022/qaguild-live65/index.html</guid>
-          <description>
-                        Вечір Бруду - про війну, допомогу від компаній, волонтерство і роботу у воєнні часи
-          </description>
-          <content:encoded>
-                        &lt;div class=&quot;paragraph&quot;&gt;
+&lt;div class="embed-responsive embed-responsive-16by9"&gt;
+  &lt;iframe class="embed-responsive-item" src="https://www.youtube.com/embed/NAqoV1EM98M" allowfullscreen&gt;&lt;/iframe&gt;
+&lt;/div&gt;</description>
+    </item>
+    <item>
+      <title>Вечір Бруду - про війну, допомогу від компаній, волонтерство і роботу у воєнні часи</title>
+      <link>https://automation-remarks.com/2022/qaguild-live65/</link>
+      <guid>https://automation-remarks.com/2022/qaguild-live65/</guid>
+      <pubDate>Sun, 03 Jul 2022 00:00:00 GMT</pubDate>
+      <description>&lt;div class="paragraph"&gt;
 &lt;p&gt;Вечір Бруду - про війну, допомогу від компаній, волонтерство і роботу у воєнні часи&lt;/p&gt;
 &lt;/div&gt;
-&lt;div class=&quot;embed-responsive embed-responsive-16by9&quot;&gt;
-  &lt;iframe class=&quot;embed-responsive-item&quot; src=&quot;https://www.youtube.com/embed/nLoCsKJn_fY&quot; allowfullscreen&gt;&lt;/iframe&gt;
-&lt;/div&gt;
-          </content:encoded>
-        </item>
-        <item>
-          <title>
-              Reqover for API testing
-          </title>
-          <link>http://automation-remarks.com/2022/qaguild-64/index.html</link>
-          <pubDate>Fri, 1 Jul 2022 00:00:00 +0000</pubDate>
-          <guid isPermaLink="false">2022/qaguild-64/index.html</guid>
-          <description>
-                        Огляд інстрменту для вимірювання покриття API тестів
-          </description>
-          <content:encoded>
-                        &lt;div class=&quot;paragraph&quot;&gt;
+&lt;div class="embed-responsive embed-responsive-16by9"&gt;
+  &lt;iframe class="embed-responsive-item" src="https://www.youtube.com/embed/nLoCsKJn_fY" allowfullscreen&gt;&lt;/iframe&gt;
+&lt;/div&gt;</description>
+    </item>
+    <item>
+      <title>Reqover for API testing</title>
+      <link>https://automation-remarks.com/2022/qaguild-64/</link>
+      <guid>https://automation-remarks.com/2022/qaguild-64/</guid>
+      <pubDate>Fri, 01 Jul 2022 00:00:00 GMT</pubDate>
+      <description>&lt;div class="paragraph"&gt;
 &lt;p&gt;Огляд інструменту для вимірювання покриття API тестів з допомогою Swagger&lt;/p&gt;
 &lt;/div&gt;
-&lt;div class=&quot;embed-responsive embed-responsive-16by9&quot;&gt;
-  &lt;iframe class=&quot;embed-responsive-item&quot; src=&quot;https://www.youtube.com/embed/Gd6Pddhwvkk&quot; allowfullscreen&gt;&lt;/iframe&gt;
-&lt;/div&gt;
-          </content:encoded>
-        </item>
-        <item>
-          <title>
-              Вечір бруду - новини світу тестування за травень 2022
-          </title>
-          <link>http://automation-remarks.com/2022/qaguild-live63/index.html</link>
-          <pubDate>Sun, 19 Jun 2022 00:00:00 +0000</pubDate>
-          <guid isPermaLink="false">2022/qaguild-live63/index.html</guid>
-          <description>
-                        Незважаючи на війну та умови, ми продовжуємо робити огляд новин зі світу тестування
-          </description>
-          <content:encoded>
-                        &lt;div class=&quot;paragraph&quot;&gt;
+&lt;div class="embed-responsive embed-responsive-16by9"&gt;
+  &lt;iframe class="embed-responsive-item" src="https://www.youtube.com/embed/Gd6Pddhwvkk" allowfullscreen&gt;&lt;/iframe&gt;
+&lt;/div&gt;</description>
+    </item>
+    <item>
+      <title>Вечір бруду - новини світу тестування за травень 2022</title>
+      <link>https://automation-remarks.com/2022/qaguild-live63/</link>
+      <guid>https://automation-remarks.com/2022/qaguild-live63/</guid>
+      <pubDate>Sun, 19 Jun 2022 00:00:00 GMT</pubDate>
+      <description>&lt;div class="paragraph"&gt;
 &lt;p&gt;Незважаючи на війну та умови, ми продовжуємо робити огляд новин зі світу тестування.&lt;/p&gt;
 &lt;/div&gt;
-&lt;div class=&quot;embed-responsive embed-responsive-16by9&quot;&gt;
-  &lt;iframe class=&quot;embed-responsive-item&quot; src=&quot;https://www.youtube.com/embed/Az2en9n-FJo&quot; allowfullscreen&gt;&lt;/iframe&gt;
-&lt;/div&gt;
-          </content:encoded>
-        </item>
-        <item>
-          <title>
-              Python Webdriver manager
-          </title>
-          <link>http://automation-remarks.com/2022/python-webdriver-manager/index.html</link>
-          <pubDate>Tue, 24 May 2022 00:00:00 +0000</pubDate>
-          <guid isPermaLink="false">2022/python-webdriver-manager/index.html</guid>
-          <description>
-                        About Python Webdriver manager
-          </description>
-          <content:encoded>
-                        &lt;div id=&quot;preamble&quot;&gt;
-&lt;div class=&quot;sectionbody&quot;&gt;
-&lt;div class=&quot;paragraph&quot;&gt;
+&lt;div class="embed-responsive embed-responsive-16by9"&gt;
+  &lt;iframe class="embed-responsive-item" src="https://www.youtube.com/embed/Az2en9n-FJo" allowfullscreen&gt;&lt;/iframe&gt;
+&lt;/div&gt;</description>
+    </item>
+    <item>
+      <title>Python Webdriver manager</title>
+      <link>https://automation-remarks.com/2022/python-webdriver-manager/</link>
+      <guid>https://automation-remarks.com/2022/python-webdriver-manager/</guid>
+      <pubDate>Tue, 24 May 2022 00:00:00 GMT</pubDate>
+      <description>&lt;div id="preamble"&gt;
+&lt;div class="sectionbody"&gt;
+&lt;div class="paragraph"&gt;
 &lt;p&gt;We all know that we need to have browser drivers, .exe files like chromedriver.exe and geckodriver.exe in case of windows environment or binary files like chromedriver and gheckodriver in case of linux distributions, in order to run our selenium webdriver automation scripts on chrome and firefox browsers.&lt;/p&gt;
 &lt;/div&gt;
-&lt;div class=&quot;paragraph&quot;&gt;
+&lt;div class="paragraph"&gt;
 &lt;p&gt;And also we need to set the path of these files in our script like below or need to add location to the class path.&lt;/p&gt;
 &lt;/div&gt;
-&lt;div class=&quot;listingblock&quot;&gt;
-&lt;div class=&quot;content&quot;&gt;
-&lt;pre class=&quot;prettyprint highlight&quot;&gt;&lt;code data-lang=&quot;python&quot;&gt;driver = webdriver.Chrome(executable_path=&quot;/path/to/binary/chromedriver&quot;)&lt;/code&gt;&lt;/pre&gt;
+&lt;div class="listingblock"&gt;
+&lt;div class="content"&gt;
+&lt;pre class="highlightjs highlight"&gt;&lt;code class="language-python hljs" data-lang="python"&gt;driver = webdriver.Chrome(executable_path="/path/to/binary/chromedriver")&lt;/code&gt;&lt;/pre&gt;
 &lt;/div&gt;
 &lt;/div&gt;
-&lt;div class=&quot;listingblock&quot;&gt;
-&lt;div class=&quot;content&quot;&gt;
-&lt;pre class=&quot;prettyprint highlight&quot;&gt;&lt;code data-lang=&quot;python&quot;&gt;driver = webdriver.Firefox(executable_path=&quot;/path/to/binary/firefoxdriver&quot;)&lt;/code&gt;&lt;/pre&gt;
+&lt;div class="listingblock"&gt;
+&lt;div class="content"&gt;
+&lt;pre class="highlightjs highlight"&gt;&lt;code class="language-python hljs" data-lang="python"&gt;driver = webdriver.Firefox(executable_path="/path/to/binary/firefoxdriver")&lt;/code&gt;&lt;/pre&gt;
 &lt;/div&gt;
 &lt;/div&gt;
-&lt;div class=&quot;paragraph&quot;&gt;
+&lt;div class="paragraph"&gt;
 &lt;p&gt;If the path is not defined/given or if the path provided is wrong, we will get an exceptions. And it is mandatory for all browsers to have browser drivers.&lt;/p&gt;
 &lt;/div&gt;
-&lt;div class=&quot;listingblock&quot;&gt;
-&lt;div class=&quot;content&quot;&gt;
-&lt;pre class=&quot;prettyprint highlight&quot;&gt;&lt;code data-lang=&quot;python&quot;&gt;selenium.common.exceptions.WebDriverException: Message: &apos;geckodriver&apos; executable needs to be in PATH.&lt;/code&gt;&lt;/pre&gt;
+&lt;div class="listingblock"&gt;
+&lt;div class="content"&gt;
+&lt;pre class="highlightjs highlight"&gt;&lt;code class="language-python hljs" data-lang="python"&gt;selenium.common.exceptions.WebDriverException: Message: 'geckodriver' executable needs to be in PATH.&lt;/code&gt;&lt;/pre&gt;
 &lt;/div&gt;
 &lt;/div&gt;
-&lt;div class=&quot;listingblock&quot;&gt;
-&lt;div class=&quot;content&quot;&gt;
-&lt;pre class=&quot;prettyprint highlight&quot;&gt;&lt;code data-lang=&quot;python&quot;&gt;selenium.common.exceptions.WebDriverException: Message: &apos;chromedriver&apos; executable needs to be in PATH. Please see https://sites.google.com/a/chromium.org/chromedriver/home&lt;/code&gt;&lt;/pre&gt;
+&lt;div class="listingblock"&gt;
+&lt;div class="content"&gt;
+&lt;pre class="highlightjs highlight"&gt;&lt;code class="language-python hljs" data-lang="python"&gt;selenium.common.exceptions.WebDriverException: Message: 'chromedriver' executable needs to be in PATH. Please see https://sites.google.com/a/chromium.org/chromedriver/home&lt;/code&gt;&lt;/pre&gt;
 &lt;/div&gt;
 &lt;/div&gt;
-&lt;div class=&quot;paragraph&quot;&gt;
+&lt;div class="paragraph"&gt;
 &lt;p&gt;To avoid this error, we need to manually download and manage these browser drivers for each operating systems/environments which is very painful and time consuming. Above all we also have to check and update relevant drivers when new versions of the binaries are released or new browsers versions are released along with compatibility for driver to browser.&lt;/p&gt;
 &lt;/div&gt;
-&lt;div class=&quot;paragraph&quot;&gt;
+&lt;div class="paragraph"&gt;
 &lt;p&gt;That is why webdriver-manager for Python has been developed. It helps us to manage driver related settings automatically for python. This package downloads binaries/executables in an automated way and helps us to avoid all the manual steps that we do previously related to drivers to run our tests.&lt;/p&gt;
 &lt;/div&gt;
-&lt;div class=&quot;paragraph&quot;&gt;
-&lt;p&gt;It supports browsers such as Chrome, Firefox, Brave,Opera, Microsoft Edge, or Internet Explorer. You can check that in project page &lt;a href=&quot;https://github.com/SergeyPirogov/webdriver_manager&quot;&gt;here&lt;/a&gt;.&lt;/p&gt;
+&lt;div class="paragraph"&gt;
+&lt;p&gt;It supports browsers such as Chrome, Firefox, Brave,Opera, Microsoft Edge, or Internet Explorer. You can check that in project page &lt;a href="https://github.com/SergeyPirogov/webdriver_manager"&gt;here&lt;/a&gt;.&lt;/p&gt;
 &lt;/div&gt;
 &lt;/div&gt;
 &lt;/div&gt;
-&lt;div class=&quot;sect1&quot;&gt;
-&lt;h2 id=&quot;_how_do_we_use_this_in_your_project&quot;&gt;How do we use this in your project?&lt;/h2&gt;
-&lt;div class=&quot;sectionbody&quot;&gt;
-&lt;div class=&quot;paragraph&quot;&gt;
+&lt;div class="sect1"&gt;
+&lt;h2 id="_how_do_we_use_this_in_your_project"&gt;How do we use this in your project?&lt;/h2&gt;
+&lt;div class="sectionbody"&gt;
+&lt;div class="paragraph"&gt;
 &lt;p&gt;Only setup required is to install this package using ‘pip’.&lt;/p&gt;
 &lt;/div&gt;
-&lt;div class=&quot;listingblock&quot;&gt;
-&lt;div class=&quot;content&quot;&gt;
-&lt;pre class=&quot;prettyprint highlight&quot;&gt;&lt;code data-lang=&quot;python&quot;&gt;pip install webdriver-manager&lt;/code&gt;&lt;/pre&gt;
+&lt;div class="listingblock"&gt;
+&lt;div class="content"&gt;
+&lt;pre class="highlightjs highlight"&gt;&lt;code class="language-python hljs" data-lang="python"&gt;pip install webdriver-manager&lt;/code&gt;&lt;/pre&gt;
 &lt;/div&gt;
 &lt;/div&gt;
-&lt;div class=&quot;paragraph&quot;&gt;
+&lt;div class="paragraph"&gt;
 &lt;p&gt;That’s it! We are all set. Just import this module in your python project and start using it.&lt;/p&gt;
 &lt;/div&gt;
-&lt;div class=&quot;paragraph&quot;&gt;
+&lt;div class="paragraph"&gt;
 &lt;p&gt;For Chrome:&lt;/p&gt;
 &lt;/div&gt;
-&lt;div class=&quot;listingblock&quot;&gt;
-&lt;div class=&quot;content&quot;&gt;
-&lt;pre class=&quot;prettyprint highlight&quot;&gt;&lt;code data-lang=&quot;python&quot;&gt;from webdriver_manager.chrome import ChromeDriverManager
+&lt;div class="listingblock"&gt;
+&lt;div class="content"&gt;
+&lt;pre class="highlightjs highlight"&gt;&lt;code class="language-python hljs" data-lang="python"&gt;from webdriver_manager.chrome import ChromeDriverManager
 from selenium import webdriver
 
 driver = webdriver.Chrome(executable_path=ChromeDriverManager().install())
-driver.get(&quot;http://www.google.com/&quot;)
+driver.get("http://www.google.com/")
 print(driver.title)
 driver.quit()&lt;/code&gt;&lt;/pre&gt;
 &lt;/div&gt;
 &lt;/div&gt;
-&lt;div class=&quot;paragraph&quot;&gt;
+&lt;div class="paragraph"&gt;
 &lt;p&gt;For Firefox:&lt;/p&gt;
 &lt;/div&gt;
-&lt;div class=&quot;listingblock&quot;&gt;
-&lt;div class=&quot;content&quot;&gt;
-&lt;pre class=&quot;prettyprint highlight&quot;&gt;&lt;code data-lang=&quot;python&quot;&gt;from webdriver_manager.firefox import GeckoDriverManager
+&lt;div class="listingblock"&gt;
+&lt;div class="content"&gt;
+&lt;pre class="highlightjs highlight"&gt;&lt;code class="language-python hljs" data-lang="python"&gt;from webdriver_manager.firefox import GeckoDriverManager
 from selenium import webdriver
 
 driver = webdriver.Firefox(executable_path=GeckoDriverManager().install())
-driver.get(&quot;http://www.google.com/&quot;)
+driver.get("http://www.google.com/")
 print(driver.title)
 driver.quit()&lt;/code&gt;&lt;/pre&gt;
 &lt;/div&gt;
 &lt;/div&gt;
-&lt;div class=&quot;paragraph&quot;&gt;
+&lt;div class="paragraph"&gt;
 &lt;p&gt;It can work with both Selenium 3 and Selenium 4 versions. The only difference is the way to pass it via driver constructor. For Selenium 4 instead of executable_path you have to pass service variable:&lt;/p&gt;
 &lt;/div&gt;
-&lt;div class=&quot;listingblock&quot;&gt;
-&lt;div class=&quot;content&quot;&gt;
-&lt;pre class=&quot;prettyprint highlight&quot;&gt;&lt;code data-lang=&quot;python&quot;&gt;from selenium import webdriver
+&lt;div class="listingblock"&gt;
+&lt;div class="content"&gt;
+&lt;pre class="highlightjs highlight"&gt;&lt;code class="language-python hljs" data-lang="python"&gt;from selenium import webdriver
 from selenium.webdriver.chrome.service import Service
 from webdriver_manager.chrome import ChromeDriverManager
 
 driver = webdriver.Chrome(service=Service(ChromeDriverManager().install()))
-driver.get(&quot;http://www.google.com/&quot;)
+driver.get("http://www.google.com/")
 print(driver.title)
 driver.quit()&lt;/code&gt;&lt;/pre&gt;
 &lt;/div&gt;
 &lt;/div&gt;
-&lt;div class=&quot;paragraph&quot;&gt;
+&lt;div class="paragraph"&gt;
 &lt;p&gt;webdriver_manager, by default, tries to download the latest version of a given driver binary. To use a specific version of driver, pass the driver version like below.&lt;/p&gt;
 &lt;/div&gt;
-&lt;div class=&quot;listingblock&quot;&gt;
-&lt;div class=&quot;content&quot;&gt;
-&lt;pre class=&quot;prettyprint highlight&quot;&gt;&lt;code data-lang=&quot;python&quot;&gt;webdriver.Chrome(executable_path=ChromeDriverManager(&quot;2.42&quot;).install())&lt;/code&gt;&lt;/pre&gt;
+&lt;div class="listingblock"&gt;
+&lt;div class="content"&gt;
+&lt;pre class="highlightjs highlight"&gt;&lt;code class="language-python hljs" data-lang="python"&gt;webdriver.Chrome(executable_path=ChromeDriverManager("2.42").install())&lt;/code&gt;&lt;/pre&gt;
 &lt;/div&gt;
 &lt;/div&gt;
-&lt;div class=&quot;paragraph&quot;&gt;
+&lt;div class="paragraph"&gt;
 &lt;p&gt;Starting version 3.7.0 it supports both Intel i386 and Apple M1. You don&amp;#8217;t have to do any changes, it will detect CPU architecture automatically and download appropriate driver.&lt;/p&gt;
 &lt;/div&gt;
-&lt;div class=&quot;paragraph&quot;&gt;
+&lt;div class="paragraph"&gt;
 &lt;p&gt;This eliminates lot of manual works and incompatibility issues. Thanks to Sergey Pirogov. Happy scripting!!!&lt;/p&gt;
 &lt;/div&gt;
-&lt;div class=&quot;paragraph&quot;&gt;
+&lt;div class="paragraph"&gt;
 &lt;p&gt;Don’t forget to provide your valuable comments.&lt;/p&gt;
 &lt;/div&gt;
 &lt;/div&gt;
-&lt;/div&gt;
-          </content:encoded>
-        </item>
-        <item>
-          <title>
-              Вечір бруду - новини світу тестування за квітень 2022
-          </title>
-          <link>http://automation-remarks.com/2022/qaguild-live62/index.html</link>
-          <pubDate>Sat, 7 May 2022 00:00:00 +0000</pubDate>
-          <guid isPermaLink="false">2022/qaguild-live62/index.html</guid>
-          <description>
-                        Незважаючи на війну та умови, ми продовжуємо робити огляд новин зі світу тестування
-          </description>
-          <content:encoded>
-                        &lt;div class=&quot;paragraph&quot;&gt;
+&lt;/div&gt;</description>
+    </item>
+    <item>
+      <title>Вечір бруду - новини світу тестування за квітень 2022</title>
+      <link>https://automation-remarks.com/2022/qaguild-live62/</link>
+      <guid>https://automation-remarks.com/2022/qaguild-live62/</guid>
+      <pubDate>Sat, 07 May 2022 00:00:00 GMT</pubDate>
+      <description>&lt;div class="paragraph"&gt;
 &lt;p&gt;Незважаючи на війну та умови, ми продовжуємо робити огляд новин зі світу тестування.&lt;/p&gt;
 &lt;/div&gt;
-&lt;div class=&quot;embed-responsive embed-responsive-16by9&quot;&gt;
-  &lt;iframe class=&quot;embed-responsive-item&quot; src=&quot;https://www.youtube.com/embed/5aNQX8jpUNs&quot; allowfullscreen&gt;&lt;/iframe&gt;
-&lt;/div&gt;
-          </content:encoded>
-        </item>
-        <item>
-          <title>
-              Почему разделение на QA Manual и QA Automation - это ошибка!
-          </title>
-          <link>http://automation-remarks.com/2022/qaguild-live61/index.html</link>
-          <pubDate>Tue, 19 Apr 2022 00:00:00 +0000</pubDate>
-          <guid isPermaLink="false">2022/qaguild-live61/index.html</guid>
-          <description>
-                        В этом видео поговорили про разделение на QA Manual и QA Automation
-          </description>
-          <content:encoded>
-                        &lt;div class=&quot;paragraph&quot;&gt;
+&lt;div class="embed-responsive embed-responsive-16by9"&gt;
+  &lt;iframe class="embed-responsive-item" src="https://www.youtube.com/embed/5aNQX8jpUNs" allowfullscreen&gt;&lt;/iframe&gt;
+&lt;/div&gt;</description>
+    </item>
+    <item>
+      <title>Почему разделение на QA Manual и QA Automation - это ошибка!</title>
+      <link>https://automation-remarks.com/2022/qaguild-live61/</link>
+      <guid>https://automation-remarks.com/2022/qaguild-live61/</guid>
+      <pubDate>Tue, 19 Apr 2022 00:00:00 GMT</pubDate>
+      <description>&lt;div class="paragraph"&gt;
 &lt;p&gt;В этом видео поговорили про разделение на QA Manual и QA Automation&lt;/p&gt;
 &lt;/div&gt;
-&lt;div class=&quot;embed-responsive embed-responsive-16by9&quot;&gt;
-  &lt;iframe class=&quot;embed-responsive-item&quot; src=&quot;https://www.youtube.com/embed/0NMJ4NCvoPs&quot; allowfullscreen&gt;&lt;/iframe&gt;
-&lt;/div&gt;
-          </content:encoded>
-        </item>
-        <item>
-          <title>
-              Итоги года 2021 для тестировщика | QAGuild #60
-          </title>
-          <link>http://automation-remarks.com/2021/qaguild-live60/index.html</link>
-          <pubDate>Fri, 31 Dec 2021 00:00:00 +0000</pubDate>
-          <guid isPermaLink="false">2021/qaguild-live60/index.html</guid>
-          <description>
-                        В этом видео поговорили про итоги 2021 года в сфере тестирования.
-          </description>
-          <content:encoded>
-                        &lt;div class=&quot;paragraph&quot;&gt;
+&lt;div class="embed-responsive embed-responsive-16by9"&gt;
+  &lt;iframe class="embed-responsive-item" src="https://www.youtube.com/embed/0NMJ4NCvoPs" allowfullscreen&gt;&lt;/iframe&gt;
+&lt;/div&gt;</description>
+    </item>
+    <item>
+      <title>Итоги года 2021 для тестировщика | QAGuild #60</title>
+      <link>https://automation-remarks.com/2021/qaguild-live60/</link>
+      <guid>https://automation-remarks.com/2021/qaguild-live60/</guid>
+      <pubDate>Fri, 31 Dec 2021 00:00:00 GMT</pubDate>
+      <description>&lt;div class="paragraph"&gt;
 &lt;p&gt;В этом видео поговорили про итоги 2021 года в сфере тестирования.&lt;/p&gt;
 &lt;/div&gt;
-&lt;div class=&quot;embed-responsive embed-responsive-16by9&quot;&gt;
-  &lt;iframe class=&quot;embed-responsive-item&quot; src=&quot;https://www.youtube.com/embed/WWgNpx76OsU&quot; allowfullscreen&gt;&lt;/iframe&gt;
-&lt;/div&gt;
-          </content:encoded>
-        </item>
-        <item>
-          <title>
-              Классный telegram канал для тестировщика
-          </title>
-          <link>http://automation-remarks.com/2021/telegram/index.html</link>
-          <pubDate>Tue, 7 Dec 2021 00:00:00 +0000</pubDate>
-          <guid isPermaLink="false">2021/telegram/index.html</guid>
-          <description>
-                        Сообщество Automation remarks
-          </description>
-          <content:encoded>
-                        &lt;div class=&quot;paragraph&quot;&gt;
+&lt;div class="embed-responsive embed-responsive-16by9"&gt;
+  &lt;iframe class="embed-responsive-item" src="https://www.youtube.com/embed/WWgNpx76OsU" allowfullscreen&gt;&lt;/iframe&gt;
+&lt;/div&gt;</description>
+    </item>
+    <item>
+      <title>Классный telegram канал для тестировщика</title>
+      <link>https://automation-remarks.com/2021/telegram/</link>
+      <guid>https://automation-remarks.com/2021/telegram/</guid>
+      <pubDate>Tue, 07 Dec 2021 00:00:00 GMT</pubDate>
+      <description>&lt;div class="paragraph"&gt;
 &lt;p&gt;Привет! В блоге появляется мало новостей, потому что все переехало в telegram.&lt;/p&gt;
 &lt;/div&gt;
-&lt;div class=&quot;paragraph&quot;&gt;
+&lt;div class="paragraph"&gt;
 &lt;p&gt;Подпишитесь на самый крутой канал для QA инженеров, тестировщиков, QA Automation и SDET. Говорим про автоматизацию в тестировании и просто за жизнь.&lt;/p&gt;
 &lt;/div&gt;
-&lt;div class=&quot;paragraph&quot;&gt;
-&lt;p&gt;&lt;a href=&quot;https://t.me/automation_remarks&quot; class=&quot;bare&quot;&gt;https://t.me/automation_remarks&lt;/a&gt;&lt;/p&gt;
-&lt;/div&gt;
-          </content:encoded>
-        </item>
-        <item>
-          <title>
-              Как тестировщику запустить Selenium, Playwright и Cypress тесты удаленно с помощью Moon? | QAGuild #59
-          </title>
-          <link>http://automation-remarks.com/2021/qaguild-live59/index.html</link>
-          <pubDate>Wed, 29 Sep 2021 00:00:00 +0000</pubDate>
-          <guid isPermaLink="false">2021/qaguild-live59/index.html</guid>
-          <description>
-                        Видео о том, как запустить автотесты через Moon
-          </description>
-          <content:encoded>
-                        &lt;div class=&quot;paragraph&quot;&gt;
+&lt;div class="paragraph"&gt;
+&lt;p&gt;&lt;a href="https://t.me/automation_remarks" class="bare"&gt;https://t.me/automation_remarks&lt;/a&gt;&lt;/p&gt;
+&lt;/div&gt;</description>
+    </item>
+    <item>
+      <title>Как тестировщику запустить Selenium, Playwright и Cypress тесты удаленно с помощью Moon? | QAGuild #59</title>
+      <link>https://automation-remarks.com/2021/qaguild-live59/</link>
+      <guid>https://automation-remarks.com/2021/qaguild-live59/</guid>
+      <pubDate>Wed, 29 Sep 2021 00:00:00 GMT</pubDate>
+      <description>&lt;div class="paragraph"&gt;
 &lt;p&gt;В этом видео Крутов рассказал про инструменты Moon и Moon Cloud. Обсудили новые фичи: поддержка Selenium 4, Playwright, Cypress.&lt;/p&gt;
 &lt;/div&gt;
-&lt;div class=&quot;embed-responsive embed-responsive-16by9&quot;&gt;
-  &lt;iframe class=&quot;embed-responsive-item&quot; src=&quot;https://www.youtube.com/embed/9NMX_acge4I&quot; allowfullscreen&gt;&lt;/iframe&gt;
+&lt;div class="embed-responsive embed-responsive-16by9"&gt;
+  &lt;iframe class="embed-responsive-item" src="https://www.youtube.com/embed/9NMX_acge4I" allowfullscreen&gt;&lt;/iframe&gt;
+&lt;/div&gt;</description>
+    </item>
+    <item>
+      <title>QA News #8: Новости мира тестирования за август 2021</title>
+      <link>https://automation-remarks.com/2021/qaguild-news-8/</link>
+      <guid>https://automation-remarks.com/2021/qaguild-news-8/</guid>
+      <pubDate>Mon, 27 Sep 2021 00:00:00 GMT</pubDate>
+      <description>&lt;div class="paragraph"&gt;
+&lt;p&gt;В этом выпуске говорили о новостях мира тестирования за август 2021: книги, полезные материалы и новые релизы инструментов. Новые эпизоды "Вечера грязи".&lt;/p&gt;
 &lt;/div&gt;
-          </content:encoded>
-        </item>
-        <item>
-          <title>
-              QA News #8: Новости мира тестирования за август 2021
-          </title>
-          <link>http://automation-remarks.com/2021/qaguild-news-8/index.html</link>
-          <pubDate>Mon, 27 Sep 2021 00:00:00 +0000</pubDate>
-          <guid isPermaLink="false">2021/qaguild-news-8/index.html</guid>
-          <description>
-                        O новостях мира тестирования за август 2021
-          </description>
-          <content:encoded>
-                        &lt;div class=&quot;paragraph&quot;&gt;
-&lt;p&gt;В этом выпуске говорили о новостях мира тестирования за август 2021: книги, полезные материалы и новые релизы инструментов. Новые эпизоды &quot;Вечера грязи&quot;.&lt;/p&gt;
-&lt;/div&gt;
-&lt;div class=&quot;embed-responsive embed-responsive-16by9&quot;&gt;
-  &lt;iframe class=&quot;embed-responsive-item&quot; src=&quot;https://www.youtube.com/embed/0gciZFXqZUQ&quot; allowfullscreen&gt;&lt;/iframe&gt;
-&lt;/div&gt;
-          </content:encoded>
-        </item>
-        <item>
-          <title>
-              Визуализация покрытия автотестов для GraphQL | QAGuild #58
-          </title>
-          <link>http://automation-remarks.com/2021/qaguild-live58/index.html</link>
-          <pubDate>Mon, 13 Sep 2021 00:00:00 +0000</pubDate>
-          <guid isPermaLink="false">2021/qaguild-live58/index.html</guid>
-          <description>
-                        Визуализация покрытия автотестов для GraphQL
-          </description>
-          <content:encoded>
-                        &lt;div class=&quot;paragraph&quot;&gt;
+&lt;div class="embed-responsive embed-responsive-16by9"&gt;
+  &lt;iframe class="embed-responsive-item" src="https://www.youtube.com/embed/0gciZFXqZUQ" allowfullscreen&gt;&lt;/iframe&gt;
+&lt;/div&gt;</description>
+    </item>
+    <item>
+      <title>Визуализация покрытия автотестов для GraphQL | QAGuild #58</title>
+      <link>https://automation-remarks.com/2021/qaguild-live58/</link>
+      <guid>https://automation-remarks.com/2021/qaguild-live58/</guid>
+      <pubDate>Mon, 13 Sep 2021 00:00:00 GMT</pubDate>
+      <description>&lt;div class="paragraph"&gt;
 &lt;p&gt;В этом видео я показал как можно визуализировать покрытие автоматическими тестами для GraphQL api с помощью инструмента Reqover.&lt;/p&gt;
 &lt;/div&gt;
-&lt;div class=&quot;embed-responsive embed-responsive-16by9&quot;&gt;
-  &lt;iframe class=&quot;embed-responsive-item&quot; src=&quot;https://www.youtube.com/embed/YghEDzXI5m8&quot; allowfullscreen&gt;&lt;/iframe&gt;
-&lt;/div&gt;
-          </content:encoded>
-        </item>
-        <item>
-          <title>
-              Сообщество тестировщиков Automation remarks
-          </title>
-          <link>http://automation-remarks.com/2021/qa-community-chat/index.html</link>
-          <pubDate>Sun, 12 Sep 2021 00:00:00 +0000</pubDate>
-          <guid isPermaLink="false">2021/qa-community-chat/index.html</guid>
-          <description>
-                        Сообщество Automation remarks
-          </description>
-          <content:encoded>
-                        &lt;div class=&quot;paragraph&quot;&gt;
+&lt;div class="embed-responsive embed-responsive-16by9"&gt;
+  &lt;iframe class="embed-responsive-item" src="https://www.youtube.com/embed/YghEDzXI5m8" allowfullscreen&gt;&lt;/iframe&gt;
+&lt;/div&gt;</description>
+    </item>
+    <item>
+      <title>Сообщество тестировщиков Automation remarks</title>
+      <link>https://automation-remarks.com/2021/qa-community-chat/</link>
+      <guid>https://automation-remarks.com/2021/qa-community-chat/</guid>
+      <pubDate>Sun, 12 Sep 2021 00:00:00 GMT</pubDate>
+      <description>&lt;div class="paragraph"&gt;
 &lt;p&gt;Привет!&lt;/p&gt;
 &lt;/div&gt;
-&lt;div class=&quot;paragraph&quot;&gt;
+&lt;div class="paragraph"&gt;
 &lt;p&gt;Cегодня хочу поговорить с вами на тему комьюнити для тестировщиков.&lt;/p&gt;
 &lt;/div&gt;
-&lt;div class=&quot;paragraph&quot;&gt;
+&lt;div class="paragraph"&gt;
 &lt;p&gt;Как и в любой сфере, среди тестировщиков существует куча различных комьюнити.
 Раньше они организовывались в скайпе.&lt;/p&gt;
 &lt;/div&gt;
-&lt;div class=&quot;paragraph&quot;&gt;
-&lt;p&gt;К примеру, &quot;QA клуб Харьков&quot; и &quot;QA Automation чат&quot;. Там было по 300-400 человек.
+&lt;div class="paragraph"&gt;
+&lt;p&gt;К примеру, "QA клуб Харьков" и "QA Automation чат". Там было по 300-400 человек.
 Люди обменивались разной информацией, общались. В Харькове на основе клуба проходили митапы.
 Потом скайп начал отмирать и его заменил Slack. Slack
 позволял держать большое количество людей и там были каналы, где можно было разделить общение по темам,
@@ -518,26 +379,26 @@ driver.quit()&lt;/code&gt;&lt;/pre&gt;
 интересные новости мира тестирования и IT в целом. Постепенно активность в Slack поутихла и все перешли на телеграмм.
 Сейчас, я вижу, самые живые и мощные сообщества тестировщиков находятся именно в телеграмме.&lt;/p&gt;
 &lt;/div&gt;
-&lt;div class=&quot;paragraph&quot;&gt;
+&lt;div class="paragraph"&gt;
 &lt;p&gt;Однако у всех этих сообществ, чатов, каналов была и есть общая проблема.&lt;/p&gt;
 &lt;/div&gt;
-&lt;div class=&quot;paragraph&quot;&gt;
+&lt;div class="paragraph"&gt;
 &lt;p&gt;Все они были созданы на хаотичной основе, поэтому в них изначально не было задумано никой модерации, правил и ограничений.
 Как правило, они создавались энтузиастами, c благими целями и поэтому в принципе это и не требовалось.
 Полная свобода и отсутствие ограничений положительно влияют на творческий процесс, однако все ломается в тот момент, когда отдельные участники
 начинают нарушать спокойствие других участников, прикрываясь теми самыми правилами свободного общества. Токсичность начинает захватывать чат, тред, группу
 и убивать у людей любое желание проводить там время. Это проблема, ведь на 1000 участников всегда найдется парочка токсиков, которые начинают портить атмосферу.
-Именно так было и с телеграмм-группой, которая прикреплена к моему каналу &lt;a href=&quot;https://t.me/automation_remarks&quot; class=&quot;bare&quot;&gt;https://t.me/automation_remarks&lt;/a&gt;.
+Именно так было и с телеграмм-группой, которая прикреплена к моему каналу &lt;a href="https://t.me/automation_remarks" class="bare"&gt;https://t.me/automation_remarks&lt;/a&gt;.
 После всех этих наблюдений я пришел к выводу, что свобода должна быть контролируемой и без модерации никакой чат с более чем пятью участниками не возможен.
-Я решил провести эксперимент и завел закрытый чат для тестировщиков &lt;a href=&quot;https://t.me/automation_remarks_bot&quot;&gt;@automation_remarks_bot&lt;/a&gt; и ввел символическую плату - 2$.
+Я решил провести эксперимент и завел закрытый чат для тестировщиков &lt;a href="https://t.me/automation_remarks_bot"&gt;@automation_remarks_bot&lt;/a&gt; и ввел символическую плату - 2$.
 Особенностью чата является то, что здесь удалось создать атмосферу открытости и взаимопомощи. Членский взнос отлично работает как фильтр от неадеквата и совсем начинающих.
-Здесь вы можете задать вопрос и точно получите квалифицированный совет. На основе чата удалось положить начало &quot;Вечерам грязи&quot; и ежемесячному дайджесту новостей, который выходит на моем &lt;a href=&quot;https://www.youtube.com/channel/UCHtyBZ2XbtsRmNiAxh48RGg&quot;&gt;Youtube канале&lt;/a&gt;.
-Если вы давно хотели найти ламповое комьюнити, где могли бы черпать знания и делиться идеями, welcome &lt;a href=&quot;https://t.me/automation_remarks_bot&quot;&gt;@automation_remarks_bot&lt;/a&gt;&lt;/p&gt;
+Здесь вы можете задать вопрос и точно получите квалифицированный совет. На основе чата удалось положить начало "Вечерам грязи" и ежемесячному дайджесту новостей, который выходит на моем &lt;a href="https://www.youtube.com/channel/UCHtyBZ2XbtsRmNiAxh48RGg"&gt;Youtube канале&lt;/a&gt;.
+Если вы давно хотели найти ламповое комьюнити, где могли бы черпать знания и делиться идеями, welcome &lt;a href="https://t.me/automation_remarks_bot"&gt;@automation_remarks_bot&lt;/a&gt;&lt;/p&gt;
 &lt;/div&gt;
-&lt;div class=&quot;paragraph&quot;&gt;
+&lt;div class="paragraph"&gt;
 &lt;p&gt;Что вы там можете найти:&lt;/p&gt;
 &lt;/div&gt;
-&lt;div class=&quot;ulist&quot;&gt;
+&lt;div class="ulist"&gt;
 &lt;ul&gt;
 &lt;li&gt;
 &lt;p&gt;📌 регулярные посты, новости, ссылки на закрытые YouTube стримы и ранний доступ к подкасту;&lt;/p&gt;
@@ -550,49 +411,155 @@ driver.quit()&lt;/code&gt;&lt;/pre&gt;
 &lt;/li&gt;
 &lt;/ul&gt;
 &lt;/div&gt;
-&lt;div class=&quot;paragraph&quot;&gt;
-&lt;p&gt;Чтобы присоединиться к сообществу, подписывайся на бот &lt;a href=&quot;https://t.me/automation_remarks_bot&quot;&gt;@automation_remarks_bot&lt;/a&gt;.&lt;/p&gt;
-&lt;/div&gt;
-          </content:encoded>
-        </item>
-        <item>
-          <title>
-              Автоматизация на Rest Assured или Retrofit? Что лучше? | QAGuild #57
-          </title>
-          <link>http://automation-remarks.com/2021/qaguild-live57/index.html</link>
-          <pubDate>Sat, 28 Aug 2021 00:00:00 +0000</pubDate>
-          <guid isPermaLink="false">2021/qaguild-live57/index.html</guid>
-          <description>
-                        Автоматизация на Rest Assured или Retrofit
-          </description>
-          <content:encoded>
-                        &lt;div class=&quot;paragraph&quot;&gt;
+&lt;div class="paragraph"&gt;
+&lt;p&gt;Чтобы присоединиться к сообществу, подписывайся на бот &lt;a href="https://t.me/automation_remarks_bot"&gt;@automation_remarks_bot&lt;/a&gt;.&lt;/p&gt;
+&lt;/div&gt;</description>
+    </item>
+    <item>
+      <title>Автоматизация на Rest Assured или Retrofit? Что лучше? | QAGuild #57</title>
+      <link>https://automation-remarks.com/2021/qaguild-live57/</link>
+      <guid>https://automation-remarks.com/2021/qaguild-live57/</guid>
+      <pubDate>Sat, 28 Aug 2021 00:00:00 GMT</pubDate>
+      <description>&lt;div class="paragraph"&gt;
 &lt;p&gt;В этом видео сравним RestAssured vs Retrofit. Что лучше? На чем тестировщику проще и быстрее создавать тесты?&lt;/p&gt;
 &lt;/div&gt;
-&lt;div class=&quot;embed-responsive embed-responsive-16by9&quot;&gt;
-  &lt;iframe class=&quot;embed-responsive-item&quot; src=&quot;https://www.youtube.com/embed/Hz7PGd11l9k&quot; allowfullscreen&gt;&lt;/iframe&gt;
+&lt;div class="embed-responsive embed-responsive-16by9"&gt;
+  &lt;iframe class="embed-responsive-item" src="https://www.youtube.com/embed/Hz7PGd11l9k" allowfullscreen&gt;&lt;/iframe&gt;
+&lt;/div&gt;</description>
+    </item>
+    <item>
+      <title>QA News #7: Новости мира тестирования за июль 2021</title>
+      <link>https://automation-remarks.com/2021/qaguild-news-7/</link>
+      <guid>https://automation-remarks.com/2021/qaguild-news-7/</guid>
+      <pubDate>Wed, 25 Aug 2021 00:00:00 GMT</pubDate>
+      <description>&lt;div class="paragraph"&gt;
+&lt;p&gt;В этом выпуске говорили о новостях мира тестирования за июль 2021: книги, полезные материалы и новые релизы инструментов. Новые эпизоды "Вечера грязи".&lt;/p&gt;
 &lt;/div&gt;
-          </content:encoded>
-        </item>
-        <item>
-          <title>
-              QA News #7: Новости мира тестирования за июль 2021
-          </title>
-          <link>http://automation-remarks.com/2021/qaguild-news-7/index.html</link>
-          <pubDate>Wed, 25 Aug 2021 00:00:00 +0000</pubDate>
-          <guid isPermaLink="false">2021/qaguild-news-7/index.html</guid>
-          <description>
-                        O новостях мира тестирования за июль 2021
-          </description>
-          <content:encoded>
-                        &lt;div class=&quot;paragraph&quot;&gt;
-&lt;p&gt;В этом выпуске говорили о новостях мира тестирования за июль 2021: книги, полезные материалы и новые релизы инструментов. Новые эпизоды &quot;Вечера грязи&quot;.&lt;/p&gt;
+&lt;div class="embed-responsive embed-responsive-16by9"&gt;
+  &lt;iframe class="embed-responsive-item" src="https://www.youtube.com/embed/ttdpFWAtvXA" allowfullscreen&gt;&lt;/iframe&gt;
+&lt;/div&gt;</description>
+    </item>
+    <item>
+      <title>Пути развития тестировщика. Карьера QA Engineer | QAGuild #56</title>
+      <link>https://automation-remarks.com/2021/qaguild-live56/</link>
+      <guid>https://automation-remarks.com/2021/qaguild-live56/</guid>
+      <pubDate>Fri, 13 Aug 2021 00:00:00 GMT</pubDate>
+      <description>&lt;div class="paragraph"&gt;
+&lt;p&gt;В этом видео показан функционал telegram бота, который поможет тестировщику оценить резюме и выбрать навыки, которые стоит качать для развития вашей карьеры.&lt;/p&gt;
 &lt;/div&gt;
-&lt;div class=&quot;embed-responsive embed-responsive-16by9&quot;&gt;
-  &lt;iframe class=&quot;embed-responsive-item&quot; src=&quot;https://www.youtube.com/embed/ttdpFWAtvXA&quot; allowfullscreen&gt;&lt;/iframe&gt;
+&lt;div class="paragraph"&gt;
+&lt;p&gt;Ссылка на бот: &lt;a href="http://t.me/automation_remarks_bot?start=blog" class="bare"&gt;http://t.me/automation_remarks_bot?start=blog&lt;/a&gt;&lt;/p&gt;
 &lt;/div&gt;
-          </content:encoded>
-        </item>
-
-  </channel> 
-</rss>
+&lt;div class="embed-responsive embed-responsive-16by9"&gt;
+  &lt;iframe class="embed-responsive-item" src="https://www.youtube.com/embed/h8JdZKa35dU" allowfullscreen&gt;&lt;/iframe&gt;
+&lt;/div&gt;</description>
+    </item>
+    <item>
+      <title>Собеседование QA. Решаем алгоритмические задачи на собеседовании | QAGuild #55</title>
+      <link>https://automation-remarks.com/2021/qaguild-live55/</link>
+      <guid>https://automation-remarks.com/2021/qaguild-live55/</guid>
+      <pubDate>Wed, 14 Jul 2021 00:00:00 GMT</pubDate>
+      <description>&lt;div class="paragraph"&gt;
+&lt;p&gt;В этом видео мы решали самые распространенные алгоритмические зачади, которые задают тестировщикам во время технических собеседований.&lt;/p&gt;
+&lt;/div&gt;
+&lt;div class="embed-responsive embed-responsive-16by9"&gt;
+  &lt;iframe class="embed-responsive-item" src="https://www.youtube.com/embed/bhMHrhGvDDc" allowfullscreen&gt;&lt;/iframe&gt;
+&lt;/div&gt;</description>
+    </item>
+    <item>
+      <title>QA News #6: Вечера грязи для тестировщика/Медленный Cypress/Фаулер про пирамиду</title>
+      <link>https://automation-remarks.com/2021/qaguild-news-6/</link>
+      <guid>https://automation-remarks.com/2021/qaguild-news-6/</guid>
+      <pubDate>Sat, 10 Jul 2021 00:00:00 GMT</pubDate>
+      <description>&lt;div class="paragraph"&gt;
+&lt;p&gt;В этом выпуске говорили о новостях мира тестирования за май 2021: книги, полезные материалы и новые релизы инструментов. Новые эпизоды "Вечера грязи", медленный Cypress, Фаулер про пирамиду.&lt;/p&gt;
+&lt;/div&gt;
+&lt;div class="embed-responsive embed-responsive-16by9"&gt;
+  &lt;iframe class="embed-responsive-item" src="https://www.youtube.com/embed/oA43q-hwT1k" allowfullscreen&gt;&lt;/iframe&gt;
+&lt;/div&gt;</description>
+    </item>
+    <item>
+      <title>Рабочее место тестировщика/рабочее место на балконе</title>
+      <link>https://automation-remarks.com/2021/qaguild-live54/</link>
+      <guid>https://automation-remarks.com/2021/qaguild-live54/</guid>
+      <pubDate>Wed, 30 Jun 2021 00:00:00 GMT</pubDate>
+      <description>&lt;div class="paragraph"&gt;
+&lt;p&gt;В этом видео расскажу о своем рабочем месте на балконе. Плюсы, минусы и недочеты во время оформления места работы для тестировщика.&lt;/p&gt;
+&lt;/div&gt;
+&lt;div class="embed-responsive embed-responsive-16by9"&gt;
+  &lt;iframe class="embed-responsive-item" src="https://www.youtube.com/embed/zzJa7XBoVVE" allowfullscreen&gt;&lt;/iframe&gt;
+&lt;/div&gt;</description>
+    </item>
+    <item>
+      <title>QA News #5: Вечера грязи для тестировщика/Quality Architect/DOU QA дайджест/Тестовые данные</title>
+      <link>https://automation-remarks.com/2021/qaguild-news-5/</link>
+      <guid>https://automation-remarks.com/2021/qaguild-news-5/</guid>
+      <pubDate>Tue, 08 Jun 2021 00:00:00 GMT</pubDate>
+      <description>&lt;div class="paragraph"&gt;
+&lt;p&gt;В этом выпуске говорили о новостях мира тестирования за май 2021: книги, полезные материалы и новые релизы инструментов. Новый эпизоды "Вечера грязи", кто такой Quality Architect, QA дайджест на DOU и подходы к работе с тестовыми данными&lt;/p&gt;
+&lt;/div&gt;
+&lt;div class="embed-responsive embed-responsive-16by9"&gt;
+  &lt;iframe class="embed-responsive-item" src="https://www.youtube.com/embed/lG7DcbrkE9E" allowfullscreen&gt;&lt;/iframe&gt;
+&lt;/div&gt;</description>
+    </item>
+    <item>
+      <title>QAGuild #54: Что должен знать тестировщик? Топ 3 навыка для QA Automation engineer</title>
+      <link>https://automation-remarks.com/2021/qaguild54/</link>
+      <guid>https://automation-remarks.com/2021/qaguild54/</guid>
+      <pubDate>Thu, 03 Jun 2021 00:00:00 GMT</pubDate>
+      <description>&lt;div class="paragraph"&gt;
+&lt;p&gt;Один из частых вопросов для тестировщиков о развитии профессиональных навыков. В этом выпуске рассказал о навыках для тестировщиков, которые помогут в развитии карьеры. Топ 3 навыка которые нужно развивать как Junior QA так и опытным Senior тестировщикам.&lt;/p&gt;
+&lt;/div&gt;
+&lt;div class="embed-responsive embed-responsive-16by9"&gt;
+  &lt;iframe class="embed-responsive-item" src="https://www.youtube.com/embed/XgMGjRAQZJg" allowfullscreen&gt;&lt;/iframe&gt;
+&lt;/div&gt;</description>
+    </item>
+    <item>
+      <title>QAGuild #53: Тестирование api на python и schemathesis</title>
+      <link>https://automation-remarks.com/2021/qaguild-live53/</link>
+      <guid>https://automation-remarks.com/2021/qaguild-live53/</guid>
+      <pubDate>Wed, 26 May 2021 00:00:00 GMT</pubDate>
+      <description>&lt;div class="paragraph"&gt;
+&lt;p&gt;В этом выпуске говорили о тестировании REST API с помощью schemathesis. Вы узнаете о возможностях этого инструмента и вариантах применения. Все что нужно, чтобы начать его использовать - валидная Swagger/Open API схема.&lt;/p&gt;
+&lt;/div&gt;
+&lt;div class="embed-responsive embed-responsive-16by9"&gt;
+  &lt;iframe class="embed-responsive-item" src="https://www.youtube.com/embed/y5zSVa9GlY0" allowfullscreen&gt;&lt;/iframe&gt;
+&lt;/div&gt;</description>
+    </item>
+    <item>
+      <title>QA News #4: Конец Protractor/Мощный Cypress/Проблемы WebdriverIO/Советы тестировщикам</title>
+      <link>https://automation-remarks.com/2021/qaguild-news-4/</link>
+      <guid>https://automation-remarks.com/2021/qaguild-news-4/</guid>
+      <pubDate>Mon, 17 May 2021 00:00:00 GMT</pubDate>
+      <description>&lt;div class="paragraph"&gt;
+&lt;p&gt;В этом выпуске говорили о новостях мира тестирования за март 2021: книги, полезные материалы и новые релизы инструментов, которые будут полезны для тестировщиков разного уровня.&lt;/p&gt;
+&lt;/div&gt;
+&lt;div class="embed-responsive embed-responsive-16by9"&gt;
+  &lt;iframe class="embed-responsive-item" src="https://www.youtube.com/embed/A_DrPVf-tkM" allowfullscreen&gt;&lt;/iframe&gt;
+&lt;/div&gt;</description>
+    </item>
+    <item>
+      <title>QAGuild #52: Как выбрать курсы тестировщиков?</title>
+      <link>https://automation-remarks.com/2021/qaguild-live52/</link>
+      <guid>https://automation-remarks.com/2021/qaguild-live52/</guid>
+      <pubDate>Thu, 29 Apr 2021 00:00:00 GMT</pubDate>
+      <description>&lt;div class="paragraph"&gt;
+&lt;p&gt;В этом видео вы узнаете о том, на какие аспекты нужно обращать внимание при выборе курсов для тестировщика. Узнаете про альтернативные способы обучения, такие как менторинг, тренинги и самообучение.&lt;/p&gt;
+&lt;/div&gt;
+&lt;div class="embed-responsive embed-responsive-16by9"&gt;
+  &lt;iframe class="embed-responsive-item" src="https://www.youtube.com/embed/bceDLtU1WhY" allowfullscreen&gt;&lt;/iframe&gt;
+&lt;/div&gt;</description>
+    </item>
+    <item>
+      <title>Вечер грязи #3: Что происходит с зарплатами тестировщиков?</title>
+      <link>https://automation-remarks.com/2021/dirty-night-3/</link>
+      <guid>https://automation-remarks.com/2021/dirty-night-3/</guid>
+      <pubDate>Mon, 26 Apr 2021 00:00:00 GMT</pubDate>
+      <description>&lt;div class="paragraph"&gt;
+&lt;p&gt;Очередной выпуск "вечера грязи". В этот раз говорили про больную тему зарплат. Что, кто и сколько. Нормально ли это - джуниор за 1200 или middle за 2500. Также поговорили про опционы и прочие бенефиты.&lt;/p&gt;
+&lt;/div&gt;
+&lt;div class="paragraph"&gt;
+&lt;p&gt;&lt;a href="https://www.patreon.com/posts/vecher-griazi-3-50485698?utm_medium=clipboard_copy&amp;amp;utm_source=copy_to_clipboard&amp;amp;utm_campaign=postshare"&gt;Слушать&lt;/a&gt;&lt;/p&gt;
+&lt;/div&gt;</description>
+    </item>
+</channel></rss>
