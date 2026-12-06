@@ -77,6 +77,12 @@
   "active": true,
   "title": "Тренінг по роботі з базами данних Python + SQL"
  },
+ "screenshot-testing": {
+  "usd": 30,
+  "perHour": false,
+  "active": true,
+  "title": "Тренінг зі скріншот-тестування з Playwright і pixeltwin"
+ },
  "test-cases-as-code": {
   "usd": 30,
   "perHour": false,
