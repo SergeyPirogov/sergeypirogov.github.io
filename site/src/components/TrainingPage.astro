@@ -71,7 +71,7 @@ const facts = [
             <form class="pay-form" novalidate>
               <label class="label" for="pay-email">{perHour ? "Email for the receipt and booking" : "Email for the receipt and course access"}</label>
               <input id="pay-email" class="payment-email-input" type="email" placeholder="you@example.com" required autocomplete="email">
-              <button class="btn btn-primary" type="submit" data-price-usd={priceUsd} data-bill-number={billSlug} data-description={e.origTitle}>
+              <button class="btn btn-primary" type="submit" data-course={billSlug}>
                 Pay <span class="pay-amount">${priceUsd}</span>
               </button>
             </form>

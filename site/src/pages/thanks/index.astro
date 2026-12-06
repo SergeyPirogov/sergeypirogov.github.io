@@ -1,0 +1,17 @@
+---
+// Portmone sends the buyer here after a successful payment (successUrl, set by the payment proxy).
+import Base from '../../layouts/Base.astro';
+---
+<Base title="Thank you · Serhii Pirohov" description="Payment received.">
+  <meta slot="head" name="robots" content="noindex">
+  <main class="wrap" style="padding-block:120px">
+    <p class="label">Payment received</p>
+    <h1 style="font-size:clamp(44px,7vw,80px);line-height:.95;letter-spacing:-.045em;margin:16px 0 24px">Thank you.</h1>
+    <p class="lead">Portmone sends the receipt to your email. I’ll write to the same address with access to the training.</p>
+    <p class="lead">Didn’t hear from me, or have a question? Write on <a href="https://t.me/spirogov" style="color:var(--accent)">Telegram @spirogov</a>.</p>
+    <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:40px">
+      <a class="btn btn-primary" href="https://t.me/spirogov">Telegram @spirogov</a>
+      <a class="btn btn-ghost" href="/trainings/">All trainings</a>
+    </div>
+  </main>
+</Base>
