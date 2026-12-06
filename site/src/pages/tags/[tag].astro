@@ -4,6 +4,8 @@ import Base from '../../layouts/Base.astro';
 import BlogList from '../../components/BlogList.astro';
 import '../../styles/blog.css';
 import { allTags, posts } from '../../lib/content';
+import { blogT } from '../../lib/i18n';
+const T = blogT.uk;
 
 export async function getStaticPaths() {
   const slugs = [...(await allTags()).keys()].map((tag) => ({ params: { tag }, props: { slug: tag } }));
@@ -16,10 +18,10 @@ const { slug } = Astro.props as { slug: string };
 const tag = slug;
 const label = tag!.replace(/"/g, '');
 ---
-<Base title={`#${label} · Blog · Serhii Pirohov`} canonical={new URL(`/tags/${tag}.html`, Astro.site).href}>
+<Base title={T.tagTitle(label)} canonical={new URL(`/tags/${tag}.html`, Astro.site).href}>
   <main class="wrap" style="padding-bottom:96px">
     <header class="page-head">
-      <a class="crumb" href="/blog/">← Blog</a>
+      <a class="crumb" href="/blog/">{T.back}</a>
       <h1>#{label}</h1>
     </header>
     <BlogList only={tag} />

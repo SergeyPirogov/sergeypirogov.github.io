@@ -45,7 +45,10 @@ section{padding-block:112px}
 .nav-menu-panel{position:absolute;right:0;top:52px;min-width:200px;display:flex;flex-direction:column;padding:8px;background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:0 20px 50px rgba(0,0,0,.5)}
 .nav-menu-panel a{display:block;padding:12px 14px;border-radius:8px;font-size:16px;color:var(--fg)!important}
 .nav-menu-panel a:hover{background:var(--line)}
-@media (max-width:820px){.nav-links > a:not(.btn){display:none}.nav-menu{display:block}.nav-links{gap:8px}}
+/* Language switcher: a small mono label beside the contact button. */
+.nav-links .lang-switch{display:inline-grid;place-items:center;min-width:40px;height:32px;padding:0 8px;border:1px solid var(--line);border-radius:999px;font:500 12px/1 var(--mono);letter-spacing:.06em;color:var(--muted)}
+.nav-links .lang-switch:hover{border-color:var(--muted);color:var(--fg)}
+@media (max-width:820px){.nav-links > a:not(.btn):not(.lang-switch){display:none}.nav-menu{display:block}.nav-links{gap:8px}}
 
 /* hero */
 .hero{padding-block:72px 112px}

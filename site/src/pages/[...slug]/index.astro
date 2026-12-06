@@ -5,7 +5,7 @@ import TrainingPage from '../../components/TrainingPage.astro';
 import PodcastPage from '../../components/PodcastPage.astro';
 import EpisodePage from '../../components/EpisodePage.astro';
 import PostPage from '../../components/PostPage.astro';
-import { LEGACY_TRAINING, allEntries, posts, episodes, tagSlug, fmtDate, type Entry } from '../../lib/content';
+import { LEGACY_TRAINING, localized, allEntries, posts, episodes, tagSlug, fmtDate, type Entry } from '../../lib/content';
 
 export async function getStaticPaths() {
   const entries = (await allEntries())
@@ -23,9 +23,10 @@ export async function getStaticPaths() {
 }
 
 const { entry, redirect } = Astro.props as { entry: Entry | null; redirect: string | null };
-const e = entry as Entry;
+// Root pages are Ukrainian: a training shows its Ukrainian text when it has one. English twins live under /en/.
+const isTraining = entry?.type === 'trainingPage';
+const e = (isTraining ? await localized(entry!, 'uk') : entry) as Entry;
 const isPost = e?.type === 'post';
-const isTraining = e?.type === 'trainingPage';
 const isPodcast = e?.type === 'podcast';
 const isEpisode = e?.type === 'podcastEpisode';
 const hasCode = !!e && /<pre/.test(e.html);
@@ -35,13 +36,13 @@ const active = isTraining && e.state === 'active' && !!priceUsd;
 const billSlug = e?.slug.replace('trainings/', '').replace(/\//g, '-');
 const eps = isPodcast ? await episodes() : [];
 const plain = (h: string) => h.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 160);
-const section = isPost ? { href: '/blog/', label: 'Blog' } : isTraining ? { href: '/trainings/', label: 'Trainings' } : isEpisode ? { href: '/podcast/', label: 'Podcast' } : null;
+const section = isPost ? { href: '/blog/', label: 'Блог' } : isTraining ? { href: '/trainings/', label: 'Тренінги' } : isEpisode ? { href: '/podcast/', label: 'Подкаст' } : null;
 ---
 {redirect ? (
   <html lang="en"><head><meta charset="utf-8"><meta http-equiv="refresh" content={`0; url=${redirect}`}><link rel="canonical" href={redirect}><title>Moved</title></head><body><a href={redirect}>Moved here</a></body></html>
 ) : (
-<Base title={`${e.title} · Serhii Pirohov`} description={e.summary || plain(e.html)} lang={e.lang} code={hasCode} ogType={isPost ? 'article' : 'website'}>
-  {isTraining ? <TrainingPage e={e} /> : isPodcast ? <PodcastPage e={e} /> : isEpisode ? <EpisodePage e={e} /> : isPost ? <PostPage e={e} /> : (
+<Base title={`${isPodcast ? 'Подкаст «Майже без багів»' : e.title} · Сергій Пирогов`} description={e.summary || plain(e.html)} lang={e.lang} code={hasCode} ogType={isPost ? 'article' : 'website'}>
+  {isTraining ? <TrainingPage e={e} ui="uk" /> : isPodcast ? <PodcastPage e={e} ui="uk" /> : isEpisode ? <EpisodePage e={e} ui="uk" /> : isPost ? <PostPage e={e} /> : (
   <main>
     <div class="wrap">
       <header class="page-head">

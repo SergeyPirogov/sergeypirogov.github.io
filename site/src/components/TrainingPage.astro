@@ -2,10 +2,40 @@
 // Training page layout. The .adoc bodies share one shape (intro, then "Who is this for?", "What will you get?",
 // "Which technologies…", "…format", "What is included?"), so the rendered HTML is split into those parts and laid out
 // as a page: header and key facts, a sticky sign-up card, then the program. Unknown sections fall back to prose.
-import { trainings, type Entry } from '../lib/content';
-import { groups, names, NEW } from '../lib/trainings';
-interface Props { e: Entry }
-const { e } = Astro.props;
+// The page comes in Ukrainian (at /trainings/<course>/) or English (at /en/trainings/<course>/); `e` is already the
+// text in that language, and section titles are matched in both.
+import { trainings, localized, type Entry } from '../lib/content';
+import { groups, courseName, NEW, DURATION, hoursOf } from '../lib/trainings';
+import { href, type UI } from '../lib/i18n';
+interface Props { e: Entry; ui: UI }
+const { e, ui } = Astro.props;
+const L = (p: string) => href(ui, p);
+const T = {
+  uk: {
+    duration: 'Тривалість', format: 'Формат', access: 'Доступ', lifetime: 'Пожиттєвий, із записами', oneOnOne: '1:1, відеодзвінок', liveOnline: 'Наживо онлайн, з практикою',
+    signup: 'Запис', closed: 'Зараз набір закрито', emailBook: 'Email для квитанції та запису', emailCourse: 'Email для квитанції та доступу до курсу', pay: 'Оплатити',
+    askTg: 'Написати в Telegram', note: 'Оплата в гривнях за сьогоднішнім курсом через Portmone. Спершу питання? ', closedNote: 'Напишіть мені, і я повідомлю, коли стартує наступна група.',
+    who: 'Для кого цей тренінг', whatGet: 'Що ви отримаєте', whatLearn: 'Чого ви навчитесь', tools: 'Інструменти на курсі',
+    join: 'Як долучитися', s1: 'Оплатіть карткою', s1t: (p: string) => `Введіть email і оплатіть $${p} у гривнях за сьогоднішнім курсом НБУ через Portmone.`,
+    s2: 'Отримайте доступ', s2t: 'Portmone надішле квитанцію. Я напишу на той самий email із доступом до тренінгу.', s3: 'Навчайтесь', keep: ' Записи й матеріали лишаються з вами.',
+    how: 'Як це працює', trainer: 'Ваш тренер', name: 'Сергій Пирогов',
+    bio: 'QA Lead у mono, 13 років в автоматизації тестування в BlaBlaCar, EPAM і Ciklum. Автор webdriver-manager. Best Quality Assurance Specialist 2018, Ukrainian IT Awards.',
+    moreIn: (n: string) => `Більше в напрямі «${n}»`, other: 'Інші тренінги', isNew: 'Новий', h: (h: string) => `${h} год`, perHour: '/год',
+    signupBtn: 'Записатися', all: 'Усі тренінги', back: '← Тренінги',
+  },
+  en: {
+    duration: 'Duration', format: 'Format', access: 'Access', lifetime: 'Lifetime, with recordings', oneOnOne: '1:1, video call', liveOnline: 'Live online, with practice',
+    signup: 'Sign up', closed: 'Not open right now', emailBook: 'Email for the receipt and booking', emailCourse: 'Email for the receipt and course access', pay: 'Pay',
+    askTg: 'Ask on Telegram', note: 'Paid in UAH at today’s rate via Portmone. Questions first? ', closedNote: 'Write to me and I’ll let you know when the next group starts.',
+    who: 'Who is this training for', whatGet: 'What you get', whatLearn: 'What you’ll learn', tools: 'Tools you’ll use',
+    join: 'How to join', s1: 'Pay by card', s1t: (p: string) => `Enter your email and pay $${p} in UAH at today’s NBU rate via Portmone.`,
+    s2: 'Get access', s2t: 'Portmone sends the receipt. I write to the same email with access to the training.', s3: 'Learn', keep: ' The recordings and materials stay with you.',
+    how: 'How it works', trainer: 'Your trainer', name: 'Serhii Pirohov',
+    bio: 'QA Lead at mono, 13 years in test automation at BlaBlaCar, EPAM and Ciklum. Author of webdriver-manager. Best Quality Assurance Specialist 2018, Ukrainian IT Awards.',
+    moreIn: (n: string) => `More in ${n}`, other: 'Other trainings', isNew: 'New', h: (h: string) => `${h} h`, perHour: '/hour',
+    signupBtn: 'Sign up', all: 'All trainings', back: '← Trainings',
+  },
+}[ui];
 
 const priceUsd = e.price?.replace('$', '').replace('/h', '').trim();
 const perHour = !!e.price?.includes('/h');
@@ -27,15 +57,15 @@ const secs: Sec[] = rest.map((s) => {
   const title = strip((s.match(/<h3[^>]*>([\s\S]*?)<\/h3>/) ?? [])[1] ?? '');
   const body = s.replace(/<h3[^>]*>[\s\S]*?<\/h3>/, '').replace(/(<\/div>\s*){2,}$/, '</div>');
   const t = title.toLowerCase();
-  const kind = t.startsWith('who') ? 'who' : t.startsWith('what will you get') ? 'learn' : t.includes('technolog') ? 'stack'
-    : t.includes('format') ? 'format' : t.includes('included') ? 'included' : 'other';
+  const kind = /^(who|для кого)/.test(t) ? 'who' : /^(what will you get|що ви отримаєте)/.test(t) ? 'learn' : /technolog|технолог/.test(t) ? 'stack'
+    : /format|формат/.test(t) ? 'format' : /included|включено/.test(t) ? 'included' : 'other';
   return { title, body, kind };
 });
 const sec = (k: Sec['kind']) => secs.find((s) => s.kind === k);
 const structured = secs.length > 0;
 
-const duration = (e.html.match(/Duration:\s*([^<]+)/) ?? [])[1]?.replace(/\s*\+\s*access to materials/i, '').trim();
-const formatText = sec('format') ? [...sec('format')!.body.matchAll(/<p>([\s\S]*?)<\/p>/g)].map((m) => m[1]).filter((p) => !/Duration:/.test(p)) : [];
+const duration = (e.html.match(DURATION) ?? [])[1]?.replace(/\s*\+\s*(access to materials|доступ до матеріалів)/i, '').trim();
+const formatText = sec('format') ? [...sec('format')!.body.matchAll(/<p>([\s\S]*?)<\/p>/g)].map((m) => m[1]).filter((p) => !DURATION.test(p)) : [];
 const stack = sec('stack') ? items(sec('stack')!.body).map(split) : [];
 const included = sec('included') ? items(sec('included')!.body).map(strip) : [];
 const cap = (h: string) => h.replace(/^(\s*(?:<[^>]+>)*\s*)(\p{Ll})/u, (_, a, c) => a + c.toUpperCase());
@@ -45,24 +75,26 @@ const others = secs.filter((s) => s.kind === 'other');
 
 // More courses: the rest of this track first, then the new ones, open for sign-up only.
 const me = e.slug.replace('trainings/', '');
-const catalogue = new Map((await trainings()).map((t) => [t.slug.replace('trainings/', ''), t]));
+const catalogue = new Map((await Promise.all((await trainings()).map((t) => localized(t, ui)))).map((t) => [t.slug.replace('trainings/', ''), t]));
 const track = groups.find((g) => g.slugs.includes(me));
 const more = [...new Set([...(track?.slugs ?? []), ...NEW, 'playwright-js', 'api-java', 'ui-python'])]
   .filter((s) => s !== me)
   .map((s) => catalogue.get(s))
   .filter((t): t is Entry => !!t && t.state === 'active' && !!t.price)
   .slice(0, 3);
-const hours = (t: Entry) => (t.html.match(/Duration:\s*([\d.]+)\s*hours?/i) ?? [])[1];
+const hours = (t: Entry) => hoursOf(t.html);
+const hasRecordings = included.some((i) => /recording|запис/i.test(i));
+const fmtText = e.format ?? (perHour ? T.oneOnOne : T.liveOnline);
 const facts = [
-  duration && { k: 'Duration', v: duration },
-  { k: 'Format', v: e.format ?? (perHour ? '1:1, video call' : 'Live online, with practice') },
-  included.some((i) => /lifetime/i.test(i)) && { k: 'Access', v: 'Lifetime, with recordings' },
+  duration && { k: T.duration, v: duration },
+  { k: T.format, v: fmtText },
+  included.some((i) => /lifetime|пожиттєв/i.test(i)) && { k: T.access, v: T.lifetime },
 ].filter((f): f is { k: string; v: string } => !!f && !!f.v);
 ---
 <main class="tp">
   <div class="wrap tp-grid">
     <header class="tp-head">
-      <a class="crumb" href="/trainings/">← Trainings</a>
+      <a class="crumb" href={L('/trainings/')}>{T.back}</a>
       <h1 lang={e.lang}>{e.title}</h1>
       {intro.length > 0 ? <p class="lead tp-lead" set:html={intro.join(' ')} /> : e.summary && <p class="lead tp-lead">{e.summary}</p>}
       {structured && (
@@ -73,9 +105,9 @@ const facts = [
       {stack.length > 0 && <div class="tags tp-stack">{stack.map((s) => <span class="tag" set:html={s.name || s.text} />)}</div>}
     </header>
 
-    <aside class="tp-aside" id="signup" aria-label="Sign up">
+    <aside class="tp-aside" id="signup" aria-label={T.signup}>
       <div class="tp-card">
-        <p class="label" style="margin:0">{active ? 'Sign up' : 'Not open right now'}</p>
+        <p class="label" style="margin:0">{active ? T.signup : T.closed}</p>
         {priceUsd && <div class="price-big">${priceUsd}{perHour && <span class="per">/hour</span>}</div>}
         {included.length > 0 && (
           <ul class="tp-check">{included.map((i) => <li>{i}</li>)}</ul>
@@ -83,18 +115,18 @@ const facts = [
         {active ? (
           <div>
             <form class="pay-form" novalidate>
-              <label class="label" for="pay-email">{perHour ? "Email for the receipt and booking" : "Email for the receipt and course access"}</label>
+              <label class="label" for="pay-email">{perHour ? T.emailBook : T.emailCourse}</label>
               <input id="pay-email" class="payment-email-input" type="email" placeholder="you@example.com" required autocomplete="email">
               <button class="btn btn-primary" type="submit" data-course={billSlug}>
-                Pay <span class="pay-amount">${priceUsd}</span>
+                {T.pay} <span class="pay-amount">${priceUsd}</span>
               </button>
             </form>
             <p class="err" hidden></p>
           </div>
         ) : (
-          <a class="btn btn-primary" href="https://t.me/spirogov">Ask on Telegram</a>
+          <a class="btn btn-primary" href="https://t.me/spirogov">{T.askTg}</a>
         )}
-        <p class="tp-note">{active ? <>Paid in UAH at today’s rate via Portmone. Questions first? <a href="https://t.me/spirogov">Telegram @spirogov</a></> : 'Write to me and I’ll let you know when the next group starts.'}</p>
+        <p class="tp-note">{active ? <>{T.note}<a href="https://t.me/spirogov">Telegram @spirogov</a></> : T.closedNote}</p>
       </div>
     </aside>
 
@@ -103,14 +135,14 @@ const facts = [
 
       {who.length > 0 && (
         <section class="tp-sec">
-          <h2>{sec('who')!.title.replace(/\?$/, '')}</h2>
+          <h2>{T.who}</h2>
           <ul class="tp-who">{who.map((w) => <li>{w}</li>)}</ul>
         </section>
       )}
 
       {learn.length > 0 && (
         <section class="tp-sec">
-          <h2>{perHour ? 'What you get' : 'What you’ll learn'}</h2>
+          <h2>{perHour ? T.whatGet : T.whatLearn}</h2>
           <ol class="tp-learn">
             {learn.map((l, i) => (
               <li><span class="n">{String(i + 1).padStart(2, '0')}</span><div>{l.name && <h3 set:html={l.name} />}<p set:html={l.text} /></div></li>
@@ -121,7 +153,7 @@ const facts = [
 
       {stack.some((t) => t.name && t.text) && (
         <section class="tp-sec">
-          <h2>Tools you’ll use</h2>
+          <h2>{T.tools}</h2>
           <dl class="tp-tools">
             {stack.map((t) => <div><dt set:html={t.name || t.text} /><dd set:html={t.name ? cap(t.text) : ''} /></div>)}
           </dl>
@@ -130,17 +162,17 @@ const facts = [
 
       {active && !perHour ? (
         <section class="tp-sec">
-          <h2>How to join</h2>
+          <h2>{T.join}</h2>
           <ol class="tp-steps">
-            <li><span class="n">1</span><h3>Pay by card</h3><p>Enter your email and pay ${priceUsd} in UAH at today’s NBU rate via Portmone.</p></li>
-            <li><span class="n">2</span><h3>Get access</h3><p>Portmone sends the receipt. I write to the same email with access to the training.</p></li>
-            <li><span class="n">3</span><h3>Learn</h3><p>{[duration, (e.format ?? 'live online, with practice').replace(/^./, (c) => c.toLowerCase())].filter(Boolean).join(', ')}.{included.some((i) => /recording/i.test(i)) && ' The recordings and materials stay with you.'}</p></li>
+            <li><span class="n">1</span><h3>{T.s1}</h3><p>{T.s1t(priceUsd!)}</p></li>
+            <li><span class="n">2</span><h3>{T.s2}</h3><p>{T.s2t}</p></li>
+            <li><span class="n">3</span><h3>{T.s3}</h3><p>{[duration, fmtText.replace(/^./, (c) => c.toLowerCase())].filter(Boolean).join(', ')}.{hasRecordings && T.keep}</p></li>
           </ol>
           {formatText.length > 0 && <div class="prose" style="padding:28px 0 0">{formatText.map((p) => <p set:html={p} />)}</div>}
         </section>
       ) : formatText.length > 0 && (
         <section class="tp-sec">
-          <h2>How it works</h2>
+          <h2>{T.how}</h2>
           <div class="prose" style="padding:0">{formatText.map((p) => <p set:html={p} />)}</div>
         </section>
       )}
@@ -153,24 +185,24 @@ const facts = [
       ))}
 
       <section class="tp-sec tp-author">
-        <img src="/img/me.jpg" alt="Serhii Pirohov" width="96" height="96" loading="lazy">
+        <img src="/img/me.jpg" alt={T.name} width="96" height="96" loading="lazy">
         <div>
-          <p class="label" style="margin:0 0 6px">Your trainer</p>
-          <h2 style="font-size:24px;letter-spacing:-.02em">Serhii Pirohov</h2>
-          <p>QA Lead at mono, 13 years in test automation at BlaBlaCar, EPAM and Ciklum. Author of webdriver-manager. Best Quality Assurance Specialist 2018, Ukrainian IT Awards.</p>
+          <p class="label" style="margin:0 0 6px">{T.trainer}</p>
+          <h2 style="font-size:24px;letter-spacing:-.02em">{T.name}</h2>
+          <p>{T.bio}</p>
         </div>
       </section>
 
       {more.length > 0 && (
         <section class="tp-sec">
-          <h2>{track && track.slugs.length > 1 ? `More in ${track.name}` : 'Other trainings'}</h2>
+          <h2>{track && track.slugs.length > 1 ? T.moreIn(track.name[ui]) : T.other}</h2>
           <div class="tp-more">
             {more.map((t) => {
               const s = t.slug.replace('trainings/', '');
               return (
-                <a href={`/${t.slug}/`}>
-                  <span class="tp-more-t">{names[s] ?? t.title}{NEW.includes(s) && <span class="tr-badge">New</span>}</span>
-                  <span class="tp-more-m">{hours(t) && `${hours(t)} h · `}${t.price!.replace('$', '').replace('/h', '/hour')}</span>
+                <a href={L(`/${t.slug}/`)}>
+                  <span class="tp-more-t">{courseName(s, ui) ?? t.title}{NEW.includes(s) && <span class="tr-badge">{T.isNew}</span>}</span>
+                  <span class="tp-more-m">{hours(t) && `${T.h(hours(t)!)} · `}${t.price!.replace('$', '').replace('/h', T.perHour)}</span>
                 </a>
               );
             })}
@@ -179,15 +211,15 @@ const facts = [
       )}
 
       <div class="tp-end">
-        {active ? <a class="btn btn-primary" href="#signup">Sign up · ${priceUsd}{perHour && '/hour'}</a> : <a class="btn btn-primary" href="https://t.me/spirogov">Ask on Telegram</a>}
-        <a class="btn btn-ghost" href="/trainings/">All trainings</a>
+        {active ? <a class="btn btn-primary" href="#signup">{T.signupBtn} · ${priceUsd}{perHour && T.perHour}</a> : <a class="btn btn-primary" href="https://t.me/spirogov">{T.askTg}</a>}
+        <a class="btn btn-ghost" href={L('/trainings/')}>{T.all}</a>
       </div>
     </div>
   </div>
   {active && (
     <div class="tp-bar" hidden>
-      <span class="tp-bar-p">${priceUsd}{perHour && <span>/hour</span>}</span>
-      <a class="btn btn-primary" href="#signup">Sign up</a>
+      <span class="tp-bar-p">${priceUsd}{perHour && <span>{T.perHour}</span>}</span>
+      <a class="btn btn-primary" href="#signup">{T.signupBtn}</a>
     </div>
   )}
 </main>

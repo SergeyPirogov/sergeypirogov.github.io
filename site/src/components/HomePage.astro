@@ -1,0 +1,354 @@
+---
+import Base from '../layouts/Base.astro';
+import { href, type UI } from '../lib/i18n';
+interface Props { ui: UI }
+const { ui } = Astro.props;
+const L = (path: string) => href(ui, path);
+import { posts } from '../lib/content';
+
+// PyPI numbers are fetched at build time; the fallback is the 30 Nov 2026 reading.
+let stats = { day: 121785, month: 5943193 };
+try {
+  const r = await fetch('https://pypistats.org/api/packages/webdriver-manager/recent', { signal: AbortSignal.timeout(10000) });
+  if (r.ok) { const d = (await r.json()).data; stats = { day: d.last_day, month: d.last_month }; }
+} catch {}
+// GitHub numbers, also fetched at build time (GITHUB_TOKEN in CI raises the rate limit). Fallbacks: 30 Nov 2026.
+const gh = { wdm: 2177, wdmForks: 483, tc: 2325, vr: 219, ownStars: 2424, commitsYear: 1906 };
+const ghHeaders: Record<string, string> = { 'User-Agent': 'automation-remarks-build' };
+if (process.env.GITHUB_TOKEN) ghHeaders.Authorization = `Bearer ${process.env.GITHUB_TOKEN}`;
+async function ghJson(url: string) {
+  try { const r = await fetch(url, { headers: ghHeaders, signal: AbortSignal.timeout(10000) }); return r.ok ? await r.json() : null; } catch { return null; }
+}
+const [wdmRepo, tcRepo, vrRepo, ownRepos] = await Promise.all([
+  ghJson('https://api.github.com/repos/SergeyPirogov/webdriver_manager'),
+  ghJson('https://api.github.com/repos/testcontainers/testcontainers-python'),
+  ghJson('https://api.github.com/repos/SergeyPirogov/video-recorder-java'),
+  ghJson('https://api.github.com/users/SergeyPirogov/repos?per_page=100&type=owner'),
+]);
+if (wdmRepo) { gh.wdm = wdmRepo.stargazers_count; gh.wdmForks = wdmRepo.forks_count; }
+if (tcRepo) gh.tc = tcRepo.stargazers_count;
+if (vrRepo) gh.vr = vrRepo.stargazers_count;
+if (Array.isArray(ownRepos)) gh.ownStars = ownRepos.filter((r: any) => !r.fork).reduce((a: number, r: any) => a + r.stargazers_count, 0);
+if (process.env.GITHUB_TOKEN) {
+  try {
+    const r = await fetch('https://api.github.com/graphql', { method: 'POST', signal: AbortSignal.timeout(10000), headers: { ...ghHeaders, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ query: '{user(login:"SergeyPirogov"){contributionsCollection{totalCommitContributions}}}' }) });
+    const c = (await r.json())?.data?.user?.contributionsCollection?.totalCommitContributions;
+    if (typeof c === 'number') gh.commitsYear = c;
+  } catch {}
+}
+const totalStars = gh.ownStars + gh.tc;
+const k = (n: number) => (n >= 1000 ? (n / 1000).toFixed(1).replace(/\.0$/, '') + 'k' : String(n));
+const fmt = (n: number) => n.toLocaleString(ui === 'uk' ? 'uk-UA' : 'en-US');
+const short = (n: number) => (n / 1e6).toFixed(1) + 'M';
+type Job = { role: string; co: string; tab: string; years: { uk: string; en: string }; meta: { uk: string; en: string }; pts: { uk: string[]; en: string[] }; tags: string[] };
+const jobsAll: Job[] = [
+  { role: 'QA Lead', co: 'mono', tab: 'mono', years: { uk: '2025 — зараз', en: '2025 — now' }, meta: { uk: 'лют. 2025 — зараз · Київ', en: 'Feb 2025 — now · Kyiv' },
+    pts: { uk: ['Будую monomarket.'], en: ['Building monomarket.'] }, tags: [] },
+  { role: 'QA Manager', co: 'BlaBlaCar', tab: 'BlaBlaCar', years: { uk: '2021 — 2025', en: '2021 — 2025' }, meta: { uk: 'серп. 2021 — лют. 2025 · Київ', en: 'Aug 2021 — Feb 2025 · Kyiv' },
+    pts: { uk: ['Побудував тест-стратегію для платформи Pro Marketplace і скоротив тестування з 16 людино-годин до 3 хвилин.', 'Налаштував автоматизацію з нуля на Java, Playwright, JUnit і Jenkins CI.', 'Наймав, керував і менторив QA-команду.'],
+           en: ['Built the test strategy for the Pro Marketplace platform and cut testing time from 16 man-hours to 3 minutes.', 'Set up test automation from scratch with Java, Playwright, JUnit and Jenkins CI.', 'Hired, managed and mentored the QA team.'] }, tags: ['Java', 'Playwright', 'JUnit', 'Jenkins'] },
+  { role: 'QA Automation Lead', co: 'Wand', tab: 'Wand', years: { uk: '2022 — 2023', en: '2022 — 2023' }, meta: { uk: 'серп. 2022 — лип. 2023 · віддалено, контракт', en: 'Aug 2022 — Jul 2023 · Remote, contract' },
+    pts: { uk: ['Налаштував тестування з нуля для no-code AI-платформи повного циклу.', 'Побудував фреймворк автоматизації на JS/Playwright і GitHub Actions, з безперервним тестуванням і моніторингом продакшну.', 'Провів навантажувальне тестування з Gatling і Grafana.'],
+           en: ['Set up testing from the ground up for a no-code, end-to-end AI platform.', 'Built the automation framework on JS/Playwright and GitHub Actions, with continuous testing and production monitoring.', 'Ran performance testing with Gatling and Grafana.'] }, tags: ['TypeScript', 'Playwright', 'GitHub Actions', 'Gatling', 'Grafana'] },
+  { role: 'QA Architect', co: 'EPAM Systems', tab: 'EPAM', years: { uk: '2019 — 2021', en: '2019 — 2021' }, meta: { uk: 'серп. 2019 — лип. 2021 · Київ', en: 'Aug 2019 — Jul 2021 · Kyiv' },
+    pts: { uk: ['QA-аудити й рішення для тестування для стартапів і enterprise-клієнтів.', 'Керував QA enterprise-продукту для страхування; фреймворки на AWS, GraphQL, Mocha і WebdriverIO.', 'Робив внески в open-source платформу для навантажувального тестування на Python, Flask, Redis, Celery і Postgres.'],
+           en: ['QA audits and testing solutions for startup and enterprise clients.', 'Led QA for an enterprise insurance product; frameworks on AWS, GraphQL, Mocha and WebdriverIO.', 'Contributed to an open-source performance testing platform in Python, Flask, Redis, Celery and Postgres.'] }, tags: ['JavaScript', 'WebdriverIO', 'GraphQL', 'AWS', 'Python'] },
+  { role: 'QA Automation Lead', co: 'Whirl Software', tab: 'Whirl', years: { uk: '2018 — 2019', en: '2018 — 2019' }, meta: { uk: 'лип. 2018 — лип. 2019 · Київ', en: 'Jul 2018 — Jul 2019 · Kyiv' },
+    pts: { uk: ['Тест-стратегія для платформи аналітики даних на мікросервісах.', 'Автоматизація збору й обробки даних на Java, Rest Assured і Selenium.', 'Наймав і менторив QA-команду.'],
+           en: ['Test strategy for a data analytics platform built on microservices.', 'Automation for data mining and processing with Java, Rest Assured and Selenium.', 'Hired and mentored the QA team.'] }, tags: ['Java', 'Rest Assured', 'Selenium'] },
+  { role: 'QA Technical Lead', co: 'Ciklum', tab: 'Ciklum', years: { uk: '2016 — 2018', en: '2016 — 2018' }, meta: { uk: 'лип. 2016 — квіт. 2018 · Київ', en: 'Jul 2016 — Apr 2018 · Kyiv' },
+    pts: { uk: ['Перший QA на event-driven ERP-платформі; вибудував процес автоматизації для 7 scrum-команд.', 'Автоматизував тестування ETL, UI і бекенду на Java, Spring Data JPA, Selenium і Rest Assured.', 'Покращив CI/CD з Jenkins, Ansible, Docker і Rancher.'],
+           en: ['First QA on an event-driven ERP platform; designed the automation process for 7 scrum teams.', 'Automated ETL, UI and backend testing with Java, Spring Data JPA, Selenium and Rest Assured.', 'Improved CI/CD with Jenkins, Ansible, Docker and Rancher.'] }, tags: ['Java', 'Rest Assured', 'Spring', 'Jenkins', 'Docker'] },
+  { role: 'Senior Test Automation Engineer', co: 'EPAM Systems', tab: 'EPAM', years: { uk: '2013 — 2016', en: '2013 — 2016' }, meta: { uk: 'трав. 2013 — черв. 2016 · Харків', en: 'May 2013 — Jun 2016 · Kharkiv' },
+    pts: { uk: ['Паралельні прогони в IE 8, 10 і 11 скоротили час тестів у 4 рази на enterprise-системі управління ризиками.', 'Побудував фреймворк автоматизації бекенду на Java і Rest Assured та безперервне тестування в Jenkins CI.', 'Знайшов витоки пам’яті в бекенд-сервісі на продакшні.'],
+           en: ['Parallel runs on IE 8, 10 and 11 cut test execution time by 4x on an enterprise risk management system.', 'Built a backend automation framework with Java and Rest Assured, and continuous testing in Jenkins CI.', 'Found memory leaks in a production backend service.'] }, tags: ['Java', 'Selenium', 'Rest Assured', 'JBehave', 'Jenkins'] },
+];
+const jobs = jobsAll.map((j) => ({ ...j, years: j.years[ui], meta: j.meta[ui], pts: j.pts[ui] }));
+const selected = 1;
+const T = {
+  uk: {
+    title: 'Сергій Пирогов · QA Lead',
+    desc: 'Сергій Пирогов, QA Lead у mono. 13 років в автоматизації тестування в BlaBlaCar, EPAM і Ciklum. Автор webdriver-manager. Тренінги з автоматизації UI, API та CI.',
+    label: 'QA Lead у mono · Київ, Україна',
+    h1: ['Перетворюю ', '16 годин', ' регресу на ', '3&nbsp;хвилини', '.'],
+    lead: 'Я Сергій, QA-лід із 13 роками в автоматизації тестування в BlaBlaCar, EPAM і Ciklum. Будую тест-стратегії й автоматизацію, якій довіряє команда, і написав webdriver-manager, бібліотеку для Python, що працює в CI-пайплайнах по всьому світу.',
+    contact: 'Зв’язатися', trainings: 'Тренінги',
+    dlSub: 'завантажень за останні 30 днів, PyPI', dlLive: ['≈ ', ' відколи ви відкрили сторінку'],
+    qualityFor: 'Якість для', numbersLabel: 'У цифрах',
+    numbers: ['завантажень webdriver-manager на PyPI щомісяця', 'зірок на GitHub у open-source проєктах, які я започаткував', 'комітів на GitHub за останні 12 місяців', 'доповідей на конференціях і мітапах', 'Best Quality Assurance Specialist, Ukrainian IT Awards'],
+    xp: 'Досвід', xpLead: 'Керую QA з 2016 року. Сам пишу на Java, TypeScript і Python.', companies: 'Компанії',
+    xpFoot: 'До QA: Oracle-розробник в IFS. Магістр з інформаційної безпеки, Харківський національний університет радіоелектроніки.', xpLink: 'Повна історія на LinkedIn ↗',
+    trLead: 'Практичні курси, від першого тесту до пайплайну в CI. Оплата в гривнях за поточним курсом.',
+    tracks: {
+      ui: ['UI-автоматизація', 'Playwright на JS/TS', 'Playwright на Java', 'Selenide на Java', 'pytest на Python', 'Скріншот-тестування'],
+      api: ['API і бекенд', 'REST API на Java', 'REST API на Python', 'Бекенд: Kafka, Postgres', 'Контрактне тестування', ['GraphQL, ', 'Java', ' або ', 'Python']],
+      ci: ['CI і дані', 'Jenkins CI для тестувальників', 'GitLab CI, Travis, GitHub Actions', 'Бази даних: Python + SQL'],
+    },
+    programs: 'Програми', consulting: 'Консультації', consultText: 'Приходьте зі своїм проєктом: рев’ю фреймворку, flaky-тести, налаштування CI або план навчання.', perHour: '/год', book: 'Записатися',
+    talks: 'Виступи', talksLead: '50+ доповідей на конференціях і мітапах з автоматизації тестування в Україні та Європі.',
+    captions: ['На сцені', 'QAFest', 'Бейджі спікера', 'SQA Days'],
+    alts: ['Сергій виступає на сцені', 'Сергій на QAFest', 'Бейджі спікера з SeleniumCamp, Delex і Dive into DevOps', 'Сергій виступає на SQA Days'],
+    stars: 'зірок на GitHub', forks: 'форків', dl30: 'завантажень / 30 днів',
+    wdmText: 'Завантажує потрібний драйвер браузера для Selenium, щоб тести на Python просто запускалися.',
+    tc: 'започаткував у 2016, тепер це офіційна бібліотека Testcontainers для Python', vr: 'відео UI-тестів двома анотаціями', rq: 'міряє покриття API-тестами за Swagger-специфікацією',
+    also: 'А ще: Playwright to Slack action, k6 reporter, Gatling, внески в Selenide і Selene',
+    writing: (n: number) => `Блог · ${n} постів з 2014`, allPosts: 'Усі пости, українською та російською', alsoOn: ['Також у ', ' і '],
+    contactLabel: 'Ролі · консультації · тренінги', talk: 'Поговоримо.',
+  },
+  en: {
+    title: 'Serhii Pirohov · QA Lead',
+    desc: 'Serhii Pirohov, QA Lead at mono. 13 years in test automation at BlaBlaCar, EPAM and Ciklum. Author of webdriver-manager. Trainings in UI, API and CI test automation.',
+    label: 'QA Lead at mono · Kyiv, Ukraine',
+    h1: ['I turn ', '16 hours', ' of regression into ', '3&nbsp;minutes', '.'],
+    lead: 'I’m Serhii, a QA lead with 13 years in test automation at BlaBlaCar, EPAM and Ciklum. I set test strategy, build automation teams trust, and wrote webdriver-manager, a Python library that runs in CI pipelines all over the world.',
+    contact: 'Get in touch', trainings: 'Trainings',
+    dlSub: 'downloads in the last 30 days, PyPI', dlLive: ['≈ ', ' since you opened this page'],
+    qualityFor: 'Quality for', numbersLabel: 'By the numbers',
+    numbers: ['monthly downloads of webdriver-manager on PyPI', 'GitHub stars on open-source projects I started', 'commits on GitHub in the last 12 months', 'conference talks and meetups', 'Best Quality Assurance Specialist, Ukrainian IT Awards'],
+    xp: 'Experience', xpLead: 'Leading QA since 2016. Hands-on in Java, TypeScript and Python.', companies: 'Companies',
+    xpFoot: 'Before QA: Oracle developer at IFS. Master’s in Information Security, Kharkiv National University of Radio Electronics.', xpLink: 'Full history on LinkedIn ↗',
+    trLead: 'Hands-on courses, from the first test to a pipeline in CI. Paid in UAH at the current rate.',
+    tracks: {
+      ui: ['UI automation', 'Playwright with JS/TS', 'Playwright with Java', 'Selenide with Java', 'pytest with Python', 'Screenshot testing'],
+      api: ['API & backend', 'REST API with Java', 'REST API with Python', 'Backend: Kafka, Postgres', 'Contract testing', ['GraphQL, ', 'Java', ' or ', 'Python']],
+      ci: ['CI & data', 'Jenkins CI for testers', 'GitLab CI, Travis, GitHub Actions', 'Databases: Python + SQL'],
+    },
+    programs: 'See programs', consulting: 'Consulting', consultText: 'Bring your project: framework review, flaky tests, CI setup or a learning plan.', perHour: '/hour', book: 'Book a session',
+    talks: 'Talks', talksLead: '50+ talks at test automation conferences and meetups across Ukraine and Europe.',
+    captions: ['On stage', 'QAFest', 'Speaker badges', 'SQA Days'],
+    alts: ['Serhii speaking on stage', 'Serhii at QAFest', 'Speaker badges from SeleniumCamp, Delex and Dive into DevOps', 'Serhii presenting at SQA Days'],
+    stars: 'GitHub stars', forks: 'forks', dl30: 'downloads / 30 days',
+    wdmText: 'Downloads the right browser driver for Selenium, so Python tests just run.',
+    tc: 'started it in 2016, now the official Testcontainers library for Python', vr: 'video of UI tests with two annotations', rq: 'measures API test coverage against a Swagger spec',
+    also: 'Also: Playwright to Slack action, k6 reporter, Gatling, Selenide &amp; Selene contributions',
+    writing: (n: number) => `Writing · ${n} posts since 2014`, allPosts: 'All posts, in Ukrainian and Russian', alsoOn: ['Also on ', ' and '],
+    contactLabel: 'Roles · consulting · trainings', talk: 'Let’s talk.',
+  },
+}[ui];
+const tr = T.tracks;
+const all = await posts();
+const total = all.length;
+const latest = all.slice(0, 3);
+---
+<Base title={T.title} description={T.desc} ui={ui}>
+<script type="application/ld+json" slot="head" set:html={JSON.stringify({
+  '@context': 'https://schema.org', '@type': 'Person', name: 'Serhii Pirohov', alternateName: 'Sergey Pirogov',
+  jobTitle: 'QA Lead', worksFor: { '@type': 'Organization', name: 'mono' }, address: { '@type': 'PostalAddress', addressLocality: 'Kyiv', addressCountry: 'UA' },
+  url: ui === 'uk' ? 'https://automation-remarks.com/' : 'https://automation-remarks.com/en/', image: 'https://automation-remarks.com/img/me.jpg',
+  award: 'Best Quality Assurance Specialist 2018, Ukrainian IT Awards',
+  sameAs: ['https://www.linkedin.com/in/spirogov/', 'https://github.com/SergeyPirogov', 'https://t.me/automation_remarks', 'https://www.youtube.com/qaguild'],
+})} />
+<main id="top">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="label">{T.label}</p>
+        <h1>{T.h1[0]}<span class="num">{T.h1[1]}</span>{T.h1[2]}<span class="num" set:html={T.h1[3]} />{T.h1[4]}</h1>
+        <p class="lead">{T.lead}</p>
+        <div class="hero-ctas">
+          <a class="btn btn-primary" href="#contact">{T.contact}</a>
+          <a class="btn btn-ghost" href={L('/trainings/')}>{T.trainings}</a>
+        </div>
+        <p class="award"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="6"></circle><path d="M8.5 14 7 22l5-3 5 3-1.5-8"></path></svg><span><b>Best Quality Assurance Specialist 2018</b> · Ukrainian IT Awards</span></p>
+      </div>
+      <div class="portrait">
+        <img src="/img/me.jpg" alt={ui === 'uk' ? 'Сергій Пирогов' : 'Serhii Pirohov'} width="900" height="900">
+        <a class="counter" href="https://pypistats.org/packages/webdriver-manager" style="text-decoration:none">
+          <p class="cmd">$ pip install <b>webdriver-manager</b></p>
+          <div class="big" id="dl-month">{fmt(stats.month)}</div>
+          <div class="sub">{T.dlSub}</div>
+          <div class="live"><span class="dot" aria-hidden="true"></span><span>{T.dlLive[0]}<span class="n" id="dl-live">0</span>{T.dlLive[1]}</span></div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <div class="companies">
+    <div class="wrap">
+      <span class="label">{T.qualityFor}</span>
+      <div class="names"><span>mono</span><span>BlaBlaCar</span><span>EPAM</span><span>Ciklum</span><span>Wand</span><span>Whirl</span></div>
+    </div>
+  </div>
+
+  <section class="numbers" aria-label={T.numbersLabel}>
+    <div class="wrap numbers-grid">
+      <div><b>{short(stats.month)}</b><span>{T.numbers[0]}</span></div>
+      <div><b>{k(totalStars)}</b><span>{T.numbers[1]}</span></div>
+      <div><b>{fmt(gh.commitsYear)}</b><span>{T.numbers[2]}</span></div>
+      <div><b>50+</b><span>{T.numbers[3]}</span></div>
+      <div><b>2018</b><span>{T.numbers[4]}</span></div>
+    </div>
+  </section>
+
+  <section id="experience">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>{T.xp}</h2>
+        <p class="lead" style="margin:0">{T.xpLead}</p>
+      </div>
+      <div class="xp">
+        <div class="xp-list" role="tablist" aria-label={T.companies} aria-orientation="vertical">
+          {jobs.map((j, i) => <button class="xp-tab" role="tab" id={`xp-tab-${i}`} aria-controls={`xp-panel-${i}`} aria-selected={String(i === selected)} tabindex={i === selected ? 0 : -1}>{j.tab} <span class="y">{j.years}</span></button>)}
+        </div>
+        <div>
+          {jobs.map((j, i) => (
+            <div class="xp-panel" role="tabpanel" id={`xp-panel-${i}`} aria-labelledby={`xp-tab-${i}`} hidden={i !== selected}>
+              <h3>{j.role} <span>@ {j.co}</span></h3>
+              <p class="meta">{j.meta}</p>
+              <ul>{j.pts.map((p) => <li>{p}</li>)}</ul>
+              {j.tags.length > 0 && <div class="tags">{j.tags.map((t) => <span class="tag">{t}</span>)}</div>}
+            </div>
+          ))}
+        </div>
+      </div>
+      <p class="xp-foot">{T.xpFoot} <a href="https://www.linkedin.com/in/spirogov/">{T.xpLink}</a></p>
+    </div>
+  </section>
+
+  <section id="trainings" class="trainings">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>{T.trainings}</h2>
+        <p class="lead" style="margin:0">{T.trLead}</p>
+      </div>
+      <div class="tracks">
+        <article class="track">
+          <p class="label">UI</p>
+          <h3>{tr.ui[0]}</h3>
+          <ul>
+            <li><a href={L('/trainings/playwright-js/')}>{tr.ui[1]}</a> <span class="p">$30</span></li>
+            <li><a href={L('/trainings/playwright-java/')}>{tr.ui[2]}</a> <span class="p">$30</span></li>
+            <li><a href={L('/trainings/ui-java/')}>{tr.ui[3]}</a> <span class="p">$30</span></li>
+            <li><a href={L('/trainings/ui-python/')}>{tr.ui[4]}</a> <span class="p">$30</span></li>
+            <li><a href={L('/trainings/screenshot-testing/')}>{tr.ui[5]}</a> <span class="p">$30</span></li>
+          </ul>
+          <a class="btn btn-ghost" href={L('/trainings/#ui')}>{T.programs}</a>
+        </article>
+        <article class="track">
+          <p class="label">API · Backend</p>
+          <h3>{tr.api[0]}</h3>
+          <ul>
+            <li><a href={L('/trainings/api-java/')}>{tr.api[1]}</a> <span class="p">$30</span></li>
+            <li><a href={L('/trainings/api-python/')}>{tr.api[2]}</a> <span class="p">$30</span></li>
+            <li><a href={L('/trainings/backend-java/')}>{tr.api[3]}</a> <span class="p">$30</span></li>
+            <li><a href={L('/trainings/contract-testing/')}>{tr.api[4]}</a> <span class="p">$30</span></li>
+            <li><span>{tr.api[5][0]}<a href={L('/trainings/graphql-java/')}>{tr.api[5][1]}</a>{tr.api[5][2]}<a href={L('/trainings/graphql-python/')}>{tr.api[5][3]}</a></span> <span class="p">$15</span></li>
+          </ul>
+          <a class="btn btn-ghost" href={L('/trainings/#api')}>{T.programs}</a>
+        </article>
+        <article class="track">
+          <p class="label">CI · Data</p>
+          <h3>{tr.ci[0]}</h3>
+          <ul>
+            <li><a href={L('/trainings/jenkins/')}>{tr.ci[1]}</a> <span class="p">$15</span></li>
+            <li><a href={L('/trainings/gitlab/')}>{tr.ci[2]}</a> <span class="p">$15</span></li>
+            <li><a href={L('/trainings/python-sql/')}>{tr.ci[3]}</a> <span class="p">$15</span></li>
+          </ul>
+          <a class="btn btn-ghost" href={L('/trainings/#ci')}>{T.programs}</a>
+        </article>
+        <article class="track feature">
+          <p class="label" style="color:var(--accent-ink);opacity:.75">1:1</p>
+          <h3>{T.consulting}</h3>
+          <p>{T.consultText}</p>
+          <div class="price">$30<span style="font-size:16px">{T.perHour}</span></div>
+          <a class="btn" href="#contact">{T.book}</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="talks">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>{T.talks}</h2>
+        <p class="lead" style="margin:0">{T.talksLead}</p>
+      </div>
+      <div class="talks-grid">
+        <figure class="t1"><img src="/img/talk-seleniumcamp.jpg" alt={T.alts[0]} loading="lazy"><figcaption>{T.captions[0]}</figcaption></figure>
+        <figure class="t2"><img src="/img/talk-qafest.jpg" alt={T.alts[1]} loading="lazy" style="object-position:50% 20%"><figcaption>{T.captions[1]}</figcaption></figure>
+        <figure class="t3"><img src="/img/badges.jpg" alt={T.alts[2]} loading="lazy"><figcaption>{T.captions[2]}</figcaption></figure>
+        <figure class="t4"><img src="/img/talk-sqadays.jpg" alt={T.alts[3]} loading="lazy" style="object-position:50% 35%"><figcaption>{T.captions[3]}</figcaption></figure>
+      </div>
+      <div class="confs">
+        <span class="tag">SeleniumCamp 2016, 2017</span><span class="tag">XP Days</span><span class="tag">QMO</span><span class="tag">Delex</span><span class="tag">IT Weekend Lviv</span><span class="tag">QAFest 2015–2017</span><span class="tag">SQA Days</span><span class="tag">AADAYS</span><span class="tag">BAQ Lviv</span><span class="tag">QA Expert Day</span><span class="tag">Kharkiv QA Club</span><span class="tag">EPAM IT Week</span><span class="tag">Ciklum Speakers Corner</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="writing" style="padding-top:0">
+    <div class="wrap split">
+      <div>
+        <p class="label" style="margin-bottom:20px">Open source</p>
+        <a class="oss-main" href="https://github.com/SergeyPirogov/webdriver_manager">
+          <h3 style="font-size:30px;letter-spacing:-.02em">webdriver-manager ↗</h3>
+          <div class="stats">
+            <div><b>{fmt(gh.wdm)}</b><small>{T.stars}</small></div>
+            <div><b>{fmt(gh.wdmForks)}</b><small>{T.forks}</small></div>
+            <div><b style="color:var(--accent)">{short(stats.month)}</b><small>{T.dl30}</small></div>
+          </div>
+          <p style="margin:0;color:var(--muted)">{T.wdmText}</p>
+        </a>
+        <div class="list" style="margin-top:12px">
+          <a href="https://github.com/testcontainers/testcontainers-python"><span class="t">testcontainers-python <span style="color:var(--muted);font-weight:400">· {T.tc}</span></span><span class="m">{fmt(gh.tc)}★</span></a>
+          <a href="https://github.com/SergeyPirogov/video-recorder-java"><span class="t">video-recorder-java <span style="color:var(--muted);font-weight:400">· {T.vr}</span></span><span class="m">{fmt(gh.vr)}★</span></a>
+          <a href="https://github.com/reqover"><span class="t">Reqover <span style="color:var(--muted);font-weight:400">· {T.rq}</span></span><span class="m">GitHub ↗</span></a>
+          <a href="https://github.com/SergeyPirogov"><span class="t" set:html={T.also} /><span class="m">GitHub ↗</span></a>
+        </div>
+      </div>
+      <div>
+        <p class="label" style="margin-bottom:20px">{T.writing(total)}</p>
+        <div class="list">
+          {latest.map((p) => <a href={`/${p.slug}/`} lang={p.lang}><span class="t">{p.title}</span><span class="m">{p.date?.getUTCFullYear()}</span></a>)}
+          <a href={L('/blog/')}><span class="t">{T.allPosts}</span><span class="m">→</span></a>
+        </div>
+        <p style="margin:20px 0 0;color:var(--muted);font-size:15px">{T.alsoOn[0]}<a href="https://t.me/automation_remarks">Telegram</a>{T.alsoOn[1]}<a href="https://www.youtube.com/qaguild">YouTube · QAGuild</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="contact">
+    <div class="wrap">
+      <p class="label" style="margin-bottom:24px">{T.contactLabel}</p>
+      <h2>{T.talk}</h2>
+      <div class="contact-links">
+        <a class="btn btn-primary" href="https://t.me/spirogov">Telegram @spirogov</a>
+        <a class="btn btn-ghost" href="https://www.linkedin.com/in/spirogov/">LinkedIn</a>
+        <a class="btn btn-ghost" href="https://github.com/SergeyPirogov">GitHub</a>
+      </div>
+    </div>
+  </section>
+</main>
+<script is:inline define:vars={{ perDay: stats.day, numLocale: ui === 'uk' ? 'uk-UA' : 'en-US' }}>
+(function(){
+  // Live estimate from PyPI's last-day count; the real site fills these at build time.
+  var perSecond = perDay / 86400, start = Date.now(), el = document.getElementById('dl-live');
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function tick(){ el.textContent = Math.floor((Date.now() - start) / 1000 * perSecond).toLocaleString(numLocale); }
+  tick(); setInterval(tick, reduce ? 5000 : 250);
+
+  // Experience tabs: panels are rendered on the server; this only switches them (click, arrows, Home/End).
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.xp-tab'));
+  function show(i, focus){
+    tabs.forEach(function(t, k){
+      var on = k === i;
+      t.setAttribute('aria-selected', String(on));
+      t.tabIndex = on ? 0 : -1;
+      document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+    });
+    if (focus) tabs[i].focus();
+  }
+  tabs.forEach(function(t, k){
+    t.addEventListener('click', function(){ show(k); });
+    t.addEventListener('keydown', function(e){
+      var n = tabs.length, to = null;
+      if (e.key === 'ArrowDown' || e.key === 'ArrowRight') to = (k + 1) % n;
+      if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') to = (k - 1 + n) % n;
+      if (e.key === 'Home') to = 0;
+      if (e.key === 'End') to = n - 1;
+      if (to !== null) { e.preventDefault(); show(to, true); }
+    });
+  });
+})();
+</script>
+</Base>

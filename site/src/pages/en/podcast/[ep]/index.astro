@@ -1,0 +1,16 @@
+---
+// English podcast pages: /en/podcast/ and /en/podcast/<episode>/. The episodes are in Ukrainian; only the page around them is English.
+import Base from '../../../../layouts/Base.astro';
+import PodcastPage from '../../../../components/PodcastPage.astro';
+import EpisodePage from '../../../../components/EpisodePage.astro';
+import { episodes, type Entry } from '../../../../lib/content';
+
+export async function getStaticPaths() {
+  return (await episodes()).map((e) => ({ params: { ep: e.slug.replace(/^podcast\//, '') }, props: { e } }));
+}
+const { e } = Astro.props as { e: Entry };
+const isShow = e.type === 'podcast';
+---
+<Base title={isShow ? 'Podcast: Майже без багів · Serhii Pirohov' : `${e.title} · Serhii Pirohov`} description={e.summary || 'A podcast about testing, engineering culture and careers in QA, in Ukrainian.'} lang="en" ui="en">
+  {isShow ? <PodcastPage e={e} ui="en" /> : <EpisodePage e={e} ui="en" />}
+</Base>

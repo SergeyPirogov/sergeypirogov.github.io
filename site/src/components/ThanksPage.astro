@@ -1,0 +1,25 @@
+---
+// Portmone sends the buyer to /thanks/ after a successful payment (successUrl, set by the payment proxy);
+// a reader whose browser or choice is English is moved on to /en/thanks/.
+import Base from '../layouts/Base.astro';
+import { href, type UI } from '../lib/i18n';
+interface Props { ui: UI }
+const { ui } = Astro.props;
+const T = {
+  uk: { title: 'Дякую · Сергій Пирогов', desc: 'Оплату отримано.', label: 'Оплату отримано', h1: 'Дякую.', p1: 'Portmone надішле квитанцію на ваш email. Я напишу на ту саму адресу з доступом до тренінгу.', p2: 'Не отримали листа або маєте питання? Пишіть у ', all: 'Усі тренінги' },
+  en: { title: 'Thank you · Serhii Pirohov', desc: 'Payment received.', label: 'Payment received', h1: 'Thank you.', p1: 'Portmone sends the receipt to your email. I’ll write to the same address with access to the training.', p2: 'Didn’t hear from me, or have a question? Write on ', all: 'All trainings' },
+}[ui];
+---
+<Base title={T.title} description={T.desc} ui={ui}>
+  <meta slot="head" name="robots" content="noindex">
+  <main class="wrap" style="padding-block:120px">
+    <p class="label">{T.label}</p>
+    <h1 style="font-size:clamp(44px,7vw,80px);line-height:.95;letter-spacing:-.045em;margin:16px 0 24px">{T.h1}</h1>
+    <p class="lead">{T.p1}</p>
+    <p class="lead">{T.p2}<a href="https://t.me/spirogov" style="color:var(--accent)">Telegram @spirogov</a>.</p>
+    <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:40px">
+      <a class="btn btn-primary" href="https://t.me/spirogov">Telegram @spirogov</a>
+      <a class="btn btn-ghost" href={href(ui, '/trainings/')}>{T.all}</a>
+    </div>
+  </main>
+</Base>

@@ -1,0 +1,10 @@
+---
+// English podcast page: /en/podcast/. The episodes are in Ukrainian; only the page around them is English.
+import Base from '../../../layouts/Base.astro';
+import PodcastPage from '../../../components/PodcastPage.astro';
+import { allEntries, type Entry } from '../../../lib/content';
+const e = (await allEntries()).find((x) => x.type === 'podcast') as Entry;
+---
+<Base title="Podcast: Майже без багів · Serhii Pirohov" description={e.summary || 'A podcast about testing, engineering culture and careers in QA, in Ukrainian.'} lang="en" ui="en">
+  <PodcastPage e={e} ui="en" />
+</Base>

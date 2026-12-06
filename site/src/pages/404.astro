@@ -1,10 +1,12 @@
 ---
+// One 404 page for the whole site (GitHub Pages serves it for any missing path), so it speaks both languages.
 import Base from '../layouts/Base.astro';
 ---
-<Base title="Not found · Serhii Pirohov">
+<Base title="Сторінку не знайдено · Сергій Пирогов" ui="uk">
   <main class="wrap" style="padding-block:120px">
     <p class="label">404</p>
-    <h1 style="font-size:clamp(48px,8vw,96px);line-height:.95;letter-spacing:-.045em;margin:16px 0 24px">This page is a flaky test.</h1>
-    <p class="lead">It isn’t here. Try the <a href="/blog/" style="color:var(--accent)">blog</a> or the <a href="/trainings/" style="color:var(--accent)">trainings</a>.</p>
+    <h1 style="font-size:clamp(48px,8vw,96px);line-height:.95;letter-spacing:-.045em;margin:16px 0 24px">Ця сторінка — flaky-тест.</h1>
+    <p class="lead">Її тут немає. Спробуйте <a href="/blog/" style="color:var(--accent)">блог</a> або <a href="/trainings/" style="color:var(--accent)">тренінги</a>.</p>
+    <p class="lead" lang="en" style="color:var(--dim)">This page is a flaky test: it isn’t here. Try the <a href="/en/blog/" style="color:var(--muted)">blog</a> or the <a href="/en/trainings/" style="color:var(--muted)">trainings</a>.</p>
   </main>
 </Base>

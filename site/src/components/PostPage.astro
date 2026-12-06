@@ -1,5 +1,5 @@
 ---
-// A blog post: title and facts (date, reading time, language, tags), a note on the post's age, the text,
+// A blog post (posts exist once, at their old URLs, so the page around them is Ukrainian): title and facts (date, reading time, language, tags), a note on the post's age, the text,
 // then the next and previous posts, related posts by shared tags, and where new writing goes now.
 import '../styles/blog.css';
 import { posts, fmtDate, tagSlug, type Entry } from '../lib/content';
@@ -25,7 +25,7 @@ const related = all
 
 const words = e.html.replace(/<[^>]+>/g, ' ').split(/\s+/).filter(Boolean).length;
 const minutes = Math.max(1, Math.round(words / 200));
-const LANG = { uk: 'Ukrainian', ru: 'Russian', en: 'English' } as const;
+const LANG = { uk: 'Українською', ru: 'Російською', en: 'Англійською' } as const;
 const year = e.date?.getUTCFullYear();
 const hasCode = /<pre/.test(e.html);
 // The age note is for technical posts only: a stream recording does not go out of date the same way.
@@ -48,12 +48,12 @@ if (words < 250 && !hasCode && YT.test(body)) {
 <main>
   <div class="wrap">
     <header class="page-head">
-      <a class="crumb" href="/blog/">← Blog</a>
+      <a class="crumb" href="/blog/">← Блог</a>
       <h1 lang={e.lang}>{e.title}</h1>
       <div class="meta">
-        {e.date && <time datetime={e.date.toISOString()}>{fmtDate(e.date)}</time>}
-        <span>{minutes} min read</span>
-        <span>In {LANG[e.lang]}</span>
+        {e.date && <time datetime={e.date.toISOString()}>{fmtDate(e.date, 'uk')}</time>}
+        <span>{minutes} хв читання</span>
+        <span>{LANG[e.lang]}</span>
         {e.tags.map((t) => <a href={`/tags/${tagSlug(t)}.html`}>#{t.replace(/"/g, '')}</a>)}
       </div>
     </header>
@@ -67,42 +67,42 @@ if (words < 250 && !hasCode && YT.test(body)) {
     {old && (
       <p class="post-age">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>
-        <span>Written in {year}. Tools and versions may have changed since.</span>
+        <span>Написано в {year} році. Відтоді інструменти й версії могли змінитися.</span>
       </p>
     )}
 
     <div class="post-layout">
       <article class="prose post-body" lang={e.lang} set:html={body} />
-      <aside class="post-side" aria-label="About the author">
+      <aside class="post-side" aria-label="Про автора">
         <div class="post-author">
           <img src="/img/me.jpg" alt="" width="56" height="56">
           <div>
-            <p class="post-author-name">Serhii Pirohov</p>
-            <p class="post-author-role">QA Lead at mono. Writing about test automation since 2014.</p>
+            <p class="post-author-name">Сергій Пирогов</p>
+            <p class="post-author-role">QA Lead у mono. Пишу про автоматизацію тестування з 2014 року.</p>
           </div>
         </div>
-        <a class="btn btn-ghost" href="/trainings/">Trainings</a>
-        <a class="btn btn-ghost" href="https://t.me/automation_remarks">Telegram channel</a>
-        <button class="btn btn-ghost post-share" type="button">Copy link to this post</button>
+        <a class="btn btn-ghost" href="/trainings/">Тренінги</a>
+        <a class="btn btn-ghost" href="https://t.me/automation_remarks">Telegram-канал</a>
+        <button class="btn btn-ghost post-share" type="button">Скопіювати посилання</button>
       </aside>
     </div>
 
     {(newer || older) && (
-      <nav class="post-nav" aria-label="Next and previous posts">
-        {older ? <a href={`/${older.slug}/`} lang={older.lang}><span class="label" lang="en">← Older</span><span class="post-nav-t">{older.title}</span></a> : <span></span>}
-        {newer && <a href={`/${newer.slug}/`} lang={newer.lang} class="newer"><span class="label" lang="en">Newer →</span><span class="post-nav-t">{newer.title}</span></a>}
+      <nav class="post-nav" aria-label="Попередній і наступний пости">
+        {older ? <a href={`/${older.slug}/`} lang={older.lang}><span class="label">← Старіший</span><span class="post-nav-t">{older.title}</span></a> : <span></span>}
+        {newer && <a href={`/${newer.slug}/`} lang={newer.lang} class="newer"><span class="label">Новіший →</span><span class="post-nav-t">{newer.title}</span></a>}
       </nav>
     )}
 
     {related.length > 0 && (
-      <section class="post-related" aria-label="Related posts">
-        <h2>Related posts</h2>
+      <section class="post-related" aria-label="Схожі пости">
+        <h2>Схожі пости</h2>
         <div class="post-related-grid">
           {related.map((p) => (
             <a href={`/${p.slug}/`} lang={p.lang}>
-              <span class="label" lang="en">{fmtDate(p.date)}</span>
+              <span class="label">{fmtDate(p.date, 'uk')}</span>
               <span class="post-related-t">{p.title}</span>
-              <span class="post-related-tags" lang="en">{p.tags.slice(0, 3).map((t) => `#${t.replace(/"/g, '')}`).join(' ')}</span>
+              <span class="post-related-tags">{p.tags.slice(0, 3).map((t) => `#${t.replace(/"/g, '')}`).join(' ')}</span>
             </a>
           ))}
         </div>
@@ -111,10 +111,10 @@ if (words < 250 && !hasCode && YT.test(body)) {
 
     <section class="post-cta">
       <div>
-        <h2>New writing is on Telegram</h2>
-        <p>Short notes on testing and automation in the <a href="https://t.me/automation_remarks">Automation Remarks</a> channel, longer conversations in the <a href="/podcast/">podcast</a>. Questions about this post: <a href="https://t.me/spirogov">@spirogov</a>.</p>
+        <h2>Нові тексти — у Telegram</h2>
+        <p>Короткі нотатки про тестування й автоматизацію — у каналі <a href="https://t.me/automation_remarks">Automation Remarks</a>, довші розмови — у <a href="/podcast/">подкасті</a>. Питання щодо цього посту: <a href="https://t.me/spirogov">@spirogov</a>.</p>
       </div>
-      <a class="btn btn-primary" href="https://t.me/automation_remarks">Open the channel</a>
+      <a class="btn btn-primary" href="https://t.me/automation_remarks">Відкрити канал</a>
     </section>
   </div>
 </main>
@@ -123,17 +123,17 @@ if (words < 250 && !hasCode && YT.test(body)) {
   document.querySelector('.post-share').addEventListener('click', function () {
     var b = this;
     navigator.clipboard.writeText(location.origin + location.pathname).then(function () {
-      b.textContent = 'Link copied'; setTimeout(function () { b.textContent = 'Copy link to this post'; }, 1500);
+      b.textContent = 'Посилання скопійовано'; setTimeout(function () { b.textContent = 'Скопіювати посилання'; }, 1500);
     });
   });
   // A Copy button on every code block.
   document.querySelectorAll('.prose pre').forEach(function (pre) {
     var text = (pre.querySelector('code') || pre).innerText;
     var b = document.createElement('button');
-    b.type = 'button'; b.className = 'copy'; b.textContent = 'Copy';
+    b.type = 'button'; b.className = 'copy'; b.textContent = 'Копіювати';
     b.addEventListener('click', function () {
       navigator.clipboard.writeText(text).then(function () {
-        b.textContent = 'Copied'; setTimeout(function () { b.textContent = 'Copy'; }, 1500);
+        b.textContent = 'Скопійовано'; setTimeout(function () { b.textContent = 'Копіювати'; }, 1500);
       });
     });
     pre.appendChild(b);

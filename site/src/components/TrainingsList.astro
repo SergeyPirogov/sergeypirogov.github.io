@@ -1,0 +1,141 @@
+---
+// The trainings list, in either language: /trainings/ (Ukrainian) and /en/trainings/.
+import Base from '../layouts/Base.astro';
+import '../styles/trainings.css';
+import { trainings, localized, type Entry } from '../lib/content';
+import { groups, courseName, LANGS, lang, NEW, hoursOf } from '../lib/trainings';
+import { href, type UI } from '../lib/i18n';
+interface Props { ui: UI }
+const { ui } = Astro.props;
+const L = (p: string) => href(ui, p);
+const T = {
+  uk: {
+    title: 'Тренінги · Сергій Пирогов', desc: 'Практичні тренінги з автоматизації тестування: Playwright, Selenide, Rest Assured, pytest, контрактне тестування, Jenkins і GitHub Actions.',
+    h1: 'Тренінги', lead: (n: number) => `Практичні курси від першого тесту до пайплайну в CI. ${n} програм відкриті для запису, 2–4 години кожна.`,
+    facts: [['Лишається з вами.', 'Записи, приклади коду й пожиттєвий доступ до матеріалів.'], ['Наживо, з практикою.', 'Інтерактивні онлайн-лекції: ви пишете реальні тести й ставите питання по ходу.'], ['Оплата карткою.', 'Ціни в доларах, оплата в гривнях за курсом НБУ через Portmone. Квитанція приходить на пошту.']],
+    newLabel: 'Нові тренінги', isNew: 'Новий', liveOnline: 'Наживо онлайн', hours: (h: string) => `${h} год`, h: (h: string) => `${h} год`,
+    tracks: 'Напрями', language: 'Мова', all: 'Усі', closed: 'Набір закрито',
+    consulting: 'Консультації', consultText: 'Приходьте зі своїм проєктом: рев’ю фреймворку, flaky-тести, налаштування CI або план навчання.', perHour: '/год', book: 'Записатися',
+    helpH: 'Не знаєте, з чого почати?', helpP: 'Напишіть, що ви тестуєте і якою мовою пише ваша команда, і я підкажу курс або план.', helpBtn: 'Написати в Telegram @spirogov',
+  },
+  en: {
+    title: 'Trainings · Serhii Pirohov', desc: 'Hands-on test automation trainings: Playwright, Selenide, Rest Assured, pytest, contract testing, Jenkins and GitHub Actions.',
+    h1: 'Trainings', lead: (n: number) => `Hands-on courses from the first test to a pipeline in CI. ${n} programs open for sign-up, 2–4 hours each.`,
+    facts: [['Yours to keep.', 'Recordings, code examples and lifetime access to the materials.'], ['Live, with practice.', 'Interactive online lectures: you write real tests and ask questions along the way.'], ['Paid by card.', 'Prices in USD, paid in UAH at the NBU rate via Portmone. The receipt comes to your email.']],
+    newLabel: 'New trainings', isNew: 'New', liveOnline: 'Live online', hours: (h: string) => `${h} hours`, h: (h: string) => `${h} h`,
+    tracks: 'Tracks', language: 'Language', all: 'All', closed: 'Not open now',
+    consulting: 'Consulting', consultText: 'Bring your project: framework review, flaky tests, CI setup or a learning plan.', perHour: '/hour', book: 'Book a session',
+    helpH: 'Not sure where to start?', helpP: 'Tell me what you test and which language your team writes in, and I will suggest a course or a plan.', helpBtn: 'Ask on Telegram @spirogov',
+  },
+}[ui];
+
+const all = await Promise.all((await trainings()).map((t) => localized(t, ui)));
+const id = (t: Entry) => t.slug.replace('trainings/', '');
+const bySlug = new Map(all.map((t) => [id(t), t]));
+const consult = bySlug.get('mentoring-java');
+const stack = (s?: string) => (s ?? '').replace(/^(Технології|Technolog(y|ies)):\s*/i, '').split(' - ')[0];
+const hours = (t: Entry) => hoursOf(t.html);
+const nameOf = (t: Entry) => courseName(id(t), ui) ?? t.title;
+const usd = (t: Entry) => t.price!.replace('$', '').replace('/h', '');
+const open = (t: Entry) => t.state === 'active' && !!t.price;
+const activeCount = all.filter(open).length;
+const fresh = NEW.map((s) => bySlug.get(s)).filter((t): t is Entry => !!t && open(t));
+---
+<Base title={T.title} description={T.desc} ui={ui}>
+  <main class="tr">
+    <div class="wrap">
+      <header class="page-head tr-head">
+        <h1>{T.h1}</h1>
+        <p class="lead">{T.lead(activeCount)}</p>
+        <ul class="tr-facts">
+          {T.facts.map(([k, v]) => <li><strong>{k}</strong> {v}</li>)}
+        </ul>
+      </header>
+
+      {fresh.length > 0 && (
+        <section class="tr-new" aria-label={T.newLabel}>
+          {fresh.map((t) => (
+            <a class="tr-new-card" href={L(`/${t.slug}/`)}>
+              <span class="label">{T.isNew} · {t.format ?? T.liveOnline}</span>
+              <span class="tr-new-t">{nameOf(t)}</span>
+              <span class="tr-new-s">{stack(t.summary)}</span>
+              <span class="tr-new-foot"><span>{hours(t) && T.hours(hours(t)!)}</span><span class="tr-price">${usd(t)}</span></span>
+            </a>
+          ))}
+        </section>
+      )}
+
+      <div class="tr-bar">
+        <nav class="tags" aria-label={T.tracks}>
+          {groups.map((g) => <a class="tag" href={`#${g.id}`}>{g.name[ui]}</a>)}
+        </nav>
+        <div class="tr-filter" role="group" aria-label={T.language}>
+          <span class="label">{T.language}</span>
+          <button type="button" class="tag on" data-lang="">{T.all}</button>
+          {LANGS.map((l) => <button type="button" class="tag" data-lang={l.id}>{l.name}</button>)}
+        </div>
+      </div>
+    </div>
+
+    {groups.map((g) => (
+      <section id={g.id} class="tr-group">
+        <div class="wrap tr-group-in">
+          <div>
+            <h2>{g.name[ui]}</h2>
+            <p>{g.note[ui]}</p>
+          </div>
+          <div class="tr-list">
+            {g.slugs.map((s) => bySlug.get(s)).filter((t): t is Entry => !!t).sort((a, b) => Number(open(b)) - Number(open(a))).map((t) => (
+              <a href={L(`/${t.slug}/`)} class:list={['tr-row', { off: !open(t) }]} data-lang={lang[id(t)] ?? ''}>
+                <span class="tr-row-main">
+                  <span class="tr-row-t">{nameOf(t)}{NEW.includes(id(t)) && <span class="tr-badge">{T.isNew}</span>}</span>
+                  <span class="tr-row-s">{stack(t.summary)}</span>
+                </span>
+                <span class="tr-row-h">{hours(t) && T.h(hours(t)!)}</span>
+                <span class="tr-row-p">{open(t) ? `$${usd(t)}` : T.closed}</span>
+                <svg class="tr-row-go" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+              </a>
+            ))}
+          </div>
+        </div>
+      </section>
+    ))}
+
+    <section class="wrap tr-end">
+      {consult && (
+        <article class="track feature tr-consult">
+          <div>
+            <p class="label" style="color:var(--accent-ink);opacity:.75;margin:0 0 8px">1:1</p>
+            <h2 style="font-size:40px">{T.consulting}</h2>
+            <p style="margin-top:12px">{T.consultText}</p>
+          </div>
+          <div class="tr-consult-buy">
+            <span class="price">${usd(consult)}<span style="font-size:16px">{T.perHour}</span></span>
+            <a class="btn" href={L(`/${consult.slug}/`)}>{T.book}</a>
+          </div>
+        </article>
+      )}
+      <div class="tr-help">
+        <h2>{T.helpH}</h2>
+        <p>{T.helpP}</p>
+        <a class="btn btn-ghost" href="https://t.me/spirogov">{T.helpBtn}</a>
+      </div>
+    </section>
+  </main>
+
+  <script is:inline>
+    (function () {
+      var buttons = [].slice.call(document.querySelectorAll('.tr-filter button'));
+      var rows = [].slice.call(document.querySelectorAll('.tr-row'));
+      var groups = [].slice.call(document.querySelectorAll('.tr-group'));
+      buttons.forEach(function (b) {
+        b.addEventListener('click', function () {
+          var want = b.dataset.lang;
+          buttons.forEach(function (x) { x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', x === b); });
+          rows.forEach(function (r) { r.hidden = !!want && !!r.dataset.lang && r.dataset.lang !== want; });
+          groups.forEach(function (g) { g.hidden = !g.querySelector('.tr-row:not([hidden])'); });
+        });
+      });
+    })();
+  </script>
+</Base>

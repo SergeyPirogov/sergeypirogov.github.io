@@ -1,23 +1,4 @@
 ---
-import Base from '../../layouts/Base.astro';
-import BlogList from '../../components/BlogList.astro';
-import { posts } from '../../lib/content';
-import '../../styles/blog.css';
-const n = (await posts()).length;
+import BlogIndex from '../../components/BlogIndex.astro';
 ---
-<Base title="Blog · Serhii Pirohov" description="Posts on test automation since 2014: Selenium, Java, Python, CI, QA careers.">
-  <main class="wrap" style="padding-bottom:96px">
-    <header class="page-head">
-      <h1>Blog</h1>
-      <p class="lead" style="margin:20px 0 0">{n} posts on test automation since 2014, written in Ukrainian and Russian. Selenium, Java, Python, CI and QA careers.</p>
-    </header>
-    <aside class="blog-now">
-      <p><strong>The blog is an archive of 2014–2023.</strong> New notes go to the Telegram channel, longer conversations to the podcast.</p>
-      <div class="blog-now-links">
-        <a class="btn btn-ghost" href="https://t.me/automation_remarks">Telegram channel</a>
-        <a class="btn btn-ghost" href="/podcast/">Podcast</a>
-      </div>
-    </aside>
-    <BlogList />
-  </main>
-</Base>
+<BlogIndex ui="uk" />
