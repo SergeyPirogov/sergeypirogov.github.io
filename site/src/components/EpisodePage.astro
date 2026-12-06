@@ -1,0 +1,61 @@
+---
+// One podcast episode: the video first, then the description beside the actions, then the other episodes.
+// The .adoc body holds the description, the YouTube embed and the support/Telegram lines; the embed and those
+// lines are drawn here as the player and buttons, so they are taken out of the description.
+import '../styles/podcast.css';
+import { episodes, fmtDate, type Entry } from '../lib/content';
+import { YT_CHANNEL, TG, SUPPORT, videoId, splitTitle, thumb } from '../lib/podcast';
+interface Props { e: Entry }
+const { e } = Astro.props;
+
+const id = videoId(e.html);
+const { kicker, title } = splitTitle(e.title);
+const description = e.html
+  .replace(/<div class="ratio[\s\S]*?<\/iframe>\s*<\/div>/, '')
+  // one paragraph at a time: (?:(?!<\/p>)[^])* never crosses into the next one
+  .replace(/<div class="paragraph">\s*<p>(?:(?!<\/p>)[^])*(base\.monobank\.ua|t\.me\/automation_remarks_ua)(?:(?!<\/p>)[^])*<\/p>\s*<\/div>/g, '');
+const others = (await episodes()).filter((p) => p.slug !== e.slug).map((p) => ({ ...p, ...splitTitle(p.title), id: videoId(p.html) }));
+---
+<main class="ep">
+  <div class="wrap">
+    <header class="ep-head">
+      <a class="crumb" href="/podcast/">← Майже без багів</a>
+      <p class="label">{kicker}{e.duration && ` · ${e.duration}`}{e.date && ` · ${fmtDate(e.date)}`}</p>
+      <h1 lang="uk">{title}</h1>
+    </header>
+
+    {id && (
+      <div class="ep-video">
+        <iframe src={`https://www.youtube-nocookie.com/embed/${id}`} title={e.title} allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+      </div>
+    )}
+
+    <div class="ep-body">
+      <article class="prose" lang="uk" set:html={description} />
+      <aside class="ep-actions" aria-label="Episode links">
+        {id && <a class="btn btn-primary" href={`https://www.youtube.com/watch?v=${id}`}>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"></path></svg>
+          Watch on YouTube
+        </a>}
+        <a class="btn btn-ghost" href={YT_CHANNEL}>Subscribe to the channel</a>
+        <a class="btn btn-ghost" href={SUPPORT}>Support the podcast</a>
+        <a class="btn btn-ghost" href={TG}>Suggest a topic or be a guest</a>
+      </aside>
+    </div>
+
+    {others.length > 0 && (
+      <section class="pod-all" aria-label="More episodes" style="padding-bottom:96px">
+        <h2>More episodes</h2>
+        <div class="pod-grid">
+          {others.map((p) => (
+            <a class="pod-card" href={`/${p.slug}/`} lang="uk">
+              <span class="pod-thumb"><img src={thumb(p.id)} alt="" loading="lazy" width="1280" height="720">{p.duration && <span class="pod-dur" lang="en">{p.duration}</span>}</span>
+              <span class="label" lang="en">{p.kicker} · {fmtDate(p.date)}</span>
+              <span class="pod-card-title">{p.title}</span>
+            </a>
+          ))}
+        </div>
+      </section>
+    )}
+  </div>
+</main>

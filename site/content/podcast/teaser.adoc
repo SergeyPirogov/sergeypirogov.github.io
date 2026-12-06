@@ -1,6 +1,7 @@
 title=Майже без багів — новий подкаст про тестування | Тізер
 type=podcastEpisode
 status=published
+duration=0:32
 date=2026-10-08
 summary=Тізер нового подкасту «Майже без багів» про тестування
 ~~~~~~
