@@ -2,7 +2,8 @@
 // Training page layout. The .adoc bodies share one shape (intro, then "Who is this for?", "What will you get?",
 // "Which technologies…", "…format", "What is included?"), so the rendered HTML is split into those parts and laid out
 // as a page: header and key facts, a sticky sign-up card, then the program. Unknown sections fall back to prose.
-import type { Entry } from '../lib/content';
+import { trainings, type Entry } from '../lib/content';
+import { groups, names, NEW } from '../lib/trainings';
 interface Props { e: Entry }
 const { e } = Astro.props;
 
@@ -37,12 +38,25 @@ const duration = (e.html.match(/Duration:\s*([^<]+)/) ?? [])[1]?.replace(/\s*\+\
 const formatText = sec('format') ? [...sec('format')!.body.matchAll(/<p>([\s\S]*?)<\/p>/g)].map((m) => m[1]).filter((p) => !/Duration:/.test(p)) : [];
 const stack = sec('stack') ? items(sec('stack')!.body).map(split) : [];
 const included = sec('included') ? items(sec('included')!.body).map(strip) : [];
-const learn = sec('learn') ? items(sec('learn')!.body).map(split) : [];
+const cap = (h: string) => h.replace(/^(\s*(?:<[^>]+>)*\s*)(\p{Ll})/u, (_, a, c) => a + c.toUpperCase());
+const learn = sec('learn') ? items(sec('learn')!.body).map(split).map((l) => ({ ...l, text: cap(l.text) })) : [];
 const who = sec('who') ? items(sec('who')!.body).map(strip) : [];
 const others = secs.filter((s) => s.kind === 'other');
+
+// More courses: the rest of this track first, then the new ones, open for sign-up only.
+const me = e.slug.replace('trainings/', '');
+const catalogue = new Map((await trainings()).map((t) => [t.slug.replace('trainings/', ''), t]));
+const track = groups.find((g) => g.slugs.includes(me));
+const more = [...new Set([...(track?.slugs ?? []), ...NEW, 'playwright-js', 'api-java', 'ui-python'])]
+  .filter((s) => s !== me)
+  .map((s) => catalogue.get(s))
+  .filter((t): t is Entry => !!t && t.state === 'active' && !!t.price)
+  .slice(0, 3);
+const hours = (t: Entry) => (t.html.match(/Duration:\s*([\d.]+)\s*hours?/i) ?? [])[1];
 const facts = [
   duration && { k: 'Duration', v: duration },
   { k: 'Format', v: e.format ?? (perHour ? '1:1, video call' : 'Live online, with practice') },
+  included.some((i) => /lifetime/i.test(i)) && { k: 'Access', v: 'Lifetime, with recordings' },
 ].filter((f): f is { k: string; v: string } => !!f && !!f.v);
 ---
 <main class="tp">
@@ -105,7 +119,26 @@ const facts = [
         </section>
       )}
 
-      {formatText.length > 0 && (
+      {stack.some((t) => t.name && t.text) && (
+        <section class="tp-sec">
+          <h2>Tools you’ll use</h2>
+          <dl class="tp-tools">
+            {stack.map((t) => <div><dt set:html={t.name || t.text} /><dd set:html={t.name ? cap(t.text) : ''} /></div>)}
+          </dl>
+        </section>
+      )}
+
+      {active && !perHour ? (
+        <section class="tp-sec">
+          <h2>How to join</h2>
+          <ol class="tp-steps">
+            <li><span class="n">1</span><h3>Pay by card</h3><p>Enter your email and pay ${priceUsd} in UAH at today’s NBU rate via Portmone.</p></li>
+            <li><span class="n">2</span><h3>Get access</h3><p>Portmone sends the receipt. I write to the same email with access to the training.</p></li>
+            <li><span class="n">3</span><h3>Learn</h3><p>{[duration, (e.format ?? 'live online, with practice').replace(/^./, (c) => c.toLowerCase())].filter(Boolean).join(', ')}.{included.some((i) => /recording/i.test(i)) && ' The recordings and materials stay with you.'}</p></li>
+          </ol>
+          {formatText.length > 0 && <div class="prose" style="padding:28px 0 0">{formatText.map((p) => <p set:html={p} />)}</div>}
+        </section>
+      ) : formatText.length > 0 && (
         <section class="tp-sec">
           <h2>How it works</h2>
           <div class="prose" style="padding:0">{formatText.map((p) => <p set:html={p} />)}</div>
@@ -128,13 +161,50 @@ const facts = [
         </div>
       </section>
 
+      {more.length > 0 && (
+        <section class="tp-sec">
+          <h2>{track && track.slugs.length > 1 ? `More in ${track.name}` : 'Other trainings'}</h2>
+          <div class="tp-more">
+            {more.map((t) => {
+              const s = t.slug.replace('trainings/', '');
+              return (
+                <a href={`/${t.slug}/`}>
+                  <span class="tp-more-t">{names[s] ?? t.title}{NEW.includes(s) && <span class="tr-badge">New</span>}</span>
+                  <span class="tp-more-m">{hours(t) && `${hours(t)} h · `}${t.price!.replace('$', '').replace('/h', '/hour')}</span>
+                </a>
+              );
+            })}
+          </div>
+        </section>
+      )}
+
       <div class="tp-end">
         {active ? <a class="btn btn-primary" href="#signup">Sign up · ${priceUsd}{perHour && '/hour'}</a> : <a class="btn btn-primary" href="https://t.me/spirogov">Ask on Telegram</a>}
         <a class="btn btn-ghost" href="/trainings/">All trainings</a>
       </div>
     </div>
   </div>
+  {active && (
+    <div class="tp-bar" hidden>
+      <span class="tp-bar-p">${priceUsd}{perHour && <span>/hour</span>}</span>
+      <a class="btn btn-primary" href="#signup">Sign up</a>
+    </div>
+  )}
 </main>
+
+<script is:inline>
+  // On narrow screens the sign-up card scrolls away; a bar at the bottom brings it back.
+  (function () {
+    var bar = document.querySelector('.tp-bar'), card = document.getElementById('signup');
+    if (!bar || !card || !('IntersectionObserver' in window)) return;
+    bar.hidden = false;
+    var seen = true;
+    new IntersectionObserver(function (es) {
+      seen = es[0].isIntersecting || es[0].boundingClientRect.top > 0;
+      bar.classList.toggle('on', !seen);
+    }).observe(card);
+  })();
+</script>
 
 <style is:global>
 .tp-grid{display:grid;grid-template-columns:minmax(0,1fr) 380px;grid-template-areas:"head aside" "body aside";gap:0 72px;padding-bottom:96px}
@@ -172,12 +242,35 @@ const facts = [
 .tp-learn .n{font:500 14px/1.9 var(--mono);color:var(--accent)}
 .tp-learn h3{font-size:20px;letter-spacing:-.01em}
 .tp-learn p{margin:6px 0 0;color:var(--muted)}
-.tp-tools > div{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
 .tp-author{display:flex;gap:24px;align-items:flex-start;margin-top:64px;padding:28px;border:1px solid var(--line);border-radius:16px}
 .tp-author img{width:96px;height:96px;border-radius:50%;object-fit:cover;flex:none}
 .tp-author p:last-child{margin:10px 0 0;color:var(--muted)}
+.tp-tools{margin:0;border-top:1px solid var(--line)}
+.tp-tools > div{display:grid;grid-template-columns:200px 1fr;gap:16px;padding:16px 0;border-bottom:1px solid var(--line)}
+.tp-tools dt{font:500 15px/1.5 var(--mono);color:var(--fg)}
+.tp-tools dd{margin:0;color:var(--muted)}
+.tp-steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.tp-steps li{display:flex;flex-direction:column;gap:8px;padding:22px;border:1px solid var(--line);border-radius:14px}
+.tp-steps .n{width:32px;height:32px;display:grid;place-items:center;border-radius:50%;background:var(--accent);color:var(--accent-ink);font:600 14px/1 var(--mono)}
+.tp-steps h3{font-size:19px;margin-top:6px}
+.tp-steps p{margin:0;color:var(--muted);font-size:15px;line-height:1.55}
+.tp-more{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(220px,100%),1fr));gap:12px}
+.tp-more a{display:flex;flex-direction:column;justify-content:space-between;gap:16px;padding:20px;border:1px solid var(--line);border-radius:14px;text-decoration:none}
+.tp-more a:hover{border-color:var(--muted)}
+.tp-more a:hover .tp-more-t{color:var(--accent)}
+.tp-more-t{font-weight:600;line-height:1.35;color:var(--fg)}
+.tp-more-m{font:400 13px/1 var(--mono);color:var(--dim)}
+.tr-badge{display:inline-block;vertical-align:2px;margin-left:8px;padding:3px 7px;border-radius:999px;background:var(--accent);color:var(--accent-ink);font:600 10px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase}
+.tp-bar{display:none}
 .tp-end{display:flex;flex-wrap:wrap;gap:12px;margin-top:48px}
 @media (max-width:960px){
+  .tp-bar{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:20;align-items:center;justify-content:space-between;gap:16px;padding:10px 10px 10px 22px;border:1px solid var(--line);border-radius:999px;background:rgba(22,24,27,.92);backdrop-filter:blur(10px);box-shadow:0 12px 40px rgba(0,0,0,.5);transform:translateY(140%);transition:transform .2s ease}
+  .tp-bar.on{transform:none}
+  .tp-bar[hidden]{display:none}
+  .tp-bar-p{font:500 22px/1 var(--mono);color:var(--fg)}
+  .tp-bar-p span{font-size:14px;color:var(--muted)}
+  .tp-bar .btn{min-height:44px}
+  .tp-steps{grid-template-columns:1fr}
   .tp-grid{grid-template-columns:minmax(0,1fr);grid-template-areas:"head" "aside" "body"}
   .tp-aside{padding-top:32px}
   .tp-card{position:static}
@@ -188,6 +281,6 @@ const facts = [
   .tp-facts > div:nth-child(odd){padding-left:0;border-left:0}
   .tp-facts > div:nth-child(n+3){border-top:1px solid var(--line)}
   .tp-author{flex-direction:column}
-  .tp-tools > div{flex-direction:column;gap:2px}
+  .tp-tools > div{grid-template-columns:1fr;gap:2px}
 }
 </style>
