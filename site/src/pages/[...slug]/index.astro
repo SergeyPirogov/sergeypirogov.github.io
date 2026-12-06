@@ -62,7 +62,7 @@ const section = isPost ? { href: '/blog/', label: 'Blog' } : isTraining ? { href
           <form class="pay-form" novalidate>
             <label class="label" for="pay-email" style="flex-basis:100%">Your email for the receipt and course access</label>
             <input id="pay-email" class="payment-email-input" type="email" placeholder="you@example.com" required autocomplete="email">
-            <button class="btn btn-primary" type="submit" data-price-usd={priceUsd} data-bill-number={billSlug} data-description={e.origTitle}>
+            <button class="btn btn-primary" type="submit" data-course={billSlug}>
               Pay <span class="pay-amount">…</span>
             </button>
           </form>

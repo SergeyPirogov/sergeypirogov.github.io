@@ -1,35 +1,19 @@
-// Same flow as the old payment.js: USD price → UAH at the current rate (rounded up to 10),
-// the Vercel proxy returns a Portmone payment URL, the browser goes there.
+// Pay button → the payment proxy → Portmone.
+// The browser sends only the course id and the email: the proxy reads the price from /trainings/prices.json,
+// converts it at the NBU rate, numbers the order and builds the Portmone link (success page: /thanks/).
 (function () {
-  const FALLBACK_RATE = 42;
-  const CACHE_KEY = 'uah_rate';
-  const CACHE_TTL = 24 * 60 * 60 * 1000;
-  const PAYMENT_API = 'https://payment-proxy-iota.vercel.app/api/generate-payment-url';
-
-  async function getRate() {
-    try {
-      const cached = JSON.parse(localStorage.getItem(CACHE_KEY) || 'null');
-      if (cached && Date.now() < cached.exp) return cached.rate;
-    } catch (e) {}
-    try {
-      const r = await fetch('https://api.exchangerate-api.com/v4/latest/USD');
-      const rate = (await r.json()).rates.UAH;
-      try { localStorage.setItem(CACHE_KEY, JSON.stringify({ rate, exp: Date.now() + CACHE_TTL })); } catch (e) {}
-      return rate;
-    } catch (e) {
-      return FALLBACK_RATE;
-    }
-  }
-
-  const toUah = (usd, rate) => Math.ceil(usd * rate / 10) * 10;
+  const API = 'https://payment-proxy-iota.vercel.app/api';
 
   async function init() {
-    const btn = document.querySelector('[data-price-usd]');
+    const btn = document.querySelector('[data-course]');
     if (!btn) return;
+    const course = btn.dataset.course;
     const form = btn.closest('form');
     const input = form.querySelector('.payment-email-input');
     const err = form.parentElement.querySelector('.err');
-    // Attach the handler first, so a click before the rate arrives still starts the payment.
+    const amount = btn.querySelector('.pay-amount');
+
+    // Attach the handler first, so a click before the price arrives still starts the payment.
     form.addEventListener('submit', async function (ev) {
       ev.preventDefault();
       err.hidden = true;
@@ -42,17 +26,14 @@
       input.classList.remove('is-invalid');
       btn.disabled = true;
       try {
-        const res = await fetch(PAYMENT_API, {
+        const res = await fetch(API + '/generate-payment-url', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            amount: toUah(parseFloat(btn.dataset.priceUsd), await getRate()),
-            description: btn.dataset.description,
-            attribute1: email,
-          }),
+          body: JSON.stringify({ course: course, email: email }),
         });
-        if (!res.ok) throw new Error('the payment service did not answer');
-        window.location.href = (await res.json()).paymentUrl;
+        const data = await res.json().catch(function () { return {}; });
+        if (!res.ok || !data.paymentUrl) throw new Error(data.error || 'the payment service did not answer');
+        window.location.href = data.paymentUrl;
       } catch (e) {
         btn.disabled = false;
         err.textContent = 'Could not start the payment: ' + e.message + '. Try again, or write to @spirogov on Telegram.';
@@ -60,8 +41,11 @@
       }
     });
 
-    const rate = await getRate();
-    btn.querySelector('.pay-amount').textContent = toUah(parseFloat(btn.dataset.priceUsd), rate).toLocaleString('uk-UA') + ' UAH';
+    // Show the price in UAH that Portmone will charge; the USD price stays if this fails.
+    try {
+      const res = await fetch(API + '/quote?course=' + encodeURIComponent(course));
+      if (res.ok) amount.textContent = (await res.json()).uah.toLocaleString('uk-UA') + ' UAH';
+    } catch (e) {}
   }
 
   document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', init) : init();
