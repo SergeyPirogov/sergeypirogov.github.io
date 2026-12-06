@@ -1,0 +1,52 @@
+title=Screenshot Testing with Playwright and pixeltwin
+payment_title=Тренінг зі скріншот-тестування з Playwright і pixeltwin
+type=trainingPage
+status=published
+summary=Playwright, pixeltwin, Docker, GitHub Actions - visual regression tests from the first screenshot to a gate in CI
+price=30$
+state=active
+format=Online presentation with live demos
+~~~~~~
+
+== Screenshot Testing - Visual Regression from the First Check to CI
+
+Screenshot tests catch what functional assertions miss: a button that moved, a broken font, a style that leaked onto another page.
+In an online presentation with live demos I will show how to build them with Playwright and https://github.com/pixeltwin/pixeltwin[pixeltwin], an open-source (Apache-2.0), self-hosted visual review server that I develop, and run them in CI on your own infrastructure.
+
+=== Who is this training for?
+
+* QA automation engineers who already have Playwright or WebdriverIO tests
+* Frontend developers who want every Storybook story checked
+* Teams that want visual testing without sending screenshots to a SaaS
+* Engineers who want AI agents to check their own UI changes
+
+=== What will you get?
+
+* **Stable screenshot tests** - freezing animations, fonts and the clock; masks and ignored areas for dynamic data
+* **A self-hosted review server** - pixeltwin in Docker, with Postgres, projects, users and tokens
+* **Playwright and WebdriverIO SDKs** - one build per test run, sharding, desktop and mobile viewports
+* **Fast review** - side, slider, onion and diff views, change groups, approve and reject from the keyboard
+* **A gate in CI** - GitHub Actions, statuses on pull requests, a run that fails until changes are approved
+* **Storybook and AI agents** - every story as a check, and an MCP server so an agent reviews its own UI changes
+
+=== Which technologies do we use?
+
+* *Playwright / TypeScript* - tests
+* *pixeltwin* - visual review server
+* *Docker / Postgres* - self-hosted setup
+* *GitHub Actions* - CI and pull request checks
+* *Storybook* - component screenshots
+
+=== Training format
+
+Mostly an online presentation with live demos: I set up pixeltwin, write the tests and review the changes step by step, and answer your questions along the way.
+You keep the recording and the code, so you can repeat every step on your own project.
+
+⏱️ *Duration: 3 hours online + access to materials*
+
+=== What is included?
+
+* Recordings of all lectures
+* Ready-made code examples (GitHub repository)
+* Lifetime access to materials
+* Consultation after the training
