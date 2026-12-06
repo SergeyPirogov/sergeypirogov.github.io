@@ -1,0 +1,52 @@
+title=Software Factory for QA: Testing When Agents Write the Code
+payment_title=Тренінг Software Factory для QA: тестування в розробці з AI-агентами
+type=trainingPage
+status=published
+summary=AI agents, Claude Code, MCP, CI quality gates - where QA fits when agents write the code
+price=30$
+state=active
+format=Online presentation with live demos
+~~~~~~
+
+== Software Factory for QA - Where Testing Fits in Agentic Development
+
+AI agents now write a growing share of the code: a person describes the task, an agent writes the change, the tests run, someone reviews and it ships.
+Many QA engineers don't yet see what to build in this process. This training walks the whole line and shows QA's place on it: specs an agent can follow, checks it cannot fool, and the gates that decide what ships.
+
+=== Who is this training for?
+
+* QA engineers whose teams already use AI coding agents
+* QA leads deciding what the team should build next
+* Test automation engineers who want agents to write and fix tests
+* Developers who want their agents to check their own work
+
+=== What will you get?
+
+* **How a software factory works** - from a task to a merged change: spec, agent, tests, review, deploy
+* **Where QA fits** - acceptance criteria and test cases as the input agents work from
+* **Checks agents cannot fool** - test oracles, UI, API and visual checks, evals for agent output
+* **Quality gates in CI** - what must pass before an agent's change merges, and who decides
+* **Agents that test** - Claude Code and MCP servers that write tests, run them and review their own changes
+* **What to build first** - a plan for your team, from the first agent-written test to the whole line
+
+=== Which technologies do we use?
+
+* *Claude Code* - coding agent
+* *MCP* - tools for agents
+* *Playwright* - UI and API tests
+* *GitHub Actions* - CI and quality gates
+* *pixeltwin* - visual checks an agent can review
+
+=== Training format
+
+Mostly an online presentation with live demos: I show the whole line on a real project, step by step, and answer your questions along the way.
+You keep the recording and the code, so you can build the same line in your team.
+
+⏱️ *Duration: 2 hours online + access to materials*
+
+=== What is included?
+
+* Recordings of all lectures
+* Ready-made code examples (GitHub repository)
+* Lifetime access to materials
+* Consultation after the training

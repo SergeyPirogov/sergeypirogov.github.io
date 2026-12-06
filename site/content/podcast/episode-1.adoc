@@ -1,11 +1,22 @@
-title=Епізод 1: Як почати в автоматизації тестування
+title=EP.01 — Старий жарт перестав бути смішним
 type=podcastEpisode
-status=draft
-summary=Перший епізод подкасту — з чого почати шлях в QA automation
+status=published
+date=2026-10-11
+summary=Перший випуск подкасту «Майже без багів»: криза середнього віку, яка перестала бути мемом
 ~~~~~~
 
-Тестовий перший епізод. Заміни цей текст на опис реального епізоду.
+Коли ти молодший, криза середнього віку — це мем. Мужик купує мотоцикл, всі сміються.
+
+А потім ти стоїш у веломагазині і порівнюєш пауерметри.
+
+Записав про це перший випуск подкасту.
 
 ++++
-<iframe style="border-radius:12px" src="https://open.spotify.com/embed/episode/EPISODE_ID?utm_source=generator" width="100%" height="152" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+<div class="ratio ratio-16x9">
+  <iframe src="https://www.youtube.com/embed/O3jDks2hQxA" title="«Майже без багів», EP.01 — «Старий жарт перестав бути смішним»" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy"></iframe>
+</div>
 ++++
+
+💚 https://base.monobank.ua/7b1uwbtrQRvaeC#subscriptions[Підтримати подкаст]
+
+📬 Запропонувати тему чи стати гостем: https://t.me/automation_remarks_ua[Telegram]
