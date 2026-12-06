@@ -18,6 +18,7 @@ export type Entry = {
   price?: string;
   state?: string;
   format?: string;       // training format shown in the key facts, e.g. "Online presentation"
+  duration?: string;     // podcast episode length, e.g. "14:06"
   html: string;
   lang: 'uk' | 'ru' | 'en';
 };
@@ -100,6 +101,7 @@ async function load(file: string): Promise<Entry | null> {
     price: meta.price,
     state: meta.state,
     format: meta.format,
+    duration: meta.duration,
     html: meta.__html,
     lang: detectLang(meta.title + ' ' + body.slice(0, 4000)),
   };

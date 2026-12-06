@@ -2,6 +2,8 @@
 // Every old content page at its old URL: /<path>/index.html.
 import Base from '../../layouts/Base.astro';
 import TrainingPage from '../../components/TrainingPage.astro';
+import PodcastPage from '../../components/PodcastPage.astro';
+import EpisodePage from '../../components/EpisodePage.astro';
 import { LEGACY_TRAINING, allEntries, posts, episodes, tagSlug, fmtDate, type Entry } from '../../lib/content';
 
 export async function getStaticPaths() {
@@ -38,7 +40,7 @@ const section = isPost ? { href: '/blog/', label: 'Blog' } : isTraining ? { href
   <html lang="en"><head><meta charset="utf-8"><meta http-equiv="refresh" content={`0; url=${redirect}`}><link rel="canonical" href={redirect}><title>Moved</title></head><body><a href={redirect}>Moved here</a></body></html>
 ) : (
 <Base title={`${e.title} · Serhii Pirohov`} description={e.summary || plain(e.html)} lang={e.lang} code={hasCode} ogType={isPost ? 'article' : 'website'}>
-  {isTraining ? <TrainingPage e={e} /> : (
+  {isTraining ? <TrainingPage e={e} /> : isPodcast ? <PodcastPage e={e} /> : isEpisode ? <EpisodePage e={e} /> : (
   <main>
     <div class="wrap">
       <header class="page-head">
