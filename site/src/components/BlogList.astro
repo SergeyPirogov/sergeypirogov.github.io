@@ -1,4 +1,6 @@
 ---
+// The post list, by year. On /blog/ it has a search box and the main tags; on a tag page (`only`) the tag is marked.
+// Search runs in the browser over the titles and tags already on the page, so it needs no index file.
 import { posts, allTags } from '../lib/content';
 interface Props { only?: string }
 const { only } = Astro.props;
@@ -10,22 +12,80 @@ for (const p of list) {
   byYear.set(y, [...(byYear.get(y) ?? []), p]);
 }
 const years = [...byYear.keys()].sort((a, b) => b - a);
-const tags = [...tagMap.entries()].sort((a, b) => b[1].length - a[1].length).slice(0, 24);
+const sorted = [...tagMap.entries()].sort((a, b) => b[1].length - a[1].length);
+const top = sorted.slice(0, 12);
+const more = sorted.slice(12).filter(([, ps]) => ps.length > 1);
+const LANG = { uk: 'UA', ru: 'RU', en: 'EN' } as const;
+const chip = ([t, ps]: [string, unknown[]]) => (
+  { t, label: t.replace(/"/g, ''), n: ps.length, on: t === only }
+);
 ---
-<div class="tags" style="margin-bottom:48px">
-  {only && <a class="tag" href="/blog/" style="text-decoration:none;color:var(--fg)">All posts</a>}
-  {tags.map(([t, ps]) => <a class="tag" href={`/tags/${t}.html`} style={`text-decoration:none;${t === only ? 'border-color:var(--accent);color:var(--accent)' : ''}`}>{t.replace(/"/g, '')} · {ps.length}</a>)}
+{!only && (
+  <div class="blog-tools">
+    <label class="blog-search">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+      <span class="sr-only">Search posts</span>
+      <input id="blog-q" type="search" placeholder={`Search ${list.length} posts: Selenide, Allure, Jenkins…`} autocomplete="off">
+    </label>
+    <p class="blog-count label" id="blog-count" aria-live="polite"></p>
+  </div>
+)}
+
+<div class="tags blog-tags">
+  {only && <a class="tag" href="/blog/" style="color:var(--fg)">← All posts</a>}
+  {top.map(chip).map((c) => <a class:list={['tag', { on: c.on }]} href={`/tags/${c.t}.html`}>{c.label} <span>{c.n}</span></a>)}
+  {more.length > 0 && (
+    <details class="blog-more">
+      <summary class="tag">+{more.length} tags</summary>
+      <div class="tags">
+        {more.map(chip).map((c) => <a class:list={['tag', { on: c.on }]} href={`/tags/${c.t}.html`}>{c.label} <span>{c.n}</span></a>)}
+      </div>
+    </details>
+  )}
 </div>
-{years.map((y) => (
-  <section class="year-group" style="padding-inline:0">
-    <h2>{y || '—'}<span style="display:block;font-size:13px;margin-top:4px">{byYear.get(y)!.length} {byYear.get(y)!.length === 1 ? 'post' : 'posts'}</span></h2>
-    <div class="list">
-      {byYear.get(y)!.map((p) => (
-        <a href={`/${p.slug}/`} lang={p.lang}>
-          <span class="t">{p.title}</span>
-          <span class="m">{p.date?.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', timeZone: 'UTC' })}</span>
-        </a>
-      ))}
-    </div>
-  </section>
-))}
+
+<div id="blog-list">
+  {years.map((y) => (
+    <section class="year-group" style="padding-inline:0" data-year>
+      <h2>{y || '—'}<span class="year-n" style="display:block;font-size:13px;margin-top:4px">{byYear.get(y)!.length} {byYear.get(y)!.length === 1 ? 'post' : 'posts'}</span></h2>
+      <div class="list">
+        {byYear.get(y)!.map((p) => (
+          <a href={`/${p.slug}/`} lang={p.lang} data-q={`${p.title} ${p.tags.join(' ')}`.toLowerCase()}>
+            <span class="t">{p.title}</span>
+            <span class="m"><span class="blog-lang">{LANG[p.lang]}</span>{p.date?.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', timeZone: 'UTC' })}</span>
+          </a>
+        ))}
+      </div>
+    </section>
+  ))}
+  <p class="blog-empty" hidden>Nothing found. Try another word, or ask on <a href="https://t.me/automation_remarks">Telegram</a>.</p>
+</div>
+
+{!only && (
+  <script is:inline>
+    (function () {
+      var q = document.getElementById('blog-q'), count = document.getElementById('blog-count');
+      var rows = [].slice.call(document.querySelectorAll('#blog-list .list a'));
+      var groups = [].slice.call(document.querySelectorAll('#blog-list [data-year]'));
+      var empty = document.querySelector('.blog-empty');
+      function run() {
+        var words = q.value.toLowerCase().trim().split(/\s+/).filter(Boolean), shown = 0;
+        rows.forEach(function (a) {
+          var hit = words.every(function (w) { return a.dataset.q.indexOf(w) !== -1; });
+          a.hidden = !hit; if (hit) shown++;
+        });
+        groups.forEach(function (g) {
+          var n = g.querySelectorAll('.list a:not([hidden])').length;
+          g.hidden = !n;
+          g.querySelector('.year-n').textContent = n + (n === 1 ? ' post' : ' posts');
+        });
+        empty.hidden = shown > 0;
+        count.textContent = words.length ? shown + (shown === 1 ? ' post' : ' posts') : '';
+        history.replaceState(null, '', words.length ? '?q=' + encodeURIComponent(q.value.trim()) : location.pathname);
+      }
+      var start = new URLSearchParams(location.search).get('q');
+      if (start) { q.value = start; run(); }
+      q.addEventListener('input', run);
+    })();
+  </script>
+)}

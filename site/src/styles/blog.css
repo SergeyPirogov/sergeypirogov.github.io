@@ -1,0 +1,76 @@
+/* Blog list and post pages. */
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.blog-now{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 32px;margin:0 0 40px;padding:20px 24px;border:1px solid var(--line);border-radius:16px;background:var(--surface)}
+.blog-now p{margin:0;color:var(--muted);max-width:60ch}
+.blog-now strong{color:var(--fg);font-weight:600}
+.blog-now-links{display:flex;flex-wrap:wrap;gap:10px}
+.blog-now-links .btn{min-height:40px;font-size:14px;padding:0 18px}
+.blog-tools{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin-bottom:20px}
+.blog-search{flex:1 1 360px;max-width:560px;display:flex;align-items:center;gap:12px;padding:0 18px;min-height:52px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--dim)}
+.blog-search:focus-within{border-color:var(--accent);color:var(--fg)}
+.blog-search input{flex:1;min-width:0;background:none;border:0;outline:0;color:var(--fg);font:400 16px/1 var(--body)}
+.blog-search input::placeholder{color:var(--dim)}
+.blog-tags{margin-bottom:40px;align-items:flex-start}
+.blog-tags .tag{text-decoration:none}
+.blog-tags .tag span{color:var(--dim);margin-left:4px}
+.blog-tags .tag:hover{border-color:var(--muted);color:var(--fg)}
+.blog-tags .tag.on{border-color:var(--accent);color:var(--accent)}
+.blog-more{display:contents}
+.blog-more summary{cursor:pointer;list-style:none;color:var(--fg)}
+.blog-more summary::-webkit-details-marker{display:none}
+.blog-more[open] summary{display:none}
+.blog-more > .tags{display:contents}
+.blog-lang{display:inline-block;margin-right:12px;padding:2px 5px;border:1px solid var(--line);border-radius:4px;font-size:10px;letter-spacing:.06em;color:var(--dim)}
+.blog-empty{padding:40px 0;color:var(--muted)}
+.blog-empty a{color:var(--accent)}
+#blog-list [hidden]{display:none}
+
+.post-age{max-width:720px;display:flex;gap:10px;align-items:center;margin:-8px 0 32px;padding:12px 16px;border-radius:10px;background:var(--surface);color:var(--muted);font-size:14px}
+.post-age svg{flex:none;color:var(--accent)}
+.prose pre{position:relative}
+.prose pre .copy{position:absolute;top:10px;right:10px;padding:5px 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--muted);font:500 12px/1 var(--mono);cursor:pointer;opacity:0;transition:opacity .15s}
+.prose pre:hover .copy,.prose pre .copy:focus-visible{opacity:1}
+.prose pre .copy:hover{color:var(--fg);border-color:var(--muted)}
+@media (hover:none){.prose pre .copy{opacity:1}}
+.post-nav{max-width:720px;display:grid;grid-template-columns:1fr 1fr;gap:16px;padding-top:40px;border-top:1px solid var(--line)}
+.post-nav a{display:flex;flex-direction:column;gap:10px;padding:20px;border:1px solid var(--line);border-radius:14px;text-decoration:none}
+.post-nav a.newer{text-align:right;grid-column:2}
+.post-nav a:hover{border-color:var(--muted)}
+.post-nav a:hover .post-nav-t{color:var(--accent)}
+.post-nav-t{font-weight:600;line-height:1.35;color:var(--fg)}
+.post-related{padding-top:72px}
+.post-related h2,.post-cta h2{font-size:clamp(26px,3vw,32px)}
+.post-related-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(280px,100%),1fr));gap:16px;margin-top:24px}
+.post-related-grid a{display:flex;flex-direction:column;gap:12px;padding:22px;border:1px solid var(--line);border-radius:14px;background:var(--surface);text-decoration:none}
+.post-related-grid a:hover{border-color:var(--muted)}
+.post-related-grid a:hover .post-related-t{color:var(--accent)}
+.post-related-t{font-weight:600;font-size:17px;line-height:1.35;color:var(--fg)}
+.post-related-tags{margin-top:auto;font:400 12px/1.4 var(--mono);color:var(--dim)}
+.post-cta{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px;margin:80px 0 96px;padding:36px 40px;border:1px solid var(--line);border-radius:20px}
+.post-cta p{margin:10px 0 0;color:var(--muted);max-width:62ch;line-height:1.6}
+.post-cta p a{color:var(--fg)}
+@media (max-width:640px){
+  .post-nav{grid-template-columns:1fr}
+  .post-nav a.newer{grid-column:auto;text-align:left}
+  .post-cta{padding:28px}
+}
+.prose.post-body{padding-bottom:48px}
+
+/* Post layout: the text with an author card beside it on wide screens; video posts open with the video. */
+.post-video{position:relative;aspect-ratio:16/9;margin-bottom:40px;border-radius:20px;overflow:hidden;background:var(--surface);border:1px solid var(--line)}
+.post-video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.post-layout{display:grid;grid-template-columns:minmax(0,720px) 280px;justify-content:space-between;gap:48px;align-items:start}
+.post-side{position:sticky;top:96px;display:flex;flex-direction:column;gap:10px}
+.post-side .btn{justify-content:center;min-height:44px;font-size:15px;background:none;cursor:pointer}
+.post-author{display:flex;gap:14px;align-items:center;padding-bottom:16px;margin-bottom:6px;border-bottom:1px solid var(--line)}
+.post-author img{width:56px;height:56px;border-radius:50%;object-fit:cover;flex:none}
+.post-author p{margin:0}
+.post-author-name{font-weight:600;color:var(--fg)}
+.post-author-role{margin-top:4px!important;font-size:14px;line-height:1.45;color:var(--muted)}
+.prose pre{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+.prose .post-body > :first-child{margin-top:0}
+@media (max-width:1100px){
+  .post-layout{grid-template-columns:minmax(0,720px)}
+  .post-side{position:static;max-width:720px;display:none}
+}
+.post-body a{overflow-wrap:anywhere}

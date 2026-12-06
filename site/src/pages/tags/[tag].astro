@@ -2,6 +2,7 @@
 // Old URLs: /tags/<Tag>.html
 import Base from '../../layouts/Base.astro';
 import BlogList from '../../components/BlogList.astro';
+import '../../styles/blog.css';
 import { allTags, posts } from '../../lib/content';
 
 export async function getStaticPaths() {
