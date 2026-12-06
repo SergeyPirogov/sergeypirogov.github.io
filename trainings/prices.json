@@ -1,0 +1,98 @@
+{
+ "api-java": {
+  "usd": 30,
+  "perHour": false,
+  "active": true,
+  "title": "Тренінг з автоматизації тестування API за допомогою Java"
+ },
+ "api-python": {
+  "usd": 30,
+  "perHour": false,
+  "active": true,
+  "title": "Тренінг з автоматизації тестування API за допомогою Python"
+ },
+ "backend-java": {
+  "usd": 30,
+  "perHour": false,
+  "active": true,
+  "title": "Тренінг з автоматизації тестування бекенду за допомогою Java"
+ },
+ "contract-testing": {
+  "usd": 30,
+  "perHour": false,
+  "active": true,
+  "title": "Тренінг з автоматизації контрактного тестування"
+ },
+ "gitlab": {
+  "usd": 15,
+  "perHour": false,
+  "active": true,
+  "title": "Тренінг з Gitlab CI vs Travis CI vs Github actions"
+ },
+ "graphql-java": {
+  "usd": 15,
+  "perHour": false,
+  "active": true,
+  "title": "Тренінг з автоматизації тестування API GraphQL за допомогою Java"
+ },
+ "graphql-python": {
+  "usd": 15,
+  "perHour": false,
+  "active": true,
+  "title": "GraphQL API Test Automation with Python"
+ },
+ "java-sql": {
+  "usd": 15,
+  "perHour": false,
+  "active": false,
+  "title": "Тренінг по роботі з базами данних Java + SQL"
+ },
+ "jenkins": {
+  "usd": 15,
+  "perHour": false,
+  "active": true,
+  "title": "Тренінг з налаштування Jenkins CI для тестувальника"
+ },
+ "mentoring-java": {
+  "usd": 30,
+  "perHour": true,
+  "active": true,
+  "title": "Індивідуальна консультація"
+ },
+ "playwright-java": {
+  "usd": 30,
+  "perHour": false,
+  "active": true,
+  "title": "Тренінг з автоматизації тестування UI за допомогою Playwright Java"
+ },
+ "playwright-js": {
+  "usd": 30,
+  "perHour": false,
+  "active": true,
+  "title": "Тренінг з автоматизації тестування UI за допомогою Playwright JS/TS"
+ },
+ "python-sql": {
+  "usd": 15,
+  "perHour": false,
+  "active": true,
+  "title": "Тренінг по роботі з базами данних Python + SQL"
+ },
+ "test-cases-as-code": {
+  "usd": 30,
+  "perHour": false,
+  "active": false,
+  "title": "Тренінг з автоматизації з підходом Test Cases as Code"
+ },
+ "ui-java": {
+  "usd": 30,
+  "perHour": false,
+  "active": true,
+  "title": "Тренінг з автоматизації тестування UI за допомогою Java"
+ },
+ "ui-python": {
+  "usd": 30,
+  "perHour": false,
+  "active": true,
+  "title": "Тренінг з автоматизації тестування UI за допомогою Python"
+ }
+}
