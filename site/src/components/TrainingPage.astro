@@ -42,7 +42,7 @@ const who = sec('who') ? items(sec('who')!.body).map(strip) : [];
 const others = secs.filter((s) => s.kind === 'other');
 const facts = [
   duration && { k: 'Duration', v: duration },
-  { k: 'Format', v: perHour ? '1:1, video call' : 'Live online, with practice' },
+  { k: 'Format', v: e.format ?? (perHour ? '1:1, video call' : 'Live online, with practice') },
 ].filter((f): f is { k: string; v: string } => !!f && !!f.v);
 ---
 <main class="tp">

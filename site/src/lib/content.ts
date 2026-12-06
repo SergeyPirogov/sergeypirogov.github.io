@@ -17,6 +17,7 @@ export type Entry = {
   tags: string[];
   price?: string;
   state?: string;
+  format?: string;       // training format shown in the key facts, e.g. "Online presentation"
   html: string;
   lang: 'uk' | 'ru' | 'en';
 };
@@ -98,6 +99,7 @@ async function load(file: string): Promise<Entry | null> {
     tags: splitTags(meta.tags),
     price: meta.price,
     state: meta.state,
+    format: meta.format,
     html: meta.__html,
     lang: detectLang(meta.title + ' ' + body.slice(0, 4000)),
   };
