@@ -1,0 +1,28 @@
+---
+// The blog list page: /blog/ (Ukrainian) and /en/blog/. The posts themselves are written once, at their old URLs.
+import Base from '../layouts/Base.astro';
+import BlogList from './BlogList.astro';
+import { posts } from '../lib/content';
+import { blogT, href, type UI } from '../lib/i18n';
+import '../styles/blog.css';
+interface Props { ui: UI }
+const { ui } = Astro.props;
+const T = blogT[ui];
+const n = (await posts()).length;
+---
+<Base title={T.title} description={T.desc} ui={ui}>
+  <main class="wrap" style="padding-bottom:96px">
+    <header class="page-head">
+      <h1>{T.h1}</h1>
+      <p class="lead" style="margin:20px 0 0">{T.lead(n)}</p>
+    </header>
+    <aside class="blog-now">
+      <p><strong>{T.nowStrong}</strong> {T.nowText}</p>
+      <div class="blog-now-links">
+        <a class="btn btn-ghost" href="https://t.me/automation_remarks">{T.channel}</a>
+        <a class="btn btn-ghost" href={href(ui, '/podcast/')}>{T.podcast}</a>
+      </div>
+    </aside>
+    <BlogList ui={ui} />
+  </main>
+</Base>

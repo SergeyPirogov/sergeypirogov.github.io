@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
 import '../styles/prose.css';
+import { t, href, twin, type UI } from '../lib/i18n';
 
 interface Props {
   title: string;
@@ -9,8 +10,19 @@ interface Props {
   code?: boolean;
   canonical?: string;
   ogType?: string;
+  ui?: UI;               // the language of the page's chrome; `lang` is the language of its text
 }
-const { title, description = 'Serhii Pirohov, QA Lead and test automation engineer. Trainings in UI, API and CI test automation.', lang = 'en', code = false, canonical, ogType = 'website' } = Astro.props;
+// The page's address as readers see it: /trainings/, /en/trainings/software-factory/ (the dev server may drop the slash).
+const path = Astro.url.pathname.replace(/index\.html$/, '').replace(/^([^.]*[^/.])$/, '$1/');
+const ui: UI = Astro.props.ui ?? (path === '/en' || path.startsWith('/en/') ? 'en' : 'uk');
+const T = t[ui];
+const { title, description = T.description, lang = ui, code = false, canonical, ogType = 'website' } = Astro.props;
+// The same page in the other language. With a twin, the switcher goes there and the browser-language redirect may;
+// without one (posts, tags), the switcher goes to the other language's home and nothing redirects.
+const other = twin(path);
+const otherUi: UI = ui === 'uk' ? 'en' : 'uk';
+const switchTo = other ? other.path : otherUi === 'en' ? '/en/' : '/';
+const site = Astro.site!;
 // Analytics, all optional and set at build time; with none set, no tracking script is added.
 //   PUBLIC_CF_BEACON_TOKEN  Cloudflare Web Analytics (recommended: free, no cookies)
 //   PUBLIC_GOATCOUNTER_CODE GoatCounter site code, e.g. "serhii" for serhii.goatcounter.com
@@ -19,22 +31,38 @@ const CF_TOKEN = import.meta.env.PUBLIC_CF_BEACON_TOKEN;
 const GOAT = import.meta.env.PUBLIC_GOATCOUNTER_CODE;
 const GA_ID = import.meta.env.PUBLIC_GA_ID;
 const canon = canonical ?? new URL(Astro.url.pathname, Astro.site).href;
-const path = Astro.url.pathname;
+const p = ui === 'en' ? path.slice(3) || '/' : path;
 const nav = [
-  { href: '/#experience', label: 'Experience', on: false },
-  { href: '/trainings/', label: 'Trainings', on: path.startsWith('/trainings') },
-  { href: '/blog/', label: 'Blog', on: path.startsWith('/blog') || path.startsWith('/20') || path.startsWith('/tags') || path === '/archive.html' },
-  { href: '/podcast/', label: 'Podcast', on: path.startsWith('/podcast') },
+  { href: href(ui, '/#experience'), label: T.nav.experience, on: false },
+  { href: href(ui, '/trainings/'), label: T.nav.trainings, on: p.startsWith('/trainings') },
+  { href: href(ui, '/blog/'), label: T.nav.blog, on: p.startsWith('/blog') || p.startsWith('/20') || p.startsWith('/tags') || p === '/archive.html' },
+  { href: href(ui, '/podcast/'), label: T.nav.podcast, on: p.startsWith('/podcast') },
 ];
 ---
 <!doctype html>
-<html lang={lang}>
+<html lang={lang} data-ui={ui}>
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>{title}</title>
   <meta name="description" content={description}>
   <link rel="canonical" href={canon}>
+  {other && <link rel="alternate" hreflang={ui} href={new URL(path, site).href}>}
+  {other && <link rel="alternate" hreflang={other.ui} href={new URL(other.path, site).href}>}
+  {other && <link rel="alternate" hreflang="x-default" href={new URL(ui === 'uk' ? path : other.path, site).href}>}
+  {other && (
+    <script is:inline define:vars={{ ui, alt: other.path, altUi: other.ui }}>
+      // First visit: show the language of the browser. A choice made with the switcher is kept and wins.
+      // Crawlers are left alone, so each language stays indexed at its own address.
+      (function () {
+        if (/bot|crawl|spider|slurp|inspectiontool/i.test(navigator.userAgent)) return;
+        var saved; try { saved = localStorage.getItem('lang'); } catch (e) {}
+        var langs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ''];
+        var want = saved || (langs.some(function (l) { return /^(uk|ru)\b/i.test(l); }) ? 'uk' : 'en');
+        if (want === altUi) location.replace(alt + location.search + location.hash);
+      })();
+    </script>
+  )}
   <meta property="og:title" content={title}>
   <meta property="og:description" content={description}>
   <meta property="og:image" content={new URL('/img/me.jpg', Astro.site).href}>
@@ -60,12 +88,13 @@ const nav = [
 <body>
   <header class="nav">
     <div class="wrap">
-      <a class="brand" href="/">Serhii Pirohov</a>
-      <nav class="nav-links" aria-label="Main">
+      <a class="brand" href={href(ui, '/')}>{T.name}</a>
+      <nav class="nav-links" aria-label={T.nav.main}>
         {nav.map((n) => <a href={n.href} aria-current={n.on ? 'page' : undefined}>{n.label}</a>)}
-        <a class="btn btn-primary" href="/#contact">Get in touch</a>
+        <a class="lang-switch" href={switchTo} hreflang={otherUi} lang={otherUi} data-lang={otherUi} title={t[otherUi].langName}>{otherUi === 'uk' ? 'UA' : 'EN'}</a>
+        <a class="btn btn-primary" href={href(ui, '/#contact')}>{T.nav.contact}</a>
         <details class="nav-menu">
-          <summary aria-label="Menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></summary>
+          <summary aria-label={T.nav.menu}><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></summary>
           <div class="nav-menu-panel">
             {nav.map((n) => <a href={n.href} aria-current={n.on ? 'page' : undefined}>{n.label}</a>)}
           </div>
@@ -76,10 +105,15 @@ const nav = [
   <slot />
   <footer class="wrap">
     <div class="foot" style="margin-top:0;margin-bottom:40px">
-      <span>© 2014–2026 Serhii Pirohov · automation-remarks.com</span>
+      <span>{T.footer}</span>
       <span><a href="/rss/index.rss">RSS</a> · <a href="https://t.me/spirogov">Telegram</a> · <a href="https://www.linkedin.com/in/spirogov/">LinkedIn</a> · <a href="https://github.com/SergeyPirogov">GitHub</a></span>
     </div>
   </footer>
+  <script is:inline>
+    document.querySelectorAll('.lang-switch').forEach(function (a) {
+      a.addEventListener('click', function () { try { localStorage.setItem('lang', a.dataset.lang); } catch (e) {} });
+    });
+  </script>
   {code && <script is:inline src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>}
   {code && <script is:inline>document.querySelectorAll('pre code').forEach(function (el) { window.hljs && hljs.highlightElement(el); });</script>}
 </body>

@@ -3,55 +3,58 @@
 // Thumbnails and lengths come from each episode's YouTube embed and its `duration=` line.
 import '../styles/podcast.css';
 import { episodes, fmtDate, type Entry } from '../lib/content';
-import { YT_CHANNEL, TG, SUPPORT, videoId, splitTitle, thumb } from '../lib/podcast';
-interface Props { e: Entry }
-const { e } = Astro.props;
+import { YT_CHANNEL, TG, SUPPORT, videoId, splitTitle, thumb, podT } from '../lib/podcast';
+import { href, type UI } from '../lib/i18n';
+interface Props { e: Entry; ui: UI }
+const { e, ui } = Astro.props;
+const T = podT[ui];
+const L = (p: string) => href(ui, p);
 
-const eps = (await episodes()).map((p) => ({ ...p, ...splitTitle(p.title), id: videoId(p.html) }));
+const eps = (await episodes()).map((p) => ({ ...p, ...splitTitle(p.title, ui), id: videoId(p.html) }));
 const [latest, ...rest] = eps;
-const numbered = eps.filter((p) => p.kicker.startsWith('EP')).length;
+const numbered = eps.filter((p) => /^EP/.test(p.kicker)).length;
 ---
 <main class="pod">
   <div class="wrap">
     <header class="pod-head">
       <div>
-        <p class="label">Podcast · in Ukrainian</p>
+        <p class="label">{T.label}</p>
         <h1 lang="uk">Майже без багів</h1>
-        <p class="lead">Conversations about testing, engineering culture and careers in QA. {numbered} {numbered === 1 ? 'episode' : 'episodes'} so far.</p>
+        <p class="lead">{T.lead(numbered)}</p>
       </div>
       <div class="pod-links">
         <a class="btn btn-primary" href={YT_CHANNEL}>
           <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"></path></svg>
-          Watch on YouTube
+          {T.watch}
         </a>
-        <a class="btn btn-ghost" href={TG}>Suggest a topic</a>
-        <a class="btn btn-ghost" href={SUPPORT}>Support the podcast</a>
+        <a class="btn btn-ghost" href={TG}>{T.suggest}</a>
+        <a class="btn btn-ghost" href={SUPPORT}>{T.support}</a>
       </div>
     </header>
 
     {latest && (
-      <a class="pod-latest" href={`/${latest.slug}/`} lang="uk">
+      <a class="pod-latest" href={L(`/${latest.slug}/`)} lang="uk">
         <span class="pod-thumb">
           <img src={thumb(latest.id)} alt="" width="1280" height="720">
           <span class="pod-play" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"></path></svg></span>
         </span>
         <span class="pod-latest-body">
-          <span class="label" lang="en">Latest · {latest.kicker}{latest.duration && ` · ${latest.duration}`}</span>
+          <span class="label" lang={ui}>{T.latest} · {latest.kicker}{latest.duration && ` · ${latest.duration}`}</span>
           <span class="pod-latest-title">{latest.title}</span>
           {latest.summary && <span class="pod-sum">{latest.summary}</span>}
-          <span class="pod-date" lang="en">{fmtDate(latest.date)}</span>
+          <span class="pod-date" lang={ui}>{fmtDate(latest.date, ui)}</span>
         </span>
       </a>
     )}
 
     {rest.length > 0 && (
-      <section class="pod-all" aria-label="All episodes">
-        <h2>All episodes</h2>
+      <section class="pod-all" aria-label={T.all}>
+        <h2>{T.all}</h2>
         <div class="pod-grid">
           {rest.map((p) => (
-            <a class="pod-card" href={`/${p.slug}/`} lang="uk">
-              <span class="pod-thumb"><img src={thumb(p.id)} alt="" loading="lazy" width="1280" height="720">{p.duration && <span class="pod-dur" lang="en">{p.duration}</span>}</span>
-              <span class="label" lang="en">{p.kicker} · {fmtDate(p.date)}</span>
+            <a class="pod-card" href={L(`/${p.slug}/`)} lang="uk">
+              <span class="pod-thumb"><img src={thumb(p.id)} alt="" loading="lazy" width="1280" height="720">{p.duration && <span class="pod-dur">{p.duration}</span>}</span>
+              <span class="label" lang={ui}>{p.kicker} · {fmtDate(p.date, ui)}</span>
               <span class="pod-card-title">{p.title}</span>
             </a>
           ))}
@@ -61,10 +64,10 @@ const numbered = eps.filter((p) => p.kicker.startsWith('EP')).length;
 
     <section class="pod-cta">
       <div>
-        <h2 lang="uk">Є тема чи хочете бути гостем?</h2>
-        <p class="lead" style="margin:12px 0 0">Write in the podcast’s Telegram channel. New episodes appear on YouTube first.</p>
+        <h2>{T.ctaH}</h2>
+        <p class="lead" style="margin:12px 0 0">{T.ctaP}</p>
       </div>
-      <a class="btn btn-primary" href={TG}>Write on Telegram</a>
+      <a class="btn btn-primary" href={TG}>{T.ctaBtn}</a>
     </section>
   </div>
 </main>

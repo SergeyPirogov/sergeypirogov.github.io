@@ -1,0 +1,18 @@
+---
+// English training pages: /en/trainings/<course>/. The text is the course's main .adoc (written in English);
+// the Ukrainian translation is at /trainings/<course>/. Price, state and the Pay button are the same on both.
+import Base from '../../../../layouts/Base.astro';
+import TrainingPage from '../../../../components/TrainingPage.astro';
+import { trainings, type Entry } from '../../../../lib/content';
+
+export async function getStaticPaths() {
+  return (await trainings()).map((e) => ({ params: { course: e.slug.replace('trainings/', '') }, props: { e } }));
+}
+const { e } = Astro.props as { e: Entry };
+const active = e.state === 'active' && !!e.price;
+const plain = (h: string) => h.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 160);
+---
+<Base title={`${e.title} · Serhii Pirohov`} description={e.summary || plain(e.html)} lang="en" ui="en">
+  <TrainingPage e={e} ui="en" />
+  {active && <script is:inline src="/js/payment-v2.js"></script>}
+</Base>

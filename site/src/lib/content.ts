@@ -110,10 +110,39 @@ async function load(file: string): Promise<Entry | null> {
 // Old sign-up pages (dead Bootstrap forms posting to formspree); they redirect to /trainings/.
 export const LEGACY_TRAINING = new Set(['training', 'course', 'workshop', 'workshop-online', 'consult']);
 
+// Translations sit beside the page they translate: trainings/playwright-js.uk.adoc translates trainings/playwright-js.adoc.
+// A translation carries text only (title, summary, format, body); price, state, type and the Portmone title stay in
+// the main file, so the two languages can never disagree on what a course costs. Translations are not entries:
+// they never reach posts(), trainings(), prices.json, the sitemap or RSS.
+const TRANSLATION = /\.(uk)\.adoc$/;
+
 let cache: Promise<Entry[]> | null = null;
 export function allEntries(): Promise<Entry[]> {
-  cache ??= Promise.all(walk(CONTENT_DIR).map(load)).then((l) => l.filter((e): e is Entry => e !== null));
+  cache ??= Promise.all(walk(CONTENT_DIR).filter((f) => !TRANSLATION.test(f)).map(load)).then((l) => l.filter((e): e is Entry => e !== null));
   return cache;
+}
+
+let ukCache: Promise<Map<string, Entry>> | null = null;
+function ukTranslations(): Promise<Map<string, Entry>> {
+  ukCache ??= (async () => {
+    const base = new Map((await allEntries()).map((e) => [e.slug, e]));
+    const m = new Map<string, Entry>();
+    for (const f of walk(CONTENT_DIR).filter((f) => TRANSLATION.test(f))) {
+      const t = await load(f);
+      if (!t) continue;
+      const slug = t.slug.replace(/\.uk$/, '');
+      const b = base.get(slug);
+      if (!b) continue;
+      m.set(slug, { ...b, title: t.title, summary: t.summary ?? b.summary, format: t.format, html: t.html, lang: 'uk' });
+    }
+    return m;
+  })();
+  return ukCache;
+}
+
+// The page in the reader's language: the Ukrainian translation when there is one, else the page itself.
+export async function localized(e: Entry, ui: 'uk' | 'en'): Promise<Entry> {
+  return ui === 'uk' ? ((await ukTranslations()).get(e.slug) ?? e) : e;
 }
 
 export async function posts(): Promise<Entry[]> {
@@ -146,6 +175,8 @@ export async function allTags(): Promise<Map<string, Entry[]>> {
   return m;
 }
 
-export function fmtDate(d?: Date) {
-  return d ? d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }) : '';
+export function fmtDate(d?: Date, ui: 'uk' | 'en' = 'en') {
+  if (!d) return '';
+  if (ui === 'uk') return d.toLocaleDateString('uk-UA', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).replace(/\s*р\.$/, '');
+  return d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
 }

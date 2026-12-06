@@ -2,8 +2,11 @@
 // The post list, by year. On /blog/ it has a search box and the main tags; on a tag page (`only`) the tag is marked.
 // Search runs in the browser over the titles and tags already on the page, so it needs no index file.
 import { posts, allTags } from '../lib/content';
-interface Props { only?: string }
-const { only } = Astro.props;
+import { blogT, plural, POSTS, href, type UI } from '../lib/i18n';
+interface Props { only?: string; ui?: UI }
+const { only, ui = 'uk' } = Astro.props;
+const T = blogT[ui];
+const fmtDay = (d?: Date) => d?.toLocaleDateString(ui === 'uk' ? 'uk-UA' : 'en-GB', { day: '2-digit', month: 'short', timeZone: 'UTC' }).replace(/\.$/, '');
 const tagMap = await allTags();
 const list = only ? (tagMap.get(only) ?? []) : await posts();
 const byYear = new Map<number, typeof list>();
@@ -15,7 +18,7 @@ const years = [...byYear.keys()].sort((a, b) => b - a);
 const sorted = [...tagMap.entries()].sort((a, b) => b[1].length - a[1].length);
 const top = sorted.slice(0, 12);
 const more = sorted.slice(12).filter(([, ps]) => ps.length > 1);
-const LANG = { uk: 'UA', ru: 'RU', en: 'EN' } as const;
+const LANG = T.lang;
 const chip = ([t, ps]: [string, unknown[]]) => (
   { t, label: t.replace(/"/g, ''), n: ps.length, on: t === only }
 );
@@ -24,19 +27,19 @@ const chip = ([t, ps]: [string, unknown[]]) => (
   <div class="blog-tools">
     <label class="blog-search">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
-      <span class="sr-only">Search posts</span>
-      <input id="blog-q" type="search" placeholder={`Search ${list.length} posts: Selenide, Allure, Jenkins…`} autocomplete="off">
+      <span class="sr-only">{T.search}</span>
+      <input id="blog-q" type="search" placeholder={T.placeholder(list.length)} autocomplete="off">
     </label>
     <p class="blog-count label" id="blog-count" aria-live="polite"></p>
   </div>
 )}
 
 <div class="tags blog-tags">
-  {only && <a class="tag" href="/blog/" style="color:var(--fg)">← All posts</a>}
+  {only && <a class="tag" href={href(ui, '/blog/')} style="color:var(--fg)">{T.allPosts}</a>}
   {top.map(chip).map((c) => <a class:list={['tag', { on: c.on }]} href={`/tags/${c.t}.html`}>{c.label} <span>{c.n}</span></a>)}
   {more.length > 0 && (
     <details class="blog-more">
-      <summary class="tag">+{more.length} tags</summary>
+      <summary class="tag">{T.moreTags(more.length)}</summary>
       <div class="tags">
         {more.map(chip).map((c) => <a class:list={['tag', { on: c.on }]} href={`/tags/${c.t}.html`}>{c.label} <span>{c.n}</span></a>)}
       </div>
@@ -44,21 +47,21 @@ const chip = ([t, ps]: [string, unknown[]]) => (
   )}
 </div>
 
-<div id="blog-list">
+<div id="blog-list" data-ui={ui}>
   {years.map((y) => (
     <section class="year-group" style="padding-inline:0" data-year>
-      <h2>{y || '—'}<span class="year-n" style="display:block;font-size:13px;margin-top:4px">{byYear.get(y)!.length} {byYear.get(y)!.length === 1 ? 'post' : 'posts'}</span></h2>
+      <h2>{y || '—'}<span class="year-n" style="display:block;font-size:13px;margin-top:4px">{byYear.get(y)!.length} {plural(ui, byYear.get(y)!.length, POSTS)}</span></h2>
       <div class="list">
         {byYear.get(y)!.map((p) => (
           <a href={`/${p.slug}/`} lang={p.lang} data-q={`${p.title} ${p.tags.join(' ')}`.toLowerCase()}>
             <span class="t">{p.title}</span>
-            <span class="m"><span class="blog-lang">{LANG[p.lang]}</span>{p.date?.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', timeZone: 'UTC' })}</span>
+            <span class="m"><span class="blog-lang">{LANG[p.lang]}</span>{fmtDay(p.date)}</span>
           </a>
         ))}
       </div>
     </section>
   ))}
-  <p class="blog-empty" hidden>Nothing found. Try another word, or ask on <a href="https://t.me/automation_remarks">Telegram</a>.</p>
+  <p class="blog-empty" hidden>{T.empty[0]}<a href="https://t.me/automation_remarks">Telegram</a>{T.empty[1]}</p>
 </div>
 
 {!only && (
@@ -68,6 +71,12 @@ const chip = ([t, ps]: [string, unknown[]]) => (
       var rows = [].slice.call(document.querySelectorAll('#blog-list .list a'));
       var groups = [].slice.call(document.querySelectorAll('#blog-list [data-year]'));
       var empty = document.querySelector('.blog-empty');
+      var uk = document.getElementById('blog-list').dataset.ui === 'uk';
+      function posts(n) {
+        if (!uk) return n + (n === 1 ? ' post' : ' posts');
+        var a = n % 10, b = n % 100;
+        return n + (a === 1 && b !== 11 ? ' пост' : a >= 2 && a <= 4 && (b < 12 || b > 14) ? ' пости' : ' постів');
+      }
       function run() {
         var words = q.value.toLowerCase().trim().split(/\s+/).filter(Boolean), shown = 0;
         rows.forEach(function (a) {
@@ -77,10 +86,10 @@ const chip = ([t, ps]: [string, unknown[]]) => (
         groups.forEach(function (g) {
           var n = g.querySelectorAll('.list a:not([hidden])').length;
           g.hidden = !n;
-          g.querySelector('.year-n').textContent = n + (n === 1 ? ' post' : ' posts');
+          g.querySelector('.year-n').textContent = posts(n);
         });
         empty.hidden = shown > 0;
-        count.textContent = words.length ? shown + (shown === 1 ? ' post' : ' posts') : '';
+        count.textContent = words.length ? posts(shown) : '';
         history.replaceState(null, '', words.length ? '?q=' + encodeURIComponent(q.value.trim()) : location.pathname);
       }
       var start = new URLSearchParams(location.search).get('q');
